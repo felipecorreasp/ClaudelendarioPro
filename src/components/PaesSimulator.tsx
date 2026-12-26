@@ -1,0 +1,411 @@
+import { ListFilter, Search, Target } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { getNemScore, nemGroups, nemSource } from '@/data/nemScores';
+import type { NemGroup } from '@/data/nemScores';
+import { admissionReferences, comparisonYears } from '@/data/paesCutoffs';
+import type { AdmissionReference, ComparisonYear, Ponderaciones, ResultadoAdmision } from '@/data/paesCutoffs';
+import { importedSchoolRanking } from '@/data/mockData';
+import { formatGrade, getNem, levels, parseGrade } from '@/lib/schoolGrades';
+import { readStoredValue, writeStoredValue } from '@/lib/storage';
+
+const tests = [
+  { key: 'lector', label: 'Competencia Lectora' },
+  { key: 'm1', label: 'Matemática M1' },
+  { key: 'm2', label: 'Matemática M2' },
+  { key: 'ciencias', label: 'Ciencias' },
+  { key: 'historia', label: 'Historia' },
+  { key: 'ranking', label: 'Ranking' },
+] as const;
+
+const universities = [...new Set(admissionReferences.map((item) => item.universidad))];
+const weightFields = [
+  { key: 'nem', label: 'NEM' },
+  { key: 'ranking', label: 'Ranking' },
+  { key: 'lectora', label: 'Competencia Lectora' },
+  { key: 'm1', label: 'Matemática M1' },
+  { key: 'm2', label: 'Matemática M2' },
+  { key: 'ciencias', label: 'Ciencias' },
+  { key: 'historia', label: 'Historia' },
+  { key: 'electiva', label: 'Historia o Ciencias (mayor puntaje)' },
+] as const;
+const groups: NemGroup[] = ['A', 'B', 'C'];
+const storageKey = 'claudelendario-paes-simulation';
+const weightsStorageKey = 'claudelendario-paes-weights';
+const programId = (item: AdmissionReference) => [item.sigla, item.carrera, item.sede].join('|');
+const admissionMetrics = [
+  ['primerMatriculado', 'Primer matriculado'],
+  ['ultimoSeleccionado', 'Último seleccionado'],
+  ['ultimoMatriculado', 'Último matriculado'],
+  ['puntajeMinimoPostulacion', 'Ponderado mínimo de postulación'],
+  ['maximoSeleccion', 'Máximo de selección'],
+  ['minimoSeleccion', 'Mínimo de selección'],
+  ['primerSeleccionado', 'Primer seleccionado'],
+  ['cortePonderado', 'Corte ponderado'],
+  ['promedioPonderado', 'Promedio ponderado'],
+  ['promedioLectoraM1', 'Promedio Lectora–M1'],
+] as const;
+
+function loadCustomWeights() {
+  const stored = readStoredValue<Partial<Record<string, Ponderaciones>>>(weightsStorageKey, {});
+  const migrated = { ...stored };
+  for (const item of admissionReferences) {
+    const previous = item.clavePonderaciones;
+    const id = programId(item);
+    if (previous && previous !== id && stored[previous]) {
+      migrated[id] ??= stored[previous];
+      delete migrated[previous];
+    }
+  }
+  return migrated;
+}
+
+function defaultWeights(item: AdmissionReference): Ponderaciones {
+  if (item.ponderacionesExternas) return item.ponderacionesExternas.valores;
+
+  const weights = item.ponderaciones;
+  const electiva = weights.ciencias !== null && weights.ciencias > 0 && weights.ciencias === weights.historia
+    ? weights.ciencias
+    : 0;
+  // El PDF repite el porcentaje en ambas pruebas cuando comparten la electiva.
+  return electiva ? { ...weights, ciencias: 0, historia: 0, electiva } : { ...weights, electiva };
+}
+
+function getCutoff(item: AdmissionReference, year: ComparisonYear) {
+  const result = item.resultados?.[year];
+  if (result) {
+    const comparisonMetrics = [
+      [result.ultimoSeleccionado, 'Último seleccionado'],
+      [result.ultimoMatriculado, 'Último matriculado'],
+      [result.minimoSeleccion, 'Mínimo de selección publicado'],
+      [result.cortePonderado, 'Corte ponderado'],
+    ] as const;
+    for (const [puntaje, metrica] of comparisonMetrics) {
+      if (puntaje !== undefined) return { puntaje, metrica, fuente: result.fuente, externa: false };
+    }
+  }
+
+  const official = item.cortes[year];
+  if (official != null) return { puntaje: official, fuente: item.fuente?.split(' | ')[0], externa: false, metrica: 'Corte publicado' };
+
+  const reference = item.cortesExternos?.[year];
+  return reference && { ...reference, externa: true };
+}
+
+function formatDifference(value: number) {
+  return (value > 0 ? '+' : '') + formatGrade(value) + ' pts';
+}
+
+function AdmissionDetails({ item, year }: { item: AdmissionReference; year: ComparisonYear }) {
+  const result = item.resultados?.[year];
+  const first = item.resultados?.[2023]?.ultimoMatriculado;
+  const last = item.resultados?.[2026]?.ultimoMatriculado;
+
+  return (
+    <div className="paes-admission-details">
+      <strong>Datos de admisión {year}</strong>
+      {result ? (
+        <>
+          <dl className="paes-admission-metrics">
+            {admissionMetrics.map(([key, label]) => result[key] !== undefined &&
+              <div key={key}><dt>{label}</dt><dd>{formatGrade(result[key])}</dd></div>
+            )}
+            {result.vacantes !== undefined && <div><dt>Vacantes {result.tipoVacantes}</dt><dd>{result.vacantes}</dd></div>}
+            {result.vacantesComplementarias !== undefined && <div><dt>Vacantes MC</dt><dd>{result.vacantesComplementarias}</dd></div>}
+            {result.convocados !== undefined && <div><dt>Convocados</dt><dd>{result.convocados}</dd></div>}
+          </dl>
+          {item.sigla === 'USM' && <p>La tabla identifica las vacantes como DEMRE 2026. Las columnas de puntajes de selección no indican el año.</p>}
+          <a href={result.fuente} target="_blank" rel="noreferrer">Fuente de admisión</a>
+        </>
+      ) : <p>Sin datos de admisión adicionales para {year}.</p>}
+      {item.fuenteRequisitos && <>
+        <p>
+          {item.exigeM2 ? 'Exige M2' : 'Sin requisito de M2 publicado para esta carrera'}
+          {item.exigePruebaEspecial && ' · Exige prueba especial'}
+        </p>
+        <a href={item.fuenteRequisitos} target="_blank" rel="noreferrer">Fuente de requisitos</a>
+      </>}
+      {item.sigla === 'UC' && first !== undefined && last !== undefined && (
+        <div className="paes-trend">
+          <strong>Último matriculado 2023–2026 · {formatDifference(Math.round((last - first) * 100) / 100)}</strong>
+          <ol aria-label="Historial de puntajes y vacantes">
+            {comparisonYears.map((option) => {
+              const record = item.resultados?.[option];
+              return <li key={option} className={option === year ? 'paes-trend-current' : undefined}>
+                <span>{option}</span>
+                <strong>{formatGrade(record?.ultimoMatriculado)}</strong>
+                <small>{record?.vacantes} vacantes ocupadas</small>
+              </li>;
+            })}
+          </ol>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function admissionCount(result?: ResultadoAdmision) {
+  if (result?.vacantes !== undefined) return result.vacantes + ' vacantes ' + (result.tipoVacantes ?? '');
+  if (result?.convocados !== undefined) return result.convocados + ' convocados';
+}
+
+const initialSimulation = {
+  scores: { lector: 780, m1: 820, m2: 650, ciencias: 720, historia: 650, ranking: importedSchoolRanking },
+  group: 'A' as NemGroup,
+  nemGrade: null as number | null,
+  nemScore: null as number | null,
+};
+
+const normalizeSearch = (text: string) => text.toLocaleLowerCase('es-CL').normalize('NFD').replace(/\p{Diacritic}/gu, '');
+
+export function PaesSimulator({ annualAverages }: { annualAverages: (number | null)[] }) {
+  const [simulation, setSimulation] = useState(() => readStoredValue(storageKey, initialSimulation));
+  const [search, setSearch] = useState('');
+  const [selectedUniversity, setSelectedUniversity] = useState('');
+  const [year, setYear] = useState<ComparisonYear>(2026);
+  const [showFilters, setShowFilters] = useState(false);
+  const [weightEditor, setWeightEditor] = useState<string | null>(null);
+  const [openAdmission, setOpenAdmission] = useState<string | null>(null);
+  const [customWeights, setCustomWeights] = useState(loadCustomWeights);
+  const [editor, setEditor] = useState<'grade' | 'score' | null>(null);
+  const [draft, setDraft] = useState('');
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    writeStoredValue(storageKey, simulation);
+  }, [simulation]);
+
+  useEffect(() => {
+    writeStoredValue(weightsStorageKey, customWeights);
+  }, [customWeights]);
+
+  const automaticGrade = getNem(annualAverages);
+  const annualCount = annualAverages.filter((grade) => grade !== null).length;
+  const grade = simulation.nemGrade ?? automaticGrade;
+  const convertedScore = getNemScore(grade, simulation.group);
+  const nemScore = simulation.nemScore ?? convertedScore;
+  const scores = {
+    ...simulation.scores,
+    nem: nemScore,
+    lectora: simulation.scores.lector,
+    electiva: Math.max(simulation.scores.ciencias, simulation.scores.historia),
+  };
+  const query = normalizeSearch(search.trim());
+  const filtered = admissionReferences.filter((item) =>
+    (!selectedUniversity || item.universidad === selectedUniversity) &&
+    normalizeSearch([item.carrera, item.sede, item.universidad, item.sigla, item.codigoDemre].join(' ')).includes(query)
+  );
+
+  const openEditor = (field: 'grade' | 'score', value: number | null) => {
+    setEditor(field);
+    setDraft(value === null ? '' : String(value));
+    setError('');
+  };
+
+  return (
+    <div className="paes-content">
+      <div className="paes-intro">
+        <div><span className="eyebrow">ORIENTACIÓN PAES</span><h2>Simulador PAES</h2><p>Compara tu puntaje ponderado para cada carrera con su referencia de admisión.</p></div>
+      </div>
+
+      <div className="paes-grid">
+        <div className="paes-card simulator-card">
+          <div className="card-title-row">
+            <div><h3>Simulador de puntajes</h3><p>Ingresa tus puntajes en la escala de 100 a 1.000.</p></div>
+            <Target size={20} className="muted-icon" aria-hidden="true" />
+          </div>
+          <div className="slider-list">
+            {tests.map(({ key, label }) => (
+              <label className="slider-row" key={key}>
+                <span>{label}</span>
+                <div>
+                  <input type="range" min="100" max="1000" step="1" value={simulation.scores[key]} onChange={(event) => {
+                    const value = Number(event.target.value);
+                    setSimulation((current) => ({ ...current, scores: { ...current.scores, [key]: value } }));
+                  }} />
+                  <output>{simulation.scores[key]}</output>
+                </div>
+              </label>
+            ))}
+            <div className="paes-nem-score">
+              <span>Puntaje NEM</span>
+              <output>{nemScore ?? '—'}</output>
+              <button className="ghost-button" onClick={() => openEditor('score', nemScore)}>{simulation.nemScore === null ? 'Ingresar puntaje NEM' : 'Editar puntaje NEM'}</button>
+              {simulation.nemScore !== null && <button className="school-text-button" onClick={() => { setEditor(null); setSimulation((current) => ({ ...current, nemScore: null })); }}>Usar conversión automática</button>}
+            </div>
+          </div>
+          {editor === 'score' && (
+            <form className="school-inline-form" onSubmit={(event) => {
+              event.preventDefault();
+              const score = Number(draft.trim());
+              if (!Number.isInteger(score) || score < 100 || score > 1000) {
+                setError('Ingresa un puntaje entero entre 100 y 1.000.');
+                return;
+              }
+              setSimulation((current) => ({ ...current, nemScore: score }));
+              setEditor(null);
+            }}>
+              <label>Puntaje NEM manual<input inputMode="numeric" required value={draft} onChange={(event) => { setDraft(event.target.value); setError(''); }} /></label>
+              <button className="primary-button" type="submit">Guardar</button>
+              <button className="ghost-button" type="button" onClick={() => setEditor(null)}>Cancelar</button>
+              {error && <small role="alert">{error}</small>}
+            </form>
+          )}
+        </div>
+
+        <div className="paes-card nem-card">
+          <div className="card-title-row">
+            <div>
+              <h3>Tu NEM</h3>
+              <p>{simulation.nemGrade !== null ? 'Promedio ingresado a mano' : 'Promedio de ' + annualCount + ' de 4 niveles'}</p>
+            </div>
+            <span className="nem-badge">{formatGrade(grade)}</span>
+          </div>
+          <div className="nem-year-list">
+            {levels.map((level, index) => (
+              <div key={level}><span>{level}</span><strong>{formatGrade(annualAverages[index])}</strong></div>
+            ))}
+          </div>
+          {simulation.nemGrade === null && annualCount < 4 && <p className="nem-hint">{annualCount ? 'El NEM es provisional hasta completar los cuatro niveles.' : 'Registra un promedio anual en Notas o ingresa tu NEM a mano.'}</p>}
+          <label className="nem-group">Modalidad educativa
+            <select value={simulation.group} onChange={(event) => {
+              const group = event.target.value as NemGroup;
+              setSimulation((current) => ({ ...current, group }));
+            }}>
+              {groups.map((group) => <option key={group} value={group}>{nemGroups[group]}</option>)}
+            </select>
+          </label>
+          <p className="nem-hint">
+            {grade !== null && convertedScore === null ? 'La tabla de conversión comienza en 4,00.' : 'Conversión a puntaje para Admisión 2026 y 2027.'}
+            {' '}<a href={nemSource} target="_blank" rel="noreferrer">Tabla oficial Mineduc</a>
+          </p>
+          {editor === 'grade' ? (
+            <form className="school-inline-form" onSubmit={(event) => {
+              event.preventDefault();
+              const manualGrade = parseGrade(draft);
+              if (manualGrade === null) {
+                setError('Ingresa un promedio de 1,00 a 7,00 con hasta dos decimales.');
+                return;
+              }
+              setSimulation((current) => ({ ...current, nemGrade: manualGrade }));
+              setEditor(null);
+            }}>
+              <label>Promedio NEM manual<input inputMode="decimal" required value={draft} onChange={(event) => { setDraft(event.target.value); setError(''); }} /></label>
+              <button className="primary-button" type="submit">Guardar</button>
+              <button className="ghost-button" type="button" onClick={() => setEditor(null)}>Cancelar</button>
+              {error && <small role="alert">{error}</small>}
+            </form>
+          ) : (
+            <button className="ghost-button full-button" onClick={() => openEditor('grade', grade)}>Editar promedio NEM</button>
+          )}
+          {simulation.nemGrade !== null && <button className="school-text-button" onClick={() => { setEditor(null); setSimulation((current) => ({ ...current, nemGrade: null })); }}>Usar promedios anuales</button>}
+        </div>
+      </div>
+
+      <div className="cutoff-section">
+        <div className="section-title-row">
+          <div><h3>Cortes de admisión {year}</h3><p>Compara tu proyección con el corte del año seleccionado. Las ponderaciones pueden variar entre procesos.</p></div>
+          <button type="button" className="ghost-button paes-filter-button" aria-expanded={showFilters} aria-controls="paes-cutoff-filters" onClick={() => setShowFilters(!showFilters)}>
+            <ListFilter size={15} aria-hidden="true" /> Filtrar
+          </button>
+        </div>
+        {showFilters && <div className="cutoff-filters" id="paes-cutoff-filters">
+          <div className="search-field">
+            <Search size={15} aria-hidden="true" /><input aria-label="Carrera" placeholder="Buscar carrera" value={search} onChange={(event) => setSearch(event.target.value)} />
+          </div>
+          <select aria-label="Universidad" value={selectedUniversity} onChange={(event) => setSelectedUniversity(event.target.value)}>
+            <option value="">Todas las universidades</option>
+            {universities.map((university) => <option key={university}>{university}</option>)}
+          </select>
+          <select aria-label="Año de comparación" value={year} onChange={(event) => setYear(Number(event.target.value) as ComparisonYear)}>
+            {comparisonYears.map((option) => <option key={option} value={option}>{option}</option>)}
+          </select>
+        </div>}
+        {filtered.length ? (
+          <div className="cutoff-table">
+            <div className="cutoff-row cutoff-header"><span>Universidad / carrera</span><span>Corte {year}</span><span>Tu puntaje</span><span>Diferencia</span></div>
+            {filtered.map((item) => {
+              const id = programId(item);
+              const weights = customWeights[id] ?? defaultWeights(item);
+              const total = weightFields.reduce((sum, { key }) => sum + (weights[key] ?? 0), 0);
+              const complete = weightFields.every(({ key }) => weights[key] !== null);
+              const validTotal = Math.abs(total - 100) < 0.000001;
+              const predicted = complete && validTotal && (nemScore !== null || weights.nem === 0)
+                ? weightFields.reduce((sum, { key }) => sum + (scores[key] ?? 0) * (weights[key] ?? 0), 0) / 100
+                : null;
+              const cutoff = getCutoff(item, year);
+              const difference = predicted === null || !cutoff ? null : Math.round((predicted - cutoff.puntaje) * 100) / 100;
+              const editing = weightEditor === id;
+              const showingAdmission = openAdmission === id;
+              const count = admissionCount(item.resultados?.[year]);
+              const m2Requirement = item.exigeM2 ? 'Exige M2' : item.exigeM2 === undefined && (item.ponderaciones.m2 ?? 0) > 0 ? 'M2 ponderada' : '';
+              const requirements = [m2Requirement, item.exigePruebaEspecial && 'Prueba especial'].filter(Boolean);
+              return (
+                <div className="cutoff-row" key={id}>
+                  <div>
+                    <strong>{item.carrera}</strong>
+                    <small>{[item.universidad, item.sede, item.facultad, item.codigoDemre && 'DEMRE ' + item.codigoDemre].filter(Boolean).join(' · ')}</small>
+                    {requirements.length > 0 && <small className="paes-requirements">{requirements.join(' · ')}</small>}
+                    <div className="paes-program-actions">
+                      {(item.resultados || item.fuenteRequisitos) &&
+                        <button type="button" className="school-text-button paes-program-details" aria-expanded={showingAdmission} onClick={() => setOpenAdmission(showingAdmission ? null : id)}>
+                          {item.sigla === 'UC' ? 'Ver tendencia 2023–2026' : 'Datos de admisión'}
+                        </button>}
+                      <button type="button" className="school-text-button paes-program-details" aria-expanded={editing} onClick={() => setWeightEditor(editing ? null : id)}>
+                        Simular otras ponderaciones
+                      </button>
+                    </div>
+                  </div>
+                  <div>
+                    {cutoff?.fuente
+                      ? <a href={cutoff.fuente} target="_blank" rel="noreferrer"><strong>{formatGrade(cutoff.puntaje)}</strong></a>
+                      : <strong>{cutoff ? formatGrade(cutoff.puntaje) : 'Sin dato'}</strong>}
+                    {cutoff?.metrica && <small>{cutoff.metrica}</small>}
+                    {cutoff?.externa && <span className="paes-reference-badge">Referencia externa (no oficial)</span>}
+                    {count && <small>{count}</small>}
+                  </div>
+                  <div><strong>{formatGrade(predicted)}</strong>{customWeights[id] && predicted !== null && <small>Escenario personal</small>}</div>
+                  <span className={difference === null || difference === 0 ? '' : difference < 0 ? 'cutoff-short' : 'cutoff-over'}>
+                    {difference === null ? '—' : formatDifference(difference)}
+                  </span>
+                  {showingAdmission && <AdmissionDetails item={item} year={year} />}
+                  {editing && <div className="paes-weight-editor">
+                    <p>Completa los porcentajes hasta sumar 100 %. Usa 0 para factores que no aplican.</p>
+                    {item.exigePruebaEspecial && <p>Esta proyección usa los factores ingresados. La carrera también exige una prueba especial.</p>}
+                    <div className="paes-weight-fields">
+                      {weightFields.map(({ key, label }) => (
+                        <label key={key}>{label}
+                          <input type="number" min="0" max="100" step="any" placeholder="Sin dato" value={weights[key] ?? ''} onChange={(event) => {
+                            const input = event.target;
+                            const value = input.value === '' ? null : input.valueAsNumber;
+                            if (value !== null && (!Number.isFinite(value) || value < 0 || value > 100)) return;
+                            setCustomWeights((current) => ({ ...current, [id]: { ...(current[id] ?? weights), [key]: value } }));
+                          }} />
+                        </label>
+                      ))}
+                    </div>
+                    <div className="paes-weight-actions">
+                      <strong aria-live="polite">
+                        Total {formatGrade(total)} % {!complete ? '· Faltan porcentajes' : !validTotal && '· Debe sumar 100 %'}
+                      </strong>
+                      {customWeights[id]
+                        ? <button type="button" className="school-text-button" onClick={() => {
+                          setCustomWeights((current) => {
+                            const next = { ...current };
+                            delete next[id];
+                            return next;
+                          });
+                        }}>Restablecer ponderaciones</button>
+                        : item.ponderacionesExternas
+                          ? <a href={item.ponderacionesExternas.fuente} target="_blank" rel="noreferrer">Ponderaciones externas de {item.ponderacionesExternas.anio}</a>
+                          : item.fuente?.split(' | ').map((source, index) => <a key={source} href={source} target="_blank" rel="noreferrer">Fuente{index > 0 ? ' adicional' : ''}</a>)}
+                    </div>
+                  </div>}
+                </div>
+              );
+            })}
+          </div>
+        ) : <p className="nem-hint">No hay carreras que coincidan con la búsqueda.</p>}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,438 @@
+import { CalendarPlus, ChevronLeft, ChevronRight, Plus, Search, Trash2, Upload } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { ChangeEvent } from 'react';
+import { CourseReviewsLink } from '@/components/CourseReviewsLink';
+import { buscacursosApiUrl, canScheduleSection, fetchOfficialCourses, toScheduleCourse } from '@/lib/buscacursos';
+import type { OfficialCourse } from '@/lib/buscacursos';
+import { activityTypes, defaultScheduleFilters, normalizeCourseCode, parseUcModules, scheduleCombinations, scheduleDateKey, scheduleEvents, ucDays, ucModules } from '@/lib/schedule';
+import type { ScheduleCourse, ScheduleFilters, ScheduleMeeting, ScheduleSection, SelectedSection } from '@/lib/schedule';
+import { mergeScheduleCourses, readScheduleFile } from '@/lib/scheduleImport';
+import { readStoredValue, writeStoredValue } from '@/lib/storage';
+import type { CalendarEvent, CurriculumCourse } from '@/types';
+
+export type SendSchedule = (events: CalendarEvent[], from: string, to: string) => void;
+
+interface Plan {
+  courses: ScheduleCourse[];
+  filters: ScheduleFilters;
+}
+
+const storageKey = 'claudelendario-schedule-builder';
+const startingPlan: Plan = { courses: [], filters: defaultScheduleFilters };
+const emptyMeeting: ScheduleMeeting = { type: 'Cátedra', modules: '', room: '' };
+
+export function ScheduleBuilder({ curriculum, onSend }: {
+  curriculum: CurriculumCourse[];
+  onSend: SendSchedule;
+}) {
+  const [plan, setPlan] = useState(() => readStoredValue(storageKey, startingPlan));
+  const [code, setCode] = useState('');
+  const [courseError, setCourseError] = useState('');
+  const [editor, setEditor] = useState<{ code: string; nrc?: string } | null>(null);
+  const [position, setPosition] = useState(0n);
+  const [importing, setImporting] = useState(false);
+  const [notice, setNotice] = useState<{ text: string; error: boolean } | null>(null);
+  const [storageError, setStorageError] = useState(false);
+
+  useEffect(() => {
+    try { writeStoredValue(storageKey, plan); setStorageError(false); }
+    catch { setStorageError(true); }
+  }, [plan]);
+
+  const { courses, filters } = plan;
+  const options = useMemo(() => scheduleCombinations(courses, filters), [courses, filters]);
+  const selection = options.optionAt(position);
+  const activeCourse = courses.find((course) => course.code === editor?.code);
+  const campuses = [...new Set(courses.flatMap((course) => course.sections.map((section) => section.campus)).filter(Boolean))].sort();
+  const courseCatalog = [...new Map(curriculum.map((course) => [normalizeCourseCode(course.sigla), course])).values()];
+  const credits = selection.reduce((total, { section }) => total + section.credits, 0);
+
+  const updateCourses = (update: (courses: ScheduleCourse[]) => ScheduleCourse[]) => {
+    setPosition(0n);
+    setPlan((current) => {
+      const next = update(current.courses);
+      const scopedCourseRemoved = current.filters.professorCourse && !next.some((course) => course.code === current.filters.professorCourse);
+      return { courses: next, filters: scopedCourseRemoved ? { ...current.filters, professor: '', professorCourse: '' } : current.filters };
+    });
+  };
+  const updateFilters = (next: Partial<ScheduleFilters>) => {
+    setPosition(0n);
+    setPlan((current) => ({ ...current, filters: { ...current.filters, ...next } }));
+  };
+
+  const importFile = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    setImporting(true);
+    setNotice(null);
+    try {
+      const incoming = await readScheduleFile(file);
+      updateCourses((current) => mergeScheduleCourses(current, incoming));
+      setEditor(null);
+      setNotice({ text: incoming.length + ' ramo(s) importados.', error: false });
+    } catch (error) {
+      setNotice({ text: error instanceof Error ? error.message : 'No se pudo importar el archivo.', error: true });
+    } finally {
+      setImporting(false);
+    }
+  };
+
+  return (
+    <div className="uc-schedule">
+      <div className="page-heading uc-schedule-heading">
+        <div><h2>Generador de horarios</h2><p>Agrega las secciones disponibles y compara combinaciones para tu semana.</p></div>
+        <label className="ghost-button uc-file-button"><Upload size={15} /> {importing ? 'Importando…' : 'Importar JSON o CSV'}
+          <input type="file" accept=".json,.csv" disabled={importing} onChange={(event) => void importFile(event)} />
+        </label>
+      </div>
+      {notice && <p className={notice.error ? 'uc-inline-error' : 'uc-inline-status'} role={notice.error ? 'alert' : 'status'}>{notice.text}</p>}
+      {storageError && <p className="uc-inline-error" role="alert">El navegador no pudo guardar los cambios del generador.</p>}
+      <div className="uc-schedule-layout">
+        <div className="uc-schedule-config">
+          <BuscaCursosSearch courses={courses} onChoose={(course) => {
+            updateCourses((current) => mergeScheduleCourses(current, [course]));
+            const section = course.sections[0];
+            if (section.needsScheduleReview) setEditor({ code: course.code, nrc: section.nrc });
+            setNotice({ text: section.needsScheduleReview
+              ? 'Sección guardada. Revisa sus módulos antes de combinarla.'
+              : 'NRC ' + section.nrc + ' guardado en ' + course.code + '.', error: false });
+          }} />
+          <section className="grades-card uc-card">
+            <h3>Ramos y secciones</h3>
+            <form className="uc-add-course" onSubmit={(event) => {
+              event.preventDefault();
+              const sigla = normalizeCourseCode(code);
+              if (!/^[A-Z][A-Z0-9-]*$/.test(sigla)) { setCourseError('Ingresa una sigla válida, por ejemplo MAT1610.'); return; }
+              if (courses.some((course) => course.code === sigla)) { setCourseError('Ese ramo ya está en tu horario.'); return; }
+              const course = courseCatalog.find((item) => normalizeCourseCode(item.sigla) === sigla);
+              updateCourses((current) => [...current, { code: sigla, name: course?.name ?? '', sections: [] }]);
+              setEditor({ code: sigla });
+              setCode('');
+              setCourseError('');
+            }}>
+              <label>Sigla<input value={code} onChange={(event) => { setCode(event.target.value); setCourseError(''); }}
+                list="uc-schedule-curriculum" placeholder="MAT1610" required /></label>
+              <datalist id="uc-schedule-curriculum">{courseCatalog.map((course) => <option value={course.sigla} key={course.id}>{course.name}</option>)}</datalist>
+              <button className="primary-button" type="submit"><Plus size={15} /> Agregar ramo</button>
+            </form>
+            {courseError && <p className="uc-inline-error" role="alert">{courseError}</p>}
+            <p className="grade-sheet-help">Agrega a cada sección todos sus bloques obligatorios.</p>
+            {courses.map((course) => (
+              <article className="uc-course" key={course.code}>
+                <header>
+                  <div><strong>{course.code}</strong>{course.name && <small>{course.name}</small>}</div>
+                  <CourseReviewsLink code={course.code} />
+                  <button type="button" className="icon-button" aria-label={'Quitar ramo ' + course.code} onClick={() => {
+                    updateCourses((current) => current.filter((item) => item.code !== course.code));
+                    if (editor?.code === course.code) setEditor(null);
+                  }}><Trash2 size={14} /></button>
+                </header>
+                {course.sections.map((section) => (
+                  <div className="uc-section-row" key={section.nrc}>
+                    <div><strong>NRC {section.nrc}{section.number && ' · Sección ' + section.number}</strong>
+                      <small>{[section.professor, section.campus, section.credits + ' cr'].filter(Boolean).join(' · ')}</small>
+                      <small>{section.meetings.map(({ type, modules, room }) => [type, modules, room].filter(Boolean).join(' ')).join(' / ')}</small>
+                      {section.source && <small>BuscaCursos · {section.source.semester}{section.source.available === null
+                        ? '' : ' · ' + section.source.available + ' vacantes disponibles'}</small>}
+                      {section.needsScheduleReview && <small className="uc-inline-error">Revisa el horario de esta sección.</small>}
+                    </div>
+                    <button type="button" className="school-text-button" onClick={() => setEditor({ code: course.code, nrc: section.nrc })}>Editar</button>
+                    <button type="button" className="icon-button" aria-label={'Quitar sección ' + section.nrc} onClick={() => {
+                      updateCourses((current) => current.map((item) => item.code === course.code
+                        ? { ...item, sections: item.sections.filter((entry) => entry.nrc !== section.nrc) } : item));
+                      if (editor?.code === course.code && editor.nrc === section.nrc) setEditor(null);
+                    }}><Trash2 size={13} /></button>
+                  </div>
+                ))}
+                {activeCourse?.code === course.code && editor ? (
+                  <SectionForm key={course.code + ':' + (editor.nrc ?? 'new')} course={course} nrc={editor.nrc}
+                    defaultCredits={curriculum.find((item) => normalizeCourseCode(item.sigla) === course.code)?.credits}
+                    onClose={() => setEditor(null)}
+                    onSave={(section) => {
+                      const previousNrc = editor.nrc;
+                      updateCourses((current) => current.map((item) => item.code === course.code ? {
+                        ...item, sections: previousNrc ? item.sections.map((entry) => entry.nrc === previousNrc ? section : entry) : [...item.sections, section],
+                      } : item));
+                      setEditor(null);
+                    }} />
+                ) : <button type="button" className="ghost-button uc-add-section" onClick={() => setEditor({ code: course.code })}><Plus size={14} /> Agregar sección</button>}
+              </article>
+            ))}
+            <details className="school-calculation uc-import-example">
+              <summary>Formato de importación</summary>
+              <p>En CSV usa una fila por actividad y repite la sigla y el NRC. Si el NRC ya existe para ese ramo, se actualiza la sección.</p>
+              <pre>{'Sigla;NRC;Sección;Profesor;Campus;Créditos;Tipo;Módulos;Sala\nMAT1610;12345;1;Ana Pérez;San Joaquín;10;Cátedra;L-W-V:1;A101\nMAT1610;12345;1;Ana Pérez;San Joaquín;10;Ayudantía;M-J:3;A202'}</pre>
+              <p>En JSON puedes agrupar los horarios dentro de cada sección.</p>
+              <pre>{JSON.stringify({ ramos: [{ sigla: 'MAT1610', secciones: [{ nrc: '12345', profesor: 'Ana Pérez', campus: 'San Joaquín', creditos: 10, horarios: [{ tipo: 'Cátedra', modulos: 'L-W-V:1', sala: 'A101' }] }] }] }, null, 2)}</pre>
+            </details>
+          </section>
+
+          <section className="grades-card uc-card uc-filters">
+            <h3>Restricciones</h3>
+            <label className="uc-check"><input type="checkbox" checked={filters.noOverlap} onChange={(event) => updateFilters({ noOverlap: event.target.checked })} /> Sin topes de horario</label>
+            <label className="uc-check"><input type="checkbox" checked={filters.freeLunch} onChange={(event) => updateFilters({ freeLunch: event.target.checked })} /> Almuerzo libre · 13:30–14:50</label>
+            <fieldset><legend>Días libres</legend><div className="uc-toggles">
+              {ucDays.map(({ code, name }) => <button type="button" key={code} aria-pressed={filters.freeDays.includes(code)}
+                onClick={() => updateFilters({ freeDays: filters.freeDays.includes(code)
+                  ? filters.freeDays.filter((day) => day !== code) : [...filters.freeDays, code] })}>{name}</button>)}
+            </div></fieldset>
+            <fieldset><legend>Evitar módulos</legend><div className="uc-toggles">
+              {ucModules.filter(({ code }) => code !== 'ALM').map(({ code, start }) => <button type="button"
+                aria-label={'Evitar módulo ' + code + ', ' + start} aria-pressed={filters.avoidedModules.includes(code)} key={code}
+                onClick={() => updateFilters({ avoidedModules: filters.avoidedModules.includes(code)
+                  ? filters.avoidedModules.filter((module) => module !== code) : [...filters.avoidedModules, code] })}>
+                {code} <small>{start}</small>
+              </button>)}
+            </div></fieldset>
+            <div className="uc-filter-fields">
+              <label>Campus<select value={filters.campus} onChange={(event) => updateFilters({ campus: event.target.value })}>
+                <option value="">Todos</option>
+                {filters.campus && !campuses.includes(filters.campus) && <option>{filters.campus}</option>}
+                {campuses.map((campus) => <option key={campus}>{campus}</option>)}
+              </select></label>
+              <label>Profesor<input value={filters.professor} onChange={(event) => updateFilters({ professor: event.target.value })} placeholder="Buscar por nombre" /></label>
+              {filters.professor.trim() && <label>Buscar profesor en<select value={filters.professorCourse} onChange={(event) => updateFilters({ professorCourse: event.target.value })}>
+                <option value="">Todos los ramos</option>
+                {courses.map((course) => <option key={course.code} value={course.code}>{course.code}</option>)}
+              </select></label>}
+            </div>
+          </section>
+        </div>
+
+        <section className="grades-card uc-card uc-results">
+          <div className="uc-result-header">
+            <div><h3>Horario semanal</h3>{selection.length > 0 && <p>{credits} créditos · {selection.length} ramos</p>}</div>
+            <nav aria-label="Combinaciones de horario" className="uc-option-nav">
+              <button type="button" className="icon-button" aria-label="Opción anterior" disabled={position === 0n} onClick={() => setPosition(position - 1n)}><ChevronLeft size={16} /></button>
+              <strong aria-live="polite">{options.total ? 'Opción ' + (position + 1n).toLocaleString('es-CL') + ' de ' + options.total.toLocaleString('es-CL') : 'Sin opciones'}</strong>
+              <button type="button" className="icon-button" aria-label="Opción siguiente" disabled={position + 1n >= options.total} onClick={() => setPosition(position + 1n)}><ChevronRight size={16} /></button>
+            </nav>
+          </div>
+          {!selection.length && <p className="uc-empty">
+            {!courses.length ? 'Agrega un ramo para empezar.'
+              : options.unavailable.length ? 'Sin secciones disponibles para ' + options.unavailable.join(', ') + '. Revisa los filtros o agrega alternativas.'
+                : 'Las secciones disponibles tienen topes. Prueba otros bloques o secciones.'}
+          </p>}
+          <ScheduleWeek selection={selection} />
+          {selection.length > 0 && <>
+            <div className="uc-selected-sections">{selection.map(({ course, section, color }) =>
+              <span className={'event-' + color} key={course.code} title={section.professor || undefined}>
+                <strong>{course.code}</strong> NRC {section.nrc}{section.campus && ' · ' + section.campus}
+              </span>)}</div>
+            <ExportControls selection={selection} onSend={onSend} />
+          </>}
+        </section>
+      </div>
+    </div>
+  );
+}
+
+function BuscaCursosSearch({ courses, onChoose }: { courses: ScheduleCourse[]; onChoose: (course: ScheduleCourse) => void }) {
+  const [semester, setSemester] = useState(() => {
+    const now = new Date();
+    return now.getFullYear() + (now.getMonth() < 6 ? '-1' : '-2');
+  });
+  const [code, setCode] = useState('');
+  const [results, setResults] = useState<OfficialCourse | null>(null);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const pending = useRef<{ controller?: AbortController }>({});
+
+  useEffect(() => {
+    const request = pending.current;
+    return () => request.controller?.abort();
+  }, []);
+
+  const search = async () => {
+    if (!buscacursosApiUrl || loading) return;
+    setResults(null);
+    setError('');
+    const sigla = normalizeCourseCode(code);
+    const term = semester.trim();
+    if (!/^[0-9]{4}-[123]$/.test(term) || !/^[A-Z][A-Z0-9-]{1,15}$/.test(sigla)) {
+      setError('Ingresa un semestre como 2027-1 y una sigla como IEE2103.');
+      return;
+    }
+    const controller = new AbortController();
+    pending.current.controller = controller;
+    const timeout = window.setTimeout(() => controller.abort(new DOMException('Timeout', 'TimeoutError')), 16_000);
+    setLoading(true);
+    try {
+      const result = await fetchOfficialCourses(term, sigla, controller.signal);
+      if (!controller.signal.aborted) setResults(result);
+    } catch (issue) {
+      if (controller.signal.reason?.name === 'TimeoutError') setError('La búsqueda tardó demasiado. Intenta de nuevo.');
+      else if (!controller.signal.aborted) {
+        setError(issue instanceof Error && !(issue instanceof TypeError) ? issue.message
+          : 'No se pudo conectar con el endpoint. Revisa la URL del backend y que permita el origen de esta app.');
+      }
+    } finally {
+      window.clearTimeout(timeout);
+      if (pending.current.controller === controller && controller.signal.reason?.name !== 'AbortError') setLoading(false);
+    }
+  };
+
+  return (
+    <section className="grades-card uc-card uc-lookup">
+      <h3>Oferta de BuscaCursos UC</h3>
+      <form className="uc-lookup-form" aria-busy={loading} onSubmit={(event) => { event.preventDefault(); void search(); }}>
+        <label>Semestre<input value={semester} placeholder="2027-1" required disabled={!buscacursosApiUrl || loading}
+          onChange={(event) => { setSemester(event.target.value); setResults(null); setError(''); }} /></label>
+        <label>Sigla en BuscaCursos<input value={code} placeholder="IEE2103" list="uc-schedule-curriculum" required disabled={!buscacursosApiUrl || loading}
+          onChange={(event) => { setCode(event.target.value); setResults(null); setError(''); }} /></label>
+        <button className="primary-button" type="submit" disabled={!buscacursosApiUrl || loading}>
+          <Search size={15} aria-hidden="true" />{loading ? 'Buscando…' : 'Buscar en BuscaCursos'}
+        </button>
+      </form>
+      {!buscacursosApiUrl && <p className="grade-sheet-help">Configura VITE_BUSCACURSOS_API_URL para habilitar la búsqueda. Puedes agregar secciones a mano o importar JSON o CSV.</p>}
+      {loading && <p className="uc-inline-status" role="status">Consultando la oferta de secciones…</p>}
+      {error && <p className="uc-inline-error" role="alert">{error}</p>}
+      {results && <div className="uc-lookup-results">
+        <p className="grade-sheet-help" role="status">{results.secciones.length
+          ? [results.sigla, results.nombre, results.semestre].filter(Boolean).join(' · ')
+          : 'Sin secciones para ' + results.sigla + ' en ' + results.semestre + '.'}</p>
+        {results.secciones.map((section) => {
+          const existing = courses.find((course) => course.code === results.sigla)?.sections.find((item) => item.nrc === section.nrc);
+          const complete = canScheduleSection(section);
+          return <article className="uc-section-row" key={section.nrc}>
+            <div>
+              <strong>NRC {section.nrc}{section.seccion && ' · Sección ' + section.seccion}</strong>
+              <small>{[section.profesor, section.campus, section.creditos + ' cr'].filter(Boolean).join(' · ')}</small>
+              <small>{section.vacantes.disponibles === null ? 'Disponibilidad sin informar'
+                : section.vacantes.disponibles + ' vacantes disponibles'}{section.vacantes.ofrecidas !== null ? ' de ' + section.vacantes.ofrecidas : ''}</small>
+              {section.modulos.length > 0 && <small>{section.modulos.map(({ tipo, modulos, sala }) => [tipo, modulos, sala].filter(Boolean).join(' ')).join(' / ')}</small>}
+              {!complete && <small>Horario por revisar</small>}
+            </div>
+            <button type="button" className="ghost-button" onClick={() => onChoose(toScheduleCourse(results, section))}>
+              {existing ? 'Actualizar' : 'Agregar'}
+            </button>
+          </article>;
+        })}
+      </div>}
+    </section>
+  );
+}
+
+function SectionForm({ course, nrc, defaultCredits, onClose, onSave }: {
+  course: ScheduleCourse;
+  nrc?: string;
+  defaultCredits?: number;
+  onClose: () => void;
+  onSave: (section: ScheduleSection) => void;
+}) {
+  const existing = course.sections.find((section) => section.nrc === nrc);
+  const [number, setNumber] = useState(existing?.number ?? '');
+  const [nrcValue, setNrc] = useState(existing?.nrc ?? '');
+  const [professor, setProfessor] = useState(existing?.professor ?? '');
+  const [campus, setCampus] = useState(existing?.campus ?? '');
+  const [credits, setCredits] = useState(String(existing?.credits ?? defaultCredits ?? ''));
+  const [meetings, setMeetings] = useState<ScheduleMeeting[]>(existing?.meetings.length ? existing.meetings : [emptyMeeting]);
+  const [error, setError] = useState('');
+
+  const updateMeeting = (index: number, values: Partial<ScheduleMeeting>) => {
+    setMeetings((current) => current.map((item, position) => position === index ? { ...item, ...values } : item));
+  };
+
+  return (
+    <form className="uc-section-form" onSubmit={(event) => {
+      event.preventDefault();
+      const id = nrcValue.trim();
+      if (!/^\d+$/.test(id)) { setError('Ingresa un NRC numérico.'); return; }
+      if (course.sections.some((section) => section.nrc === id && section.nrc !== nrc)) { setError('Ya existe una sección con ese NRC.'); return; }
+      const invalid = meetings.findIndex((meeting) => !parseUcModules(meeting.modules));
+      if (invalid >= 0) { setError('Revisa los módulos de la actividad ' + (invalid + 1) + '.'); return; }
+      onSave({
+        nrc: id, number: number.trim(), professor: professor.trim(), campus: campus.trim(), credits: Number(credits),
+        source: existing?.nrc === id ? existing.source : undefined,
+        meetings: meetings.map((meeting) => ({ ...meeting, modules: meeting.modules.trim().toUpperCase(), room: meeting.room.trim() })),
+      });
+    }}>
+      <div className="uc-section-fields">
+        <label>NRC<input value={nrcValue} onChange={(event) => setNrc(event.target.value)} inputMode="numeric" required /></label>
+        <label>Sección<input value={number} onChange={(event) => setNumber(event.target.value)} placeholder="1" /></label>
+        <label>Créditos<input type="number" min="0" step="1" value={credits} onChange={(event) => setCredits(event.target.value)} required /></label>
+        <label>Profesor<input value={professor} onChange={(event) => setProfessor(event.target.value)} /></label>
+        <label>Campus<input value={campus} onChange={(event) => setCampus(event.target.value)} /></label>
+      </div>
+      {meetings.map((meeting, index) => (
+        <div className="uc-meeting" key={index}>
+          <label>Actividad<select value={meeting.type} onChange={(event) => updateMeeting(index, { type: event.target.value as ScheduleMeeting['type'] })}>
+            {activityTypes.map((type) => <option key={type}>{type}</option>)}
+          </select></label>
+          <label>Módulos UC<input value={meeting.modules} placeholder="L-W-V:1" required onChange={(event) => updateMeeting(index, { modules: event.target.value })} /></label>
+          <label>Sala<input value={meeting.room} onChange={(event) => updateMeeting(index, { room: event.target.value })} /></label>
+          {meetings.length > 1 && <button type="button" className="icon-button" aria-label={'Quitar actividad ' + (index + 1)}
+            onClick={() => setMeetings((current) => current.filter((_, position) => index !== position))}><Trash2 size={14} /></button>}
+        </div>
+      ))}
+      <p className="grade-sheet-help">Separa los bloques con punto y coma. Usa M:ALM si una actividad ocupa el almuerzo.</p>
+      {error && <p className="uc-inline-error" role="alert">{error}</p>}
+      <div className="uc-form-buttons">
+        <button className="ghost-button" type="button" onClick={() => setMeetings((current) => [...current, emptyMeeting])}><Plus size={14} /> Agregar actividad</button>
+        <button className="ghost-button" type="button" onClick={onClose}>Cancelar</button>
+        <button className="primary-button" type="submit">Guardar sección</button>
+      </div>
+    </form>
+  );
+}
+
+function ScheduleWeek({ selection }: { selection: SelectedSection[] }) {
+  const cells = new Map<string, { course: string; nrc: string; room: string; type: string; color: CalendarEvent['color'] }[]>();
+  for (const item of selection) {
+    for (const block of item.blocks) {
+      const key = block.day + block.module;
+      const list = cells.get(key) ?? [];
+      list.push({ course: item.course.code, nrc: item.section.nrc, room: block.room, type: block.type, color: item.color });
+      cells.set(key, list);
+    }
+  }
+
+  return <div className="grade-sheet-scroll uc-week-scroll">
+    <table className="grade-sheet uc-week" aria-label="Combinación semanal por módulo">
+      <thead><tr><th scope="col">Hora</th>{ucDays.map(({ code, name }) => <th key={code} scope="col">{name}</th>)}</tr></thead>
+      <tbody>{ucModules.map(({ code, start, end }) => (
+        <tr className={code === 'ALM' ? 'uc-lunch' : ''} key={code}>
+          <th scope="row"><strong>{start}</strong><small>{code === 'ALM' ? 'Almuerzo' : 'Módulo ' + code}</small></th>
+          {ucDays.map((day) => <td key={day.code}>
+            {cells.get(day.code + code)?.map((event, index) => (
+              <div className={'uc-week-event event-' + event.color} key={index} title={[event.course, event.type, event.room, start + '–' + end].filter(Boolean).join(' · ')}>
+                <strong>{event.course}</strong><small>{event.type}{event.room && ' · ' + event.room}</small>
+              </div>
+            ))}
+          </td>)}
+        </tr>
+      ))}</tbody>
+    </table>
+  </div>;
+}
+
+function ExportControls({ selection, onSend }: { selection: SelectedSection[]; onSend: SendSchedule }) {
+  const [from, setFrom] = useState(() => scheduleDateKey(new Date()));
+  const [to, setTo] = useState(() => {
+    const next = new Date();
+    next.setDate(next.getDate() + 6);
+    return scheduleDateKey(next);
+  });
+  const [error, setError] = useState('');
+
+  return (
+    <form className="uc-export" onSubmit={(event) => {
+      event.preventDefault();
+      setError('');
+      try {
+        const events = scheduleEvents(selection, from, to);
+        if (!events.length) { setError('La opción no tiene clases dentro de esas fechas.'); return; }
+        onSend(events, from, to);
+      } catch (issue) {
+        setError(issue instanceof Error && issue.message.startsWith('Elige') ? issue.message : 'No se pudo guardar el horario en este navegador.');
+      }
+    }}>
+      <label>Desde<input type="date" value={from} onChange={(event) => setFrom(event.target.value)} required /></label>
+      <label>Hasta<input type="date" value={to} min={from} onChange={(event) => setTo(event.target.value)} required /></label>
+      <button className="primary-button" type="submit"><CalendarPlus size={15} /> Enviar al Calendario</button>
+      <p className="grade-sheet-help">Se repiten los bloques cada semana. Se actualizan las clases que este generador envió en esas fechas.</p>
+      {error && <p className="uc-inline-error" role="alert">{error}</p>}
+    </form>
+  );
+}
