@@ -1,10 +1,11 @@
 const syncPrefix = 'claudelendario-sync:';
 const metadataKey = syncPrefix + 'metadata';
+const appPrefix = 'claudelendario-';
 const absentDefaults = new Map<string, string>();
 
 export const appStorageChange = 'claudelendario-storage-change';
 export const isAppStorageKey = (key: string | null): key is string =>
-  key !== null && key.startsWith('claudelendario-') && !key.startsWith(syncPrefix);
+  key !== null && key.startsWith(appPrefix) && !key.startsWith(syncPrefix);
 
 export interface AppSnapshot {
   state: Record<string, string>;
@@ -96,6 +97,14 @@ function replaceAppValues(state: Record<string, string>) {
   absentDefaults.clear();
 }
 
+function clearAppValues() {
+  for (let index = localStorage.length - 1; index >= 0; index -= 1) {
+    const key = localStorage.key(index);
+    if (isAppStorageKey(key)) localStorage.removeItem(key);
+  }
+  absentDefaults.clear();
+}
+
 export const readSyncMetadata = () => readStoredValue<SyncMetadata>(metadataKey, emptyMetadata);
 
 function updateSyncMetadata(update: Partial<SyncMetadata>) {
@@ -134,6 +143,18 @@ export function setLinking(linking: boolean) {
   updateSyncMetadata({ linking });
 }
 
+export function clearAppStorage() {
+  for (let index = localStorage.length - 1; index >= 0; index -= 1) {
+    const key = localStorage.key(index);
+    if (key?.startsWith(appPrefix)) localStorage.removeItem(key);
+  }
+  for (let index = sessionStorage.length - 1; index >= 0; index -= 1) {
+    const key = sessionStorage.key(index);
+    if (key?.startsWith(appPrefix)) sessionStorage.removeItem(key);
+  }
+  absentDefaults.clear();
+}
+
 export function markAccountLinked(userId: string) {
   const { linkedUsers } = readSyncMetadata();
   updateSyncMetadata({ ownerId: userId, linkedUsers: [...new Set([...linkedUsers, userId])], linking: false });
@@ -141,12 +162,18 @@ export function markAccountLinked(userId: string) {
 
 export function selectLocalAccount(userId: string) {
   const { ownerId } = readSyncMetadata();
-  if (!ownerId || ownerId === userId) return false;
-  const key = syncPrefix + 'account:' + userId;
-  const saved = readStoredValue<AppSnapshot>(key, { state: {}, updated_at: null });
-  localStorage.setItem(syncPrefix + 'account:' + ownerId, JSON.stringify(getLocalSnapshot()));
-  applyCloudSnapshot(saved);
+  if (ownerId === userId) return false;
+
+  if (ownerId) {
+    clearAppValues();
+    for (let index = localStorage.length - 1; index >= 0; index -= 1) {
+      const key = localStorage.key(index);
+      if (key?.startsWith(syncPrefix + 'account:')) localStorage.removeItem(key);
+    }
+    updateSyncMetadata({ ownerId: userId, updated_at: null });
+    return true;
+  }
+
   updateSyncMetadata({ ownerId: userId });
-  localStorage.removeItem(key);
-  return true;
+  return false;
 }

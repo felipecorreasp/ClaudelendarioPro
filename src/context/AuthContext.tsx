@@ -3,7 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import { AuthContext } from '@/context/auth';
 import { useCloudSync } from '@/context/useCloudSync';
 import { supabase } from '@/lib/supabase';
-import { setLinking } from '@/lib/storage';
+import { clearAppStorage, setLinking } from '@/lib/storage';
 
 function reportError(context: string, error: unknown): string {
   if (typeof error === 'object' && error !== null) {
@@ -68,6 +68,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = async () => {
     setAuthError('');
+    if (supabase && session) {
+      try {
+        if (!await sync.flush()) {
+          reportError('Supabase sign-out sync flush', new Error('No se pudieron sincronizar los cambios pendientes antes de cerrar sesión.'));
+        }
+      } catch (error: unknown) {
+        reportError('Supabase sign-out sync flush', error);
+      }
+    }
     try {
       if (supabase) {
         const { error } = await supabase.auth.signOut({ scope: 'local' });
@@ -78,7 +87,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } finally {
       setSession(null);
       setAuthError('');
-      setLinking(false);
+      clearAppStorage();
+      window.location.reload();
     }
   };
 

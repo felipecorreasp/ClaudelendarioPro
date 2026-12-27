@@ -38,7 +38,11 @@ function syncError(error: unknown) {
 export function useCloudSync(userId: string | null) {
   const [view, setView] = useState(() => initialView(userId));
   const [workspaceVersion, setWorkspaceVersion] = useState(0);
-  const actions = useRef<{ retry: () => void; resolve: (choice: ConflictChoice) => Promise<void> }>();
+  const actions = useRef<{
+    retry: () => void;
+    flush: () => Promise<boolean>;
+    resolve: (choice: ConflictChoice) => Promise<boolean>;
+  }>();
 
   useEffect(() => {
     setView(initialView(userId));
@@ -47,7 +51,7 @@ export function useCloudSync(userId: string | null) {
     const accountId = userId;
     const abort = new AbortController();
     let timer: ReturnType<typeof setTimeout> | undefined;
-    let busy = false;
+    let activeReconcile: Promise<boolean> | undefined;
     let conflict = false;
     let changed = false;
     let lastChange = 0;
@@ -107,9 +111,8 @@ export function useCloudSync(userId: string | null) {
       timer = setTimeout(() => { timer = undefined; void reconcile(); }, delay);
     }
 
-    async function reconcile(choice?: ConflictChoice) {
-      if (busy || abort.signal.aborted || (conflict && !choice)) return;
-      busy = true;
+    async function runReconcile(choice?: ConflictChoice): Promise<boolean> {
+      if (abort.signal.aborted || (conflict && !choice)) return false;
       clearTimeout(timer);
       timer = undefined;
       publish({ status: { kind: 'saving' }, resolving: Boolean(choice) });
@@ -118,7 +121,7 @@ export function useCloudSync(userId: string | null) {
         if (selectLocalAccount(accountId)) setWorkspaceVersion((version) => version + 1);
         for (let attempt = 0; attempt < 4; attempt++) {
           const cloud = await readCloud();
-          if (abort.signal.aborted) return;
+          if (abort.signal.aborted) return false;
           const local = getLocalSnapshot();
           const { linkedUsers, linking } = readSyncMetadata();
           const cloudHasData = cloud !== null && Object.keys(cloud.state).length > 0;
@@ -126,14 +129,14 @@ export function useCloudSync(userId: string | null) {
               Object.keys(local.state).length > 0 && !sameAppState(local.state, cloud.state)) {
             conflict = true;
             publish({ initializing: false, conflict: true });
-            return;
+            return false;
           }
 
           if (!choice && cloud && updatedAtTime(cloud.updated_at) >= updatedAtTime(local.updated_at) &&
               (cloudHasData || local.updated_at !== null || Object.keys(local.state).length === 0)) {
             finish(cloud, true);
             succeeded = true;
-            return;
+            return true;
           }
 
           if (choice === 'cloud' && !cloud) throw new Error('El respaldo en la nube ya no está disponible.');
@@ -143,21 +146,47 @@ export function useCloudSync(userId: string | null) {
           const snapshot = { state: fromCloud ? cloud?.state ?? {} : local.state, updated_at };
           if (!fromCloud && updated_at !== local.updated_at) stampLocalSnapshot(updated_at);
           if (!await saveCloud(snapshot, cloud)) continue;
-          if (abort.signal.aborted) return;
+          if (abort.signal.aborted) return false;
           finish(snapshot, fromCloud);
           succeeded = true;
-          return;
+          return true;
         }
         throw new Error('El respaldo cambió en otro dispositivo. Reintenta la sincronización.');
       } catch (error) {
         publish({ initializing: false, resolving: false, status: { kind: 'error', message: syncError(error) } });
+        return false;
       } finally {
-        busy = false;
         if (succeeded && !abort.signal.aborted) {
           if (changed) schedule(Math.max(0, lastChange + debounceMs - Date.now()));
           else clearTimeout(timer);
         }
       }
+    }
+
+    function reconcile(choice?: ConflictChoice): Promise<boolean> {
+      if (activeReconcile) return activeReconcile;
+      const pending = runReconcile(choice);
+      activeReconcile = pending;
+      const clearActive = () => {
+        if (activeReconcile === pending) activeReconcile = undefined;
+      };
+      void pending.then(clearActive, clearActive);
+      return pending;
+    }
+
+    async function flush(): Promise<boolean> {
+      if (abort.signal.aborted) return false;
+      clearTimeout(timer);
+      timer = undefined;
+      const pending = activeReconcile;
+      if (pending) {
+        await pending;
+        if (abort.signal.aborted) return false;
+        if (activeReconcile === pending) activeReconcile = undefined;
+      }
+      clearTimeout(timer);
+      timer = undefined;
+      return reconcile();
     }
 
     const change = () => {
@@ -169,7 +198,7 @@ export function useCloudSync(userId: string | null) {
     };
     const onStorage = ({ key }: StorageEvent) => { if (isAppStorageKey(key)) change(); };
     const retry = () => { void reconcile(); };
-    actions.current = { retry, resolve: reconcile };
+    actions.current = { retry, flush, resolve: reconcile };
     window.addEventListener(appStorageChange, change);
     window.addEventListener('storage', onStorage);
     window.addEventListener('online', retry);
@@ -188,6 +217,7 @@ export function useCloudSync(userId: string | null) {
     ...(view.userId === userId ? view : initialView(userId)),
     workspaceVersion,
     retry: () => actions.current?.retry(),
-    resolve: (choice: ConflictChoice) => actions.current?.resolve(choice) ?? Promise.resolve(),
+    flush: () => actions.current?.flush() ?? Promise.resolve(false),
+    resolve: async (choice: ConflictChoice) => { await actions.current?.resolve(choice); },
   };
 }
