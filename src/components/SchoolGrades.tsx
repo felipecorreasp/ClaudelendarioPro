@@ -2,23 +2,41 @@ import { Calculator, ChevronDown, CircleHelp, Plus, Sparkles } from 'lucide-reac
 import { useEffect, useState } from 'react';
 import { PaesSimulator } from '@/components/PaesSimulator';
 import { GradeImportActions } from '@/components/GradeImportDialog';
-import { SchoolGradeSheet } from '@/components/SchoolGradeSheet';
+import { SchoolGradeSheet } from '@/components/school/SchoolGradeSheet';
+import { SchoolSchedule } from '@/components/school/SchoolSchedule';
+import { courseTimetablesKey, initialSchoolSchedule, loadCourseTimetables, loadPreviousSchoolSchedule } from '@/components/calendar/schoolTimetable';
+import type { CourseTimetables } from '@/components/calendar/schoolTimetable';
 import { importedSchoolYears, legacySchoolSemesterTotals } from '@/data/mockData';
 import {
-  formatGrade, getNem, levels, mean, parseGrade, periodAverage, periodLabels,
+  formatGrade, getNem, levels, mean, nemLevels, parseGrade, periodAverage, periodLabels,
   recommendGradeRemovals, recordedOrCalculatedAverage, removableCount, semesterBreakdown, semesters,
+  schoolAreaKey,
 } from '@/lib/schoolGrades';
 import type { Level, Period, SchoolYear, Subject } from '@/lib/schoolGrades';
 import { readStoredValue, writeStoredValue } from '@/lib/storage';
 import { mergeSchoolImport } from '@/lib/mergeGradeImport';
+import type { SchoolYears } from '@/lib/mergeGradeImport';
+import './school/schoolGrades.css';
 
-const storageKey = 'claudelendario-school-grades-excel-v1';
+const legacyStorageKey = 'claudelendario-school-grades-excel-v1';
+const storageKey = 'claudelendario-school-courses-v1';
+const selectionKey = 'claudelendario-school-selected-course-v1';
 const periods: Period[] = [...semesters, 'annual'];
 
+type SchoolCourse = {
+  id: string;
+  name: string;
+  calendarYear?: number;
+  level?: Level;
+  grades: SchoolYear;
+};
+
+const courseLabel = ({ name, calendarYear }: SchoolCourse) => calendarYear ? `${name} · ${calendarYear}` : name;
+
 function loadSchoolYears() {
-  const years = readStoredValue<typeof importedSchoolYears | null>(storageKey, null) ?? structuredClone(importedSchoolYears);
+  const years = readStoredValue<typeof importedSchoolYears | null>(legacyStorageKey, null) ?? structuredClone(importedSchoolYears);
   for (const level of levels) {
-    const year = years[level];
+    const year = years[level] ?? (years[level] = structuredClone(importedSchoolYears[level]));
     if (year.workbookLayoutApplied) continue;
     const original = importedSchoolYears[level];
     for (const semester of semesters) {
@@ -56,26 +74,66 @@ function loadSchoolYears() {
   return years;
 }
 
-export function SchoolGrades() {
-  const [years, setYears] = useState(loadSchoolYears);
-  const [tab, setTab] = useState<'grades' | 'paes'>('grades');
+function loadCourses(): SchoolCourse[] {
+  const stored = readStoredValue<SchoolCourse[] | null>(storageKey, null);
+  if (Array.isArray(stored)) return stored;
+  const years = loadSchoolYears();
+  return levels.map((level) => ({ id: level, name: level, level, grades: years[level] }));
+}
+
+export type SchoolView = 'grades' | 'paes' | 'schedule';
+
+export function SchoolGrades({ view, onViewChange }: {
+  view?: SchoolView;
+  onViewChange?: (view: SchoolView) => void;
+} = {}) {
+  const [courses, setCourses] = useState(loadCourses);
+  const [selectedTab, setSelectedTab] = useState<SchoolView>('grades');
+  const tab = view ?? selectedTab;
+  const [timetables, setTimetables] = useState(loadCourseTimetables);
+  const [previousSchedule] = useState(loadPreviousSchoolSchedule);
   const [period, setPeriod] = useState<Period>('firstSemester');
-  const [level, setLevel] = useState<Level>('III° Medio');
+  const [selectedId, setSelectedId] = useState(() => readStoredValue(selectionKey, 'III° Medio'));
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [settings, setSettings] = useState<number | null>(null);
   const [addingSubject, setAddingSubject] = useState(false);
+  const [addingCourse, setAddingCourse] = useState(false);
+
+  const course = courses.find(({ id }) => id === selectedId) ?? courses[0];
+  const year = course?.grades;
+  const { subjects = [] } = year ?? {};
+  const coursesByYear = [...courses].sort((a, b) => (b.calendarYear ?? 0) - (a.calendarYear ?? 0));
+  const annualAverages = nemLevels.map((level) => coursesByYear
+    .filter((item) => item.level === level)
+    .map(({ grades }) => recordedOrCalculatedAverage(grades))
+    .find((average) => average !== null) ?? null);
 
   useEffect(() => {
-    writeStoredValue(storageKey, years);
-  }, [years]);
+    writeStoredValue(storageKey, courses);
+  }, [courses]);
 
-  const year = years[level];
-  const { subjects } = year;
-  const annualAverages = levels.map((option) => recordedOrCalculatedAverage(years[option]));
+  useEffect(() => {
+    writeStoredValue(selectionKey, selectedId);
+  }, [selectedId]);
+
+  useEffect(() => {
+    const sync = (event: StorageEvent) => {
+      if (event.key === courseTimetablesKey || event.key === null) setTimetables(loadCourseTimetables());
+    };
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
+
+  const updateTimetables = (update: (current: CourseTimetables) => CourseTimetables) => {
+    const next = update(loadCourseTimetables());
+    writeStoredValue(courseTimetablesKey, next);
+    setTimetables(next);
+  };
+
   const nem = getNem(annualAverages);
   const annualCount = annualAverages.filter((grade) => grade !== null).length;
   const average = periodAverage(subjects, period);
-  const recorded = period === 'annual' ? year.recordedAverage : undefined;
+  const recorded = period === 'annual' ? year?.recordedAverage : undefined;
   const annualTrend = period === 'annual' && average === null
     ? mean(semesters.flatMap((semester) => {
       const result = periodAverage(subjects, semester);
@@ -83,10 +141,17 @@ export function SchoolGrades() {
     }))
     : null;
   const activeSemesters = period === 'annual' ? semesters : [period];
-  const removals = year.removedGrades?.filter((item) => period === 'annual' || period === item.semester) ?? [];
+  const subjectUnitKey = (subject: Subject) => subject.area
+    ? 'area:' + schoolAreaKey(subject.area)
+    : 'subject:' + subject.name;
+  const subjectCount = new Set(subjects.map(subjectUnitKey)).size;
+  const activeSubjectCount = new Set(subjects
+    .filter((subject) => activeSemesters.some((semester) => subject[semester].length > 0))
+    .map(subjectUnitKey)).size;
+  const removals = year?.removedGrades?.filter((item) => period === 'annual' || period === item.semester) ?? [];
 
   const changeYear = (update: (year: SchoolYear) => SchoolYear) => {
-    setYears((current) => ({ ...current, [level]: update(current[level]) }));
+    setCourses((current) => current.map((item) => item.id === course?.id ? { ...item, grades: update(item.grades) } : item));
   };
 
   const updateSubject = (index: number, update: (subject: Subject) => Subject) => {
@@ -98,44 +163,122 @@ export function SchoolGrades() {
   const resetEditors = () => {
     setSettings(null);
     setAddingSubject(false);
+    setAddingCourse(false);
   };
 
+  const changeTab = (next: SchoolView) => {
+    resetEditors();
+    if (onViewChange) onViewChange(next);
+    else setSelectedTab(next);
+  };
+
+  const selectCourse = (id: string) => {
+    resetEditors();
+    setSelectedId(id);
+  };
+
+  const isCurrentCourse = Boolean(course && timetables.currentCourseId === course.id);
+  const activeCourse = courses.find(({ id }) => id === timetables.currentCourseId);
+
   return (
-    <div className="academic-content">
-      <div className="academic-tabs">
-        <button aria-pressed={tab === 'grades'} className={tab === 'grades' ? 'academic-tab-active' : ''} onClick={() => { resetEditors(); setTab('grades'); }}>Notas</button>
-        <button aria-pressed={tab === 'paes'} className={tab === 'paes' ? 'academic-tab-active' : ''} onClick={() => { resetEditors(); setTab('paes'); }}>PAES & NEM</button>
-      </div>
-      {tab === 'paes' ? <PaesSimulator annualAverages={annualAverages} /> : (
+    <div className="academic-content school-grades">
+      {(!view || tab !== 'paes') && <div className="academic-tabs">
+        <button aria-pressed={tab === 'grades'} className={tab === 'grades' ? 'academic-tab-active' : ''} onClick={() => changeTab('grades')}>Notas</button>
+        {!view && <button aria-pressed={tab === 'paes'} className={tab === 'paes' ? 'academic-tab-active' : ''} onClick={() => changeTab('paes')}>PAES & NEM</button>}
+        <button aria-pressed={tab === 'schedule'} className={tab === 'schedule' ? 'academic-tab-active' : ''} onClick={() => changeTab('schedule')}>Horario escolar</button>
+      </div>}
+      {tab === 'paes' ? <PaesSimulator annualAverages={annualAverages} /> : tab === 'schedule' ? (
+        course ? <>
+          <div className="school-schedule-course">
+            <label className="select-control">Curso
+              <select value={course.id} onChange={(event) => selectCourse(event.target.value)}>
+                {courses.map((item) => <option key={item.id} value={item.id}>{courseLabel(item)}</option>)}
+              </select>
+            </label>
+            <button type="button" className={isCurrentCourse ? 'ghost-button' : 'primary-button'} onClick={() => updateTimetables((current) => ({
+              ...current,
+              currentCourseId: current.currentCourseId === course.id ? null : course.id,
+            }))}>{isCurrentCourse ? 'Quitar como curso actual' : 'Marcar como curso actual'}</button>
+            {previousSchedule && !timetables.importedPrevious && !timetables.byCourse[course.id] && (
+              <button type="button" className="ghost-button" onClick={() => updateTimetables((current) =>
+                current.importedPrevious || current.byCourse[course.id] ? current : {
+                  ...current, importedPrevious: true, byCourse: { ...current.byCourse, [course.id]: previousSchedule },
+                }
+              )}>Asignar el horario anterior a este curso</button>
+            )}
+            <small role="status">{activeCourse
+              ? 'En Calendario: ' + courseLabel(activeCourse)
+              : 'Marca un curso como actual para mostrar su horario en Calendario.'}</small>
+          </div>
+          <SchoolSchedule key={course.id} schedule={timetables.byCourse[course.id] ?? initialSchoolSchedule}
+            onChange={(update) => updateTimetables((current) => ({
+              ...current, byCourse: { ...current.byCourse, [course.id]: update(current.byCourse[course.id] ?? initialSchoolSchedule) },
+            }))} />
+        </> : <p>Agrega un curso en Notas para definir su horario.</p>
+      ) : (
         <>
-          <GradeImportActions kind="school" defaults={{ level, schoolPeriod: period === 'annual' ? 'firstSemester' : period, universityPeriod: '' }}
+          <GradeImportActions kind="school" defaults={{ level: course?.level ?? 'III° Medio', schoolPeriod: period === 'annual' ? 'firstSemester' : period, universityPeriod: '' }}
             onImport={(rows, mode) => {
               const imported = rows.filter((row) => row.kind === 'school');
               if (!imported.length) return;
-              const next = mergeSchoolImport(years, imported, mode);
-              writeStoredValue(storageKey, next);
-              setYears(next);
-              resetEditors();
-              setLevel(imported[0].level);
+              const targets = levels.map((level) => ({
+                level,
+                course: course?.level === level ? course : coursesByYear.find((item) => item.level === level),
+              }));
+              const existing = Object.fromEntries(targets.map(({ level, course }) => [level, course?.grades ?? { subjects: [] }])) as SchoolYears;
+              const merged = mergeSchoolImport(existing, imported, mode);
+              const importedLevels = new Set(imported.map(({ level }) => level));
+              const updates = targets.flatMap(({ level, course }): SchoolCourse[] => {
+                if (!importedLevels.has(level) && (mode === 'append' || !course)) return [];
+                return [{ ...(course ?? { id: level, name: level, level }), grades: merged[level] }];
+              });
+              const byId = new Map(updates.map((item) => [item.id, item]));
+              const existingIds = new Set(courses.map(({ id }) => id));
+              setCourses([...courses.map((item) => byId.get(item.id) ?? item), ...updates.filter(({ id }) => !existingIds.has(id))]);
+              selectCourse(targets.find(({ level }) => level === imported[0].level)?.course?.id ?? imported[0].level);
               setPeriod(imported[0].period);
             }} />
-          <div className="academic-controls">
-            <div className="segmented-control">
+          <div className="academic-controls school-course-controls">
+            {course && <div className="segmented-control">
               {periods.map((option) => (
                 <button key={option} aria-pressed={period === option} className={period === option ? 'segment-active' : ''} onClick={() => { resetEditors(); setPeriod(option); }}>
                   {periodLabels[option]}
                 </button>
               ))}
+            </div>}
+            <div className="school-course-actions">
+              {course && <label className="select-control">
+                Curso
+                <select value={course.id} onChange={(event) => selectCourse(event.target.value)}>
+                  {courses.map((item) => <option key={item.id} value={item.id}>{courseLabel(item)}</option>)}
+                </select>
+                <ChevronDown size={14} aria-hidden="true" />
+              </label>}
+              <button className="ghost-button" type="button" aria-expanded={addingCourse} onClick={() => setAddingCourse(!addingCourse)}>
+                <Plus size={15} aria-hidden="true" /> Agregar curso
+              </button>
+              {course && <button className="delete-button" type="button" onClick={() => {
+                if (!window.confirm(`¿Eliminar ${courseLabel(course)}? Se borrarán sus asignaturas, notas y horario.`)) return;
+                updateTimetables((current) => {
+                  const byCourse = { ...current.byCourse };
+                  delete byCourse[course.id];
+                  return { ...current, byCourse, currentCourseId: current.currentCourseId === course.id ? null : current.currentCourseId };
+                });
+                const remaining = courses.filter(({ id }) => id !== course.id);
+                setCourses(remaining);
+                selectCourse(remaining[0]?.id ?? '');
+              }}>Eliminar curso</button>}
             </div>
-            <label className="select-control">
-              Nivel
-              <select value={level} onChange={(event) => { resetEditors(); setLevel(event.target.value as Level); }}>
-                {levels.map((option) => <option key={option}>{option}</option>)}
-              </select>
-              <ChevronDown size={14} aria-hidden="true" />
-            </label>
           </div>
+          {addingCourse && <AddCourseForm courses={courses} onClose={() => setAddingCourse(false)} onSave={(name, calendarYear) => {
+            const id = crypto.randomUUID();
+            const level = levels.find((item) => schoolAreaKey(item) === schoolAreaKey(name));
+            setCourses((current) => [...current, { id, name, calendarYear, level, grades: { subjects: [] } }]);
+            selectCourse(id);
+            setPeriod('firstSemester');
+          }} />}
 
+          {course && year ? <>
           <div className="grades-summary">
             <div aria-live="polite">
               <span>{period === 'annual' ? annualTrend === null ? 'Promedio anual calculado' : 'Tendencia anual' : periodLabels[period]}</span>
@@ -144,19 +287,19 @@ export function SchoolGrades() {
               {recorded !== undefined && <small>Promedio anual registrado {formatGrade(recorded)}</small>}
               {average === null && annualTrend === null && <small>Sin notas para el cálculo</small>}
             </div>
-            <div><span>Asignaturas</span><strong>{subjects.length}</strong>
-              <small>{subjects.filter((subject) => activeSemesters.some((semester) => subject[semester].length)).length} con notas en este período</small>
+            <div><span>Asignaturas</span><strong>{subjectCount}</strong>
+              <small>{activeSubjectCount} con notas en este período</small>
             </div>
             <div><span>NEM estimado</span><strong>{formatGrade(nem)}</strong><small>{annualCount} de 4 niveles con promedio anual</small></div>
             <button onClick={() => setAssistantOpen(!assistantOpen)} aria-expanded={assistantOpen}>
               <Sparkles size={17} /><span>Asistente para borrar notas</span>
             </button>
           </div>
-          {assistantOpen && <DeleteAssistant key={level + period} subjects={subjects} period={period} />}
+          {assistantOpen && <DeleteAssistant key={course.id + period} subjects={subjects} period={period} />}
 
-          <div className="grades-card">
+          <div className="grades-card" data-school-period={period}>
             <div className="card-title-row">
-              <div><h3>Mis asignaturas</h3><p>Notas y ponderaciones de {level}</p></div>
+              <div><h3>Mis asignaturas</h3><p>Notas y ponderaciones de {courseLabel(course)}</p></div>
               <button className="ghost-button" aria-expanded={addingSubject} onClick={() => setAddingSubject(!addingSubject)}>
                 <Plus size={15} /> Asignatura
               </button>
@@ -168,11 +311,11 @@ export function SchoolGrades() {
               }));
               setAddingSubject(false);
             }} />}
-            {period === 'annual' && <AnnualAverageForm key={level} value={year.recordedAverage} onSave={(value) => {
+            {period === 'annual' && <AnnualAverageForm key={course.id} value={year.recordedAverage} onSave={(value) => {
               changeYear((current) => ({ ...current, recordedAverage: value }));
             }} />}
 
-            <SchoolGradeSheet key={level + period} year={year} period={period} onChange={changeYear}
+            <SchoolGradeSheet key={course.id + period} year={year} period={period} onChange={changeYear}
               onSettings={(index) => setSettings(settings === index ? null : index)} />
             {settings !== null && subjects[settings] && <SubjectSettings key={settings} subject={subjects[settings]}
               areas={subjects.flatMap((item) => item.area ? [item.area] : [])} onSave={(weight, area) => {
@@ -202,9 +345,38 @@ export function SchoolGrades() {
             </details>
             <div className="weight-note"><CircleHelp size={15} /> Usa «Peso o área» para agrupar asignaturas. Cada área aporta un único promedio semestral.</div>
           </div>
+          </> : <p role="status">Todavía no hay cursos. Agrega uno para registrar tus notas.</p>}
         </>
       )}
     </div>
+  );
+}
+
+function AddCourseForm({ courses, onClose, onSave }: {
+  courses: SchoolCourse[]; onClose: () => void; onSave: (name: string, calendarYear: number) => void;
+}) {
+  const [name, setName] = useState('');
+  const [calendarYear, setCalendarYear] = useState(String(new Date().getFullYear()));
+  const [error, setError] = useState('');
+  return (
+    <form className="school-inline-form" onSubmit={(event) => {
+      event.preventDefault();
+      const trimmed = name.trim();
+      const year = Number(calendarYear);
+      if (!trimmed) {
+        setError('Escribe el nombre del curso.');
+      } else if (courses.some((course) => course.calendarYear === year && schoolAreaKey(course.name) === schoolAreaKey(trimmed))) {
+        setError('Ya existe un curso con ese nombre y año.');
+      } else {
+        onSave(trimmed, year);
+      }
+    }}>
+      <label>Nombre del curso<input autoFocus required value={name} placeholder="8° Básico" onChange={(event) => { setName(event.target.value); setError(''); }} /></label>
+      <label>Año<input required type="number" min="1" max="9999" step="1" value={calendarYear} onChange={(event) => { setCalendarYear(event.target.value); setError(''); }} /></label>
+      <button className="primary-button" type="submit">Crear curso</button>
+      <button className="ghost-button" type="button" onClick={onClose}>Cancelar</button>
+      {error && <small role="alert">{error}</small>}
+    </form>
   );
 }
 
@@ -291,7 +463,7 @@ function DeleteAssistant({ subjects, period }: { subjects: Subject[]; period: Pe
     <div className="assistant-card school-assistant">
       <div className="assistant-heading">
         <div className="assistant-icon"><Sparkles size={17} /></div>
-        <div><strong>Asistente para borrar notas</strong><p>Conserva al menos una nota por asignatura y semestre.</p></div>
+        <div><strong>Asistente para borrar notas</strong><p>Conserva al menos una nota por asignatura o área y semestre.</p></div>
         <span className="assistant-average">Promedio actual {formatGrade(current)}</span>
       </div>
       {result && maximum > 0 ? (

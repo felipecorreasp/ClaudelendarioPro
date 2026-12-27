@@ -1,4 +1,5 @@
-export type Page = 'calendar' | 'academic' | 'settings';
+export type Page = 'calendar' | 'school-grades' | 'school-schedule' | 'paes' | 'university-grades' | 'curriculum'
+  | 'schedule' | 'progress' | 'friends' | 'settings';
 export type AcademicMode = 'school' | 'university';
 export type CalendarViewMode = 'day' | 'week' | 'month';
 export type Theme = 'light' | 'dark';

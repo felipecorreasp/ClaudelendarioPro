@@ -1,0 +1,86 @@
+.school-grades .school-course-controls,
+.school-course-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.school-course-actions,
+.school-course-actions .select-control {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.school-course-actions select {
+  min-width: 0;
+}
+
+.school-informative-heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+}
+
+.school-informative-columns {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 3px -8px -3px;
+  border-top: 1px solid var(--line);
+}
+
+.school-grades .school-informative-control {
+  justify-self: center;
+  min-width: 20px;
+  min-height: 20px;
+  padding: 0 3px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.school-grades .school-informative-control:hover:not(:disabled),
+.school-grades .school-informative-control:focus-visible {
+  background: var(--soft);
+  color: var(--text);
+}
+
+.school-grades .school-informative-control:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.school-grades .school-informative-delete {
+  border-left: 1px solid var(--line);
+}
+
+.school-grades .school-grade-sheet {
+  --school-average-background: color-mix(in srgb, var(--text) 6%, var(--surface));
+}
+
+.school-grades .school-grade-sheet :is(th, td),
+.school-grades .school-grade-sheet thead th[data-informative-shade],
+.school-grades .school-grade-sheet :is(thead, tfoot) > tr > :first-child {
+  background: var(--surface);
+  font-weight: 400;
+}
+
+.school-grades .school-grade-sheet tbody th strong,
+.school-grades .school-grade-sheet thead th {
+  font-weight: 500;
+}
+
+.school-grades .school-grade-sheet .grade-sheet-input:hover {
+  background: transparent;
+}
+
+.school-grades .school-grade-sheet .grade-sheet-result,
+.school-grades .school-grade-sheet .grade-area-row > :is(th, td),
+.school-grades .grades-card:not([data-school-period='annual']) .school-grade-sheet tfoot > tr > *,
+.school-grades .grades-card[data-school-period='annual'] .school-grade-sheet thead th:not(:first-child),
+.school-grades .grades-card[data-school-period='annual'] .school-grade-sheet tbody td:not([colspan]) {
+  background: var(--school-average-background);
+  font-weight: 700;
+}

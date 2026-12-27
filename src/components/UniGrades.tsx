@@ -4,6 +4,7 @@ import type { SetStateAction } from 'react';
 import { CurriculumMap } from '@/components/CurriculumMap';
 import { GradeImportActions } from '@/components/GradeImportDialog';
 import { UniversityAssessmentSheet } from '@/components/UniversityAssessmentSheet';
+import { CourseGoal } from '@/components/university/CourseGoal';
 import { ScheduleBuilder } from '@/components/ScheduleBuilder';
 import type { SendSchedule } from '@/components/ScheduleBuilder';
 import { curriculumCourses, universityCourses, universityWorkbook } from '@/data/mockData';
@@ -58,8 +59,11 @@ function initialCourses() {
   return [...universityCourses, ...custom];
 }
 
-export function UniGrades({ onSendSchedule }: { onSendSchedule: SendSchedule }) {
-  const [tab, setTab] = useState<'grades' | 'curriculum' | 'schedule'>('grades');
+export type UniversityView = 'grades' | 'curriculum' | 'schedule';
+
+export function UniGrades({ onSendSchedule, view }: { onSendSchedule: SendSchedule; view?: UniversityView }) {
+  const [selectedTab, setTab] = useState<UniversityView>('grades');
+  const tab = view ?? selectedTab;
   const [semester, setSemester] = useState(universitySemesters[0]);
   const [showAdd, setShowAdd] = useState(false);
   const [university, setUniversity] = useState(() => {
@@ -131,11 +135,11 @@ export function UniGrades({ onSendSchedule }: { onSendSchedule: SendSchedule }) 
 
   return (
     <div className="academic-content uni-academic-content">
-      <div className="academic-tabs">
+      {!view && <div className="academic-tabs">
         <button aria-pressed={tab === 'grades'} className={tab === 'grades' ? 'academic-tab-active' : ''} onClick={() => setTab('grades')}>Notas por semestre</button>
         <button aria-pressed={tab === 'curriculum'} className={tab === 'curriculum' ? 'academic-tab-active' : ''} onClick={() => { setTab('curriculum'); setShowAdd(false); }}>Malla & horarios</button>
         <button aria-pressed={tab === 'schedule'} className={tab === 'schedule' ? 'academic-tab-active' : ''} onClick={() => { setTab('schedule'); setShowAdd(false); }}>Generador de horarios</button>
-      </div>
+      </div>}
       {tab === 'curriculum' ? <CurriculumMap courses={curriculum} academicCourseIds={academicCourseIds} onCoursesChange={setCurriculum} />
         : tab === 'schedule' ? <ScheduleBuilder curriculum={curriculum} onSend={onSendSchedule} /> : (
         <>
@@ -266,6 +270,7 @@ function CourseCard({ course, candidates, onAssessmentsChange, onSync, onLink }:
           )}
         </div>
       </div>
+      <CourseGoal course={course} />
       {tracking && saved !== null && !synced && (
         <p className="uni-course-hint uni-current-note">{recorded === null ? 'Nota importada' : 'Nota actual en la malla'} {formatGrade(saved)}</p>
       )}

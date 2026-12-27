@@ -2,6 +2,8 @@ import { CalendarPlus, ChevronLeft, ChevronRight, Plus, Search, Trash2, Upload }
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { CourseReviewsLink } from '@/components/CourseReviewsLink';
+import { ScheduleTextImport } from '@/components/schedule/ScheduleTextImport';
+import { mergeTextSchedule } from '@/components/schedule/parseScheduleText';
 import { buscacursosApiUrl, canScheduleSection, fetchOfficialCourses, toScheduleCourse } from '@/lib/buscacursos';
 import type { OfficialCourse } from '@/lib/buscacursos';
 import { activityTypes, defaultScheduleFilters, normalizeCourseCode, parseUcModules, scheduleCombinations, scheduleDateKey, scheduleEvents, ucDays, ucModules } from '@/lib/schedule';
@@ -44,7 +46,8 @@ export function ScheduleBuilder({ curriculum, onSend }: {
   const selection = options.optionAt(position);
   const activeCourse = courses.find((course) => course.code === editor?.code);
   const campuses = [...new Set(courses.flatMap((course) => course.sections.map((section) => section.campus)).filter(Boolean))].sort();
-  const courseCatalog = [...new Map(curriculum.map((course) => [normalizeCourseCode(course.sigla), course])).values()];
+  const catalogByCode = new Map(curriculum.map((course) => [normalizeCourseCode(course.sigla), course]));
+  const courseCatalog = [...catalogByCode.values()];
   const credits = selection.reduce((total, { section }) => total + section.credits, 0);
 
   const updateCourses = (update: (courses: ScheduleCourse[]) => ScheduleCourse[]) => {
@@ -88,6 +91,12 @@ export function ScheduleBuilder({ curriculum, onSend }: {
       </div>
       {notice && <p className={notice.error ? 'uc-inline-error' : 'uc-inline-status'} role={notice.error ? 'alert' : 'status'}>{notice.text}</p>}
       {storageError && <p className="uc-inline-error" role="alert">El navegador no pudo guardar los cambios del generador.</p>}
+      <ScheduleTextImport onImport={(incoming) => {
+        updateCourses((current) => mergeTextSchedule(current, incoming, catalogByCode));
+        setEditor(null);
+        const sections = incoming.reduce((count, course) => count + course.sections.length, 0);
+        setNotice({ text: `Importación de texto completada · ${incoming.length} ramo(s) y ${sections} sección(es).`, error: false });
+      }} />
       <div className="uc-schedule-layout">
         <div className="uc-schedule-config">
           <BuscaCursosSearch courses={courses} onChoose={(course) => {

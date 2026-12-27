@@ -1,7 +1,8 @@
 import type { SchoolSubject } from '@/types';
 
-export const levels = ['I° Medio', 'II° Medio', 'III° Medio', 'IV° Medio'] as const;
+export const levels = ['5° Básico', '6° Básico', '7° Básico', 'I° Medio', 'II° Medio', 'III° Medio', 'IV° Medio'] as const;
 export type Level = (typeof levels)[number];
+export const nemLevels = ['I° Medio', 'II° Medio', 'III° Medio', 'IV° Medio'] as const;
 export const semesters = ['firstSemester', 'secondSemester'] as const;
 export type Semester = (typeof semesters)[number];
 export type Period = Semester | 'annual';
@@ -143,7 +144,8 @@ export function getNem(annualAverages: (number | null)[]): number | null {
 
 export function removableCount(subjects: Subject[], period: Period) {
   const activeSemesters = period === 'annual' ? semesters : [period];
-  return sum(subjects.flatMap((subject) => activeSemesters.map((semester) => Math.max(0, subject[semester].length - 1))));
+  return sum(activeSemesters.flatMap((semester) => unitsFor(subjects, semester)
+    .map(({ subjectGrades }) => Math.max(0, subjectGrades.flat().length - 1))));
 }
 
 export function recommendGradeRemovals(subjects: Subject[], period: Period, limit: number) {
@@ -159,11 +161,9 @@ export function recommendGradeRemovals(subjects: Subject[], period: Period, limi
     const semesterWeight = sum(units.map(({ weight }) => weight));
     for (const { weight, subjectGrades } of units) {
       const allGrades = subjectGrades.flat();
-      // Keep one highest grade per subject. Any fixed number of removals from this unit
+      // Keep one highest grade per unit. Any fixed number of removals from this unit
       // yields the greatest remaining mean by removing the lowest eligible grades.
-      const eligible = subjectGrades.flatMap((grades) =>
-        [...grades].sort((left, right) => left.grade - right.grade).slice(0, -1)
-      ).sort((left, right) => left.grade - right.grade);
+      const eligible = [...allGrades].sort((left, right) => left.grade - right.grade).slice(0, -1);
       const contribution = weight / semesterWeight / activeSemesters.length;
       const options = [sum(allGrades.map(({ grade }) => grade))];
       for (const grade of eligible.slice(0, budget)) options.push(options[options.length - 1] - grade.grade);

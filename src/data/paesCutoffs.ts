@@ -1,8 +1,30 @@
-export const comparisonYears = [2023, 2024, 2025, 2026] as const;
+export const comparisonYears = [2023, 2024, 2025, 2026, 2027] as const;
 export type ComparisonYear = typeof comparisonYears[number];
 export type FuenteTipo = 'oficial' | 'referencia';
 type Prueba = 'nem' | 'ranking' | 'lectora' | 'm1' | 'm2' | 'ciencias' | 'historia';
 export type Ponderaciones = Record<Prueba | 'electiva', number | null>;
+
+export interface Admision2027 {
+  carrera: string;
+  codigoDemre: string | null;
+  ponderaciones: Omit<Ponderaciones, 'electiva'>;
+  electivaHistoriaOCiencias: boolean | null;
+  exigeM2: boolean | null;
+  vacantes: number | null;
+  puntajeMinimoPostulacion: number | null;
+  fuenteUrl: string | null;
+  nota?: string;
+}
+
+interface ReferenciaSecundaria {
+  codigo?: string;
+  ponderaciones?: string;
+  vacantes?: number;
+  minimo?: string;
+  corte?: string;
+  fuente: string;
+  nota?: string;
+}
 
 interface CorteExterno {
   puntaje: number;
@@ -29,6 +51,9 @@ export interface ResultadoAdmision {
 }
 
 export interface AdmissionReference {
+  admision2027?: Admision2027;
+  referenciaPdf?: ReferenciaSecundaria;
+  soloAdmision2027?: boolean;
   universidad: string;
   sigla: string;
   carrera: string;
@@ -686,10 +711,164 @@ const uaiReferences = uaiRows.map(([carrera, primerSeleccionado, promedioPondera
   )))
 );
 
-export const admissionReferences: AdmissionReference[] = [
+
+const nominaPreliminar2027 = 'https://demre.cl/publicaciones/pdf/2027-26-06-01-nomina-preliminar-carreras-p2027.pdf';
+const ofertaDefinitiva2027 = 'https://demre.cl/publicaciones/pdf/2027-26-09-24-oferta-definitiva-carreras-p2027.pdf';
+const fcfm2027 = 'https://ingenieria.uchile.cl/admision/requisitos-de-postulacion';
+const derechoUchile2027 = 'https://admision.derecho.uchile.cl/';
+const novedades2027 = 'https://demre.cl/noticias/2026-09-29-novedades-oferta-carreras-p2027';
+const ponderacionesUai2027 = 'https://www.uai.cl/admision/ponderaciones-y-puntajes/ponderaciones';
+const obrasCivilesUai = 'https://www.uai.cl/admision/carreras/ingenieria-civil-obras-civiles';
+const medicinaUAndes = 'https://admision.uandes.cl/carreras/area-salud/medicina';
+const admisionRegularUdp = 'https://admision.udp.cl/vias-de-admision/admision-regular/';
+const psicologiaUdp = 'https://admision.udp.cl/carrera/psicologia/';
+
+const universityNames2027 = {
+  ...universityNames,
+  USACH: 'Universidad de Santiago de Chile',
+  UAndes: 'Universidad de los Andes',
+  UDP: 'Universidad Diego Portales',
+  UdeC: 'Universidad de Concepción',
+};
+
+type Admission2027Input = Partial<Omit<Admision2027, 'ponderaciones' | 'carrera'>> & {
+  pesos?: readonly [nem: number | null, ranking: number | null, lectora: number | null,
+    m1: number | null, m2: number | null, ciencias: number | null, historia: number | null];
+};
+
+// Arreglo del PDF «Admisión PAES Universidades Chilenas». Los campos ausentes se conservan como null.
+const officialRows2027: readonly [keyof typeof universityNames2027, string, Admission2027Input?][] = [
+  ['UC', 'Ingeniería Civil (Plan Común / Ingeniería)'],
+  ['UC', 'Medicina', { pesos: [null, null, null, null, 0, null, 0], codigoDemre: "12058", electivaHistoriaOCiencias: false, exigeM2: false, fuenteUrl: nominaPreliminar2027, nota: 'Requisitos tomados de la Nómina Preliminar 2027.' }],
+  ['UC', 'Derecho'],
+  ['UC', 'Ingeniería Comercial', { pesos: [20, 20, 10, 30, 10, 10, 10], codigoDemre: "12014", electivaHistoriaOCiencias: true, exigeM2: true, puntajeMinimoPostulacion: 485, fuenteUrl: ofertaDefinitiva2027 }],
+  ['UC', 'Arquitectura'],
+  ['UC', 'Psicología'],
+  ['UC', 'Enfermería'],
+  ['UC', 'Odontología'],
+  ['UChile', 'Ingeniería Civil (Plan Común)', { pesos: [10, 25, 10, 20, 20, 15, 0], codigoDemre: "11045", electivaHistoriaOCiencias: false, exigeM2: true, vacantes: 710, fuenteUrl: fcfm2027 }],
+  ['UChile', 'Medicina'],
+  ['UChile', 'Derecho', { pesos: [20, 20, 25, 10, 0, 0, 25], electivaHistoriaOCiencias: false, exigeM2: false, vacantes: 400, fuenteUrl: derechoUchile2027 }],
+  ['UChile', 'Ingeniería Comercial'],
+  ['UChile', 'Arquitectura'],
+  ['UChile', 'Psicología'],
+  ['UChile', 'Enfermería'],
+  ['UChile', 'Odontología'],
+  ['USM', 'Ingeniería Civil (Plan Común / especialidades principales)'],
+  ['USM', 'Medicina'],
+  ['USM', 'Derecho'],
+  ['USM', 'Ingeniería Comercial'],
+  ['USM', 'Arquitectura'],
+  ['USM', 'Psicología'],
+  ['USM', 'Enfermería'],
+  ['USM', 'Odontología'],
+  ['USACH', 'Ingeniería Civil (Plan Común / especialidades principales)'],
+  ['USACH', 'Ingeniería Civil Informática Plan Común', { fuenteUrl: novedades2027 }],
+  ['USACH', 'Medicina'],
+  ['USACH', 'Derecho'],
+  ['USACH', 'Ingeniería Comercial'],
+  ['USACH', 'Arquitectura'],
+  ['USACH', 'Psicología'],
+  ['USACH', 'Enfermería'],
+  ['USACH', 'Odontología'],
+  ['UAI', 'Ingeniería Civil (Plan Común - 7 especialidades)', { pesos: [10, 25, 10, 40, 5, 10, 10], electivaHistoriaOCiencias: true, exigeM2: true, fuenteUrl: ponderacionesUai2027 }],
+  ['UAI', 'Ingeniería Civil Industrial', { pesos: [10, 25, 10, 40, 5, 10, 10], electivaHistoriaOCiencias: true, exigeM2: true, fuenteUrl: ponderacionesUai2027 }],
+  ['UAI', 'Ingeniería Civil en Obras Civiles', { pesos: [10, 25, 10, 40, 5, 10, 10], electivaHistoriaOCiencias: true, exigeM2: true, fuenteUrl: obrasCivilesUai }],
+  ['UAI', 'Medicina'],
+  ['UAI', 'Derecho', { pesos: [10, 30, 40, 10, 0, 10, 10], electivaHistoriaOCiencias: true, exigeM2: false, fuenteUrl: ponderacionesUai2027 }],
+  ['UAI', 'Ingeniería Comercial', { pesos: [10, 25, 10, 45, 0, 10, 10], electivaHistoriaOCiencias: true, exigeM2: false, fuenteUrl: ponderacionesUai2027 }],
+  ['UAI', 'Arquitectura'],
+  ['UAI', 'Doble Título Arquitectura + Ingeniería Civil Industrial', { pesos: [10, 25, 10, 40, 5, 10, 10], electivaHistoriaOCiencias: true, exigeM2: true, fuenteUrl: ponderacionesUai2027 }],
+  ['UAI', 'Psicología', { pesos: [10, 30, 30, 20, 0, 10, 10], electivaHistoriaOCiencias: true, exigeM2: false, fuenteUrl: ponderacionesUai2027 }],
+  ['UAI', 'Enfermería'],
+  ['UAI', 'Odontología'],
+  ['UAndes', 'Ingeniería Civil (Plan Común / especialidades principales)'],
+  ['UAndes', 'Medicina', { pesos: [10, 15, 20, 35, 0, 20, 0], electivaHistoriaOCiencias: false, exigeM2: false, fuenteUrl: medicinaUAndes, nota: 'La ficha oficial citada no identifica el año de las ponderaciones.' }],
+  ['UAndes', 'Derecho'],
+  ['UAndes', 'Ingeniería Comercial'],
+  ['UAndes', 'Arquitectura'],
+  ['UAndes', 'Psicología'],
+  ['UAndes', 'Enfermería'],
+  ['UAndes', 'Odontología'],
+  ['UDP', 'Ingeniería Civil (Plan Común / especialidades principales)', { puntajeMinimoPostulacion: 500, fuenteUrl: admisionRegularUdp }],
+  ['UDP', 'Medicina', { puntajeMinimoPostulacion: 650, fuenteUrl: admisionRegularUdp }],
+  ['UDP', 'Derecho', { puntajeMinimoPostulacion: 600, fuenteUrl: admisionRegularUdp }],
+  ['UDP', 'Ingeniería Comercial', { pesos: [10, null, 10, null, null, null, null], puntajeMinimoPostulacion: 530, fuenteUrl: admisionRegularUdp }],
+  ['UDP', 'Arquitectura', { pesos: [10, null, 20, null, null, null, null], puntajeMinimoPostulacion: 500, fuenteUrl: admisionRegularUdp }],
+  ['UDP', 'Psicología', { pesos: [null, 35, 25, 10, null, null, null], electivaHistoriaOCiencias: true, puntajeMinimoPostulacion: 600, fuenteUrl: psicologiaUdp }],
+  ['UDP', 'Enfermería', { puntajeMinimoPostulacion: 500, fuenteUrl: admisionRegularUdp }],
+  ['UDP', 'Odontología', { puntajeMinimoPostulacion: 550, fuenteUrl: admisionRegularUdp }],
+  ['UdeC', 'Ingeniería Civil (Plan Común / especialidades principales)'],
+  ['UdeC', 'Medicina'],
+  ['UdeC', 'Derecho'],
+  ['UdeC', 'Ingeniería Comercial'],
+  ['UdeC', 'Arquitectura'],
+  ['UdeC', 'Psicología'],
+  ['UdeC', 'Enfermería'],
+  ['UdeC', 'Odontología'],
+];
+
+const secondaryRows: readonly [string, string, ReferenciaSecundaria][] = [
+  ['UC', 'Medicina', { codigo: '12058', ponderaciones: 'NEM 20 %, Ranking 20 %, Lectora 15 %, M1 20 %, Ciencias 25 %', vacantes: 95, minimo: '485 (Admisión 2024)', corte: '958,4 / 958,4', fuente: 'Preu Filadd, PRO Universitas y Oferta Definitiva 2024', nota: 'La Oferta Definitiva 2024 registraba 82 vacantes.' }],
+  ['UC', 'Enfermería', { codigo: '12057', ponderaciones: 'NEM 20 %, Ranking 25 %, Lectora 10 %, M1 20 %, Ciencias 25 %', fuente: 'Preu Filadd y PocketNote' }],
+  ['UC', 'Arquitectura', { ponderaciones: 'NEM 20 %, Ranking 20 %, Lectora 15 %, M1 35 %, Historia o Ciencias 10 %', vacantes: 60, minimo: '485', corte: '855,2 / 855,2', fuente: 'PRO Universitas y Oferta Definitiva 2024', nota: 'La oferta de 2024 consignaba estas mismas ponderaciones, mínimo 485 y columnas de vacantes 66 / 70.' }],
+  ['UC', 'Ingeniería', { codigo: '12039', corte: '— / 898,10', fuente: 'PocketNote y Preu M30M' }],
+  ['UC', 'Derecho', { codigo: '12021', corte: '872,35 (año sin confirmar)', fuente: 'PocketNote y Preu Filadd', nota: 'Filadd lo titula «2027». El PDF advierte que la selección 2027 todavía estaba pendiente.' }],
+  ['UChile', 'Medicina', { codigo: '11083', ponderaciones: 'NEM 10 %, Ranking 20 %', vacantes: 190, corte: '931,2 / 930,4', fuente: 'PocketNote y PRO Universitas' }],
+  ['UChile', 'Ingeniería Civil (Plan Común)', { codigo: '11045', corte: '833,85 / 832,40', fuente: 'Preu M30M' }],
+  ['UChile', 'Arquitectura', { corte: '741,0', fuente: 'PRO Universitas' }],
+  ['USM', 'Arquitectura', { corte: '748,3 (sede sin especificar)', fuente: 'PRO Universitas' }],
+  ['USACH', 'Medicina', { ponderaciones: 'NEM 10 %, Ranking 40 %', vacantes: 40, corte: '939,4 / 937,8', fuente: 'PRO Universitas' }],
+  ['USACH', 'Arquitectura', { corte: '731,7', fuente: 'PRO Universitas' }],
+  ['UAndes', 'Medicina', { ponderaciones: 'NEM 10 %, Ranking 15 %', vacantes: 72, corte: '944,0 / 943,8', fuente: 'PRO Universitas', nota: 'Para Bachillerato de Medicina, la misma fuente cita 100 vacantes, NEM 10 %, Ranking 15 % y corte 905,6.' }],
+  ['UDP', 'Medicina', { ponderaciones: 'NEM 10 %, Ranking 20 %', vacantes: 65, corte: '930,9 / 930,9', fuente: 'PRO Universitas' }],
+  ['UdeC', 'Medicina', { ponderaciones: 'NEM 15 %, Ranking 25 %', vacantes: 100, corte: '953,2 / 952,2', fuente: 'PRO Universitas' }],
+  ['UdeC', 'Arquitectura', { corte: '747,9', fuente: 'PRO Universitas' }],
+];
+
+const existingNames2027: Record<string, string> = {
+  'UC|Ingeniería Civil (Plan Común / Ingeniería)': 'Ingeniería',
+  'UAI|Ingeniería Civil (Plan Común - 7 especialidades)': 'Ingeniería Civil (Plan Común)',
+};
+
+const historicalReferences: AdmissionReference[] = [
   ...ucReferences,
   ...uchileReferences,
   ...usmReferences,
   ...uaiReferences,
   ...previousReferences.filter((item) => !(item.sigla in universityNames)),
+];
+
+const additions2027: AdmissionReference[] = [];
+const updates2027 = new Map<AdmissionReference, AdmissionReference>();
+
+for (const [sigla, nombrePdf, record = {}] of officialRows2027) {
+  const carrera = existingNames2027[`${sigla}|${nombrePdf}`] ?? nombrePdf;
+  const matches = historicalReferences.filter((item) => item.sigla === sigla &&
+    ((record.codigoDemre && item.codigoDemre === record.codigoDemre) || item.carrera === carrera));
+  const previous = matches.length === 1 ? matches[0] : undefined;
+  const [nem = null, ranking = null, lectora = null, m1 = null, m2 = null, ciencias = null, historia = null] = record.pesos ?? [];
+  const ponderaciones = { nem, ranking, lectora, m1, m2, ciencias, historia };
+  const item: AdmissionReference = {
+    ...(previous ?? {
+      sigla, universidad: universityNames2027[sigla], carrera, sede: '', codigoDemre: null,
+      ponderaciones: { nem: null, ranking: null, lectora: null, m1: null, m2: null, ciencias: null, historia: null },
+      cortes: {}, fuente: null, fuenteTipo: 'referencia', soloAdmision2027: true,
+    }),
+    admision2027: {
+      carrera: nombrePdf, codigoDemre: record.codigoDemre ?? null, ponderaciones,
+      electivaHistoriaOCiencias: record.electivaHistoriaOCiencias ?? null,
+      exigeM2: record.exigeM2 ?? null, vacantes: record.vacantes ?? null,
+      puntajeMinimoPostulacion: record.puntajeMinimoPostulacion ?? null,
+      fuenteUrl: record.fuenteUrl ?? null, nota: record.nota,
+    },
+    referenciaPdf: secondaryRows.find(([university, program]) => university === sigla && program === carrera)?.[2],
+  };
+  if (previous) updates2027.set(previous, item);
+  else additions2027.push(item);
+}
+
+export const admissionReferences: AdmissionReference[] = [
+  ...historicalReferences.map((item) => updates2027.get(item) ?? item),
+  ...additions2027,
 ];

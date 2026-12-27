@@ -1,4 +1,4 @@
-import { levels } from '@/lib/schoolGrades';
+import { levels, nemLevels } from '@/lib/schoolGrades';
 import type { Level, Period } from '@/lib/schoolGrades';
 import { normalizeUniversityGrade } from '@/lib/universityGrades';
 
@@ -97,11 +97,14 @@ export function conflictingCredits(rows: ImportRow[]): string | null {
 }
 
 export function schoolLevel(value: string): Level | undefined {
-  const found = normalizeLabel(value).match(/^(iv|iii|ii|i|[1-4])(?:[°ºo]|\s|$)/);
+  const found = normalizeLabel(value).match(/^(iv|iii|ii|i|[1-7])(?:[°ºo]|\s|$)/);
   if (!found) return undefined;
-  const positions = ['i', 'ii', 'iii', 'iv'];
-  const position = /^\d$/.test(found[1]) ? Number(found[1]) - 1 : positions.indexOf(found[1]);
-  return levels[position];
+  if (/^\d$/.test(found[1])) {
+    const grade = Number(found[1]);
+    return grade <= 4 ? nemLevels[grade - 1] : levels[grade - 5];
+  }
+  const position = ['i', 'ii', 'iii', 'iv'].indexOf(found[1]);
+  return nemLevels[position];
 }
 
 export function schoolPeriod(value: string): Period | undefined {
@@ -242,7 +245,7 @@ function parseOriginalSchool(sheet: SheetData): ParsedSheet {
   const get = (row: number, col: number) => cellText(sheet.rows[row - 1]?.[col]);
   const subjectName = (name: string) => ['h del arte', 'h del a'].includes(normalizeLabel(name)) ? 'Historia del Arte' : name;
   configurations.forEach(({ first, second, annual, deleted }, index) => {
-    const level = levels[index];
+    const level = nemLevels[index];
     const add = (row: number, period: Period, subject: string, value: string, removed = false, evaluation = '') => {
       const grade = normalizeUniversityGrade(value);
       if (grade !== null) entries.push({ kind: 'school', sheet: sheet.name, row, level, period, subject: subjectName(subject), evaluation, grade, removed });

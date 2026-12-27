@@ -1,0 +1,26 @@
+.uc-text-import { margin-bottom: 12px; }
+.uc-text-import summary { width: fit-content; cursor: pointer; font-weight: 600; }
+.uc-text-import form { display: grid; gap: 10px; margin-top: 12px; }
+.uc-text-import-help { display: grid; gap: 6px; color: var(--muted); font-size: 12px; }
+.uc-text-import-help p, .uc-text-import-help pre { margin: 0; }
+.uc-text-import-help pre {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  background: var(--panel);
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.uc-text-import form label { display: grid; gap: 4px; font-size: 12px; }
+.uc-text-import textarea {
+  width: 100%;
+  min-width: 0;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+.uc-text-import button[type='submit'] { justify-self: start; }

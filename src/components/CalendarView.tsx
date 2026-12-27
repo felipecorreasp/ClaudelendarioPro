@@ -1,8 +1,23 @@
-import { ChevronLeft, ChevronRight, MapPin, Plus, Search, SlidersHorizontal } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
-import type { FormEvent } from 'react';
+import { Bell, ChevronLeft, ChevronRight, CircleCheck, Download, MapPin, Plus, Search, SlidersHorizontal, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { readStoredValue, writeStoredValue } from '@/lib/storage';
 import type { CalendarEvent, CalendarViewMode } from '@/types';
+import { HelpButton } from './help/HelpButton';
+import { StudyOverview, StudyTimerDialog, StudyToolbar } from './calendar/StudyControls';
+import type { CalendarTab } from './calendar/StudyControls';
+import { StudyPriorities, StudyTasks } from './calendar/StudyPanels';
+import { courseTimetablesKey, currentSchoolSchedule, schoolEvents } from './calendar/schoolTimetable';
+import { addDays, dateKey, fixedEvents, minutes, planWeek, weekStart } from './calendar/studyPlan';
+import type { PlannedEvent } from './calendar/studyPlan';
+import { useStudy } from './calendar/useStudy';
+import { EventComposer } from './calendar/EventComposer';
+import { calendarCategories as categories, categoryColors, displayEntries, entryColor, nextOccurrence, occurrenceDates } from './calendar/calendarEntries';
+import type { CalendarEntry, DisplayEntry } from './calendar/calendarEntries';
+import { buildCalendarFile, downloadCalendarFile } from './calendar/calendarExport';
+import { studyEntries } from './calendar/studyCalendar';
+import './calendar/study.css';
+import './calendar/calendarEntries.css';
 
 interface CalendarViewProps {
   events: CalendarEvent[];
@@ -13,15 +28,9 @@ interface CalendarViewProps {
 type Category = CalendarEvent['category'];
 type OpenSlot = (date: string, hour?: number) => void;
 
-const categories: Category[] = ['Clases', 'Evaluaciones', 'Personal'];
 const viewLabels: Record<CalendarViewMode, string> = { day: 'Día', week: 'Semana', month: 'Mes' };
 const views: CalendarViewMode[] = ['day', 'week', 'month'];
 const weekDays = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'];
-const categoryColors: Record<Category, CalendarEvent['color']> = {
-  Clases: 'blue',
-  Evaluaciones: 'coral',
-  Personal: 'yellow',
-};
 
 const monthFormatter = new Intl.DateTimeFormat('es-CL', { month: 'long' });
 const weekdayFormatter = new Intl.DateTimeFormat('es-CL', { weekday: 'long' });
@@ -30,25 +39,11 @@ const filterStorageKey = 'claudelendario-hidden-calendar-categories';
 const hourHeight = 64;
 const hours = Array.from({ length: 24 }, (_, hour) => hour);
 
-function dateKey(date: Date) {
-  return [date.getFullYear(), date.getMonth() + 1, date.getDate()]
-    .map((part) => String(part).padStart(2, '0'))
-    .join('-');
-}
-
-function addDays(date: Date, days: number) {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
-}
-
 function addMonths(date: Date, months: number) {
   const target = new Date(date.getFullYear(), date.getMonth() + months, 1);
   const lastDay = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
   target.setDate(Math.min(date.getDate(), lastDay));
   return target;
-}
-
-function weekStart(date: Date) {
-  return addDays(date, -((date.getDay() + 6) % 7));
 }
 
 function monthDays(date: Date) {
@@ -62,12 +57,15 @@ function timeLabel(hour: number) {
   return String(hour).padStart(2, '0') + ':00';
 }
 
-function minutes(time: string) {
-  const [hour, minute] = time.split(':').map(Number);
-  return hour * 60 + minute;
+function occurrenceKey(event: DisplayEntry) {
+  return event.id + (event.occurrence ? ':' + event.occurrence : '');
 }
 
-function getWeekBlocks(events: CalendarEvent[]) {
+function eventColorStyle(event: CalendarEntry): CSSProperties | undefined {
+  return event.details || event.task ? { '--calendar-entry-color': entryColor(event).hex } as CSSProperties : undefined;
+}
+
+function getWeekBlocks(events: DisplayEntry[]) {
   const blocks = events.map((event) => {
     const top = minutes(event.start) / 60 * hourHeight;
     const duration = (minutes(event.end) - minutes(event.start)) / 60 * hourHeight;
@@ -91,9 +89,13 @@ function getWeekBlocks(events: CalendarEvent[]) {
 }
 
 export function CalendarView({ events, onEventsChange, initialEvent }: CalendarViewProps) {
+  const entries: CalendarEntry[] = events;
+  const [tab, setTab] = useState<CalendarTab>('agenda');
   const [view, setView] = useState<CalendarViewMode>('week');
   const [date, setDate] = useState(() => initialEvent ? new Date(initialEvent.date + 'T12:00:00') : new Date());
-  const [draft, setDraft] = useState<CalendarEvent | null>(null);
+  const [school, setSchool] = useState(currentSchoolSchedule);
+  const [draft, setDraft] = useState<{ entry: CalendarEntry; allDayDefault: boolean } | null>(null);
+  const [exportNotice, setExportNotice] = useState('');
   const [search, setSearch] = useState('');
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [hiddenCategories, setHiddenCategories] = useState<Category[]>(
@@ -107,36 +109,77 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
     writeStoredValue(filterStorageKey, hiddenCategories);
   }, [hiddenCategories]);
 
-  const today = dateKey(new Date());
-  const selectedDate = dateKey(date);
-  const query = search.trim().toLocaleLowerCase('es-CL');
-  const eventsByDate = new Map<string, CalendarEvent[]>();
-  for (const event of events) {
-    if (hiddenCategories.includes(event.category)) continue;
-    if (![event.title, event.location].some((text) => text?.toLocaleLowerCase('es-CL').includes(query))) continue;
-    const dayEvents = eventsByDate.get(event.date) ?? [];
-    dayEvents.push(event);
-    eventsByDate.set(event.date, dayEvents);
-  }
-  for (const dayEvents of eventsByDate.values()) {
-    dayEvents.sort((first, second) => first.start.localeCompare(second.start));
-  }
+  useEffect(() => {
+    const sync = (event: StorageEvent) => {
+      if (event.key === courseTimetablesKey || event.key === null) setSchool(currentSchoolSchedule());
+    };
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
 
+  const currentWeekKey = dateKey(weekStart(new Date()));
+  const studyCalendarEvents = useMemo(() => {
+    const currentMonday = new Date(currentWeekKey + 'T12:00:00');
+    const weekDays = Array.from({ length: 7 }, (_, index) => addDays(currentMonday, index));
+    return [...studyEntries(entries, weekDays), ...schoolEvents(school, weekDays)];
+  }, [currentWeekKey, entries, school]);
+  const study = useStudy(studyCalendarEvents);
+
+  const today = study.today;
+  const selectedDate = dateKey(date);
   const week = weekStart(date);
   const days = Array.from({ length: 7 }, (_, index) => addDays(week, index));
-  const existingEvent = events.find((event) => event.id === draft?.id);
+  const weekSchoolEvents = schoolEvents(school, days);
+  const plannedWeek = dateKey(week) === currentWeekKey
+    ? study.currentPlan
+    : planWeek(date, today, study.state, [...studyEntries(entries, days), ...weekSchoolEvents]);
+  const planned = new Map<string, PlannedEvent>();
+  const query = search.trim().toLocaleLowerCase('es-CL');
+  const eventsByDate = new Map<string, DisplayEntry[]>();
+  const displayedDays = view === 'month' ? monthDays(date) : view === 'day' ? [date] : days;
+  const displayedKeys = new Set(displayedDays.map(dateKey));
+  const addToDate = (event: DisplayEntry) => {
+    if (![event.title, event.location, event.details?.description].some((text) => text?.toLocaleLowerCase('es-CL').includes(query))) return;
+    const items = eventsByDate.get(event.date) ?? [];
+    items.push(event);
+    eventsByDate.set(event.date, items);
+  };
+  for (const event of displayEntries(entries.filter((entry) => !hiddenCategories.includes(entry.category)), displayedDays)) {
+    addToDate(event);
+  }
+  const studyEvents = view === 'month' ? [] : plannedWeek.filter((block) => displayedKeys.has(block.date));
+  const visibleSchoolEvents = view === 'month' ? schoolEvents(school, displayedDays) : weekSchoolEvents;
+  for (const event of visibleSchoolEvents) {
+    if (displayedKeys.has(event.date) && !hiddenCategories.includes(event.category)) addToDate(event);
+  }
+  for (const event of [...displayedDays.flatMap((day) => fixedEvents(day, study.state.fixedBlocks)), ...studyEvents]) {
+    planned.set(event.id, event);
+    addToDate(event);
+  }
+  for (const dayEvents of eventsByDate.values()) {
+    dayEvents.sort((first, second) => Number(Boolean(second.allDay)) - Number(Boolean(first.allDay)) || first.start.localeCompare(second.start));
+  }
 
-  const openNewEvent: OpenSlot = (day, hour = 10) => {
+  const existingEvent = events.some((event) => event.id === draft?.entry.id);
+  const overviewEvents = entries.filter((entry) => !entry.task && entry.category === 'Evaluaciones').flatMap((entry) => {
+    const next = entry.date >= today ? entry.date : nextOccurrence(entry, today);
+    return next ? [{ ...entry, date: next }] : [];
+  });
+
+  const selectEvent = (event: CalendarEvent) => {
+    const block = planned.get(event.id);
+    if (block?.kind === 'fixed') setTab('priorities');
+    else if (block?.kind === 'study') study.openTimer(block.title, minutes(block.end) - minutes(block.start));
+    else setDraft({ entry: entries.find((item) => item.id === event.id) ?? event, allDayDefault: false });
+  };
+
+  const openNewEvent: OpenSlot = (day, slotHour) => {
+    const hour = slotHour ?? 10;
     const category = categories.find((option) => !hiddenCategories.includes(option)) ?? 'Clases';
-    setDraft({
-      id: crypto.randomUUID(),
-      title: '',
-      date: day,
-      start: timeLabel(hour),
-      end: hour === 23 ? '23:59' : timeLabel(hour + 1),
-      category,
-      color: categoryColors[category],
-    });
+    setDraft({ allDayDefault: slotHour === undefined, entry: {
+      id: crypto.randomUUID(), title: '', date: day, start: timeLabel(hour),
+      end: hour === 23 ? '23:59' : timeLabel(hour + 1), category, color: categoryColors[category],
+    } });
   };
 
   const toggleCategory = (category: Category) => {
@@ -151,12 +194,12 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
       : addDays(current, direction * (view === 'week' ? 7 : 1)));
   };
 
-  const saveEvent = (event: CalendarEvent) => {
-    const savedEvent = { ...event, title: event.title.trim(), location: event.location?.trim() || undefined };
+  const saveEvent = (event: CalendarEntry) => {
     onEventsChange(existingEvent
-      ? events.map((item) => item.id === event.id ? savedEvent : item)
-      : [...events, savedEvent]);
+      ? events.map((item) => item.id === event.id ? event : item)
+      : [...events, event]);
     setDate(new Date(event.date + 'T12:00:00'));
+    setTab('agenda');
     setDraft(null);
   };
 
@@ -165,84 +208,105 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
       <div className="page-heading calendar-heading">
         <div>
           <span className="eyebrow">ORGANIZA TU SEMANA</span>
-          <h1>Calendario</h1>
+          <div className="view-title"><h1>Calendario</h1><HelpButton sectionId="calendario" /></div>
           <p>Todo lo que necesitas saber, en un solo lugar.</p>
         </div>
-        <button className="primary-button" onClick={() => openNewEvent(selectedDate)}>
-          <Plus size={17} />Nuevo evento
-        </button>
-      </div>
-
-      <div className="calendar-toolbar">
-        <div className="toolbar-group">
-          <button className="today-button" onClick={() => setDate(new Date())}>Hoy</button>
-          <button className="icon-button" aria-label="Período anterior" onClick={() => movePeriod(-1)}>
-            <ChevronLeft size={17} />
-          </button>
-          <button className="icon-button" aria-label="Período siguiente" onClick={() => movePeriod(1)}>
-            <ChevronRight size={17} />
-          </button>
-          <span className="month-label">{monthFormatter.format(date)} <strong>{date.getFullYear()}</strong></span>
-        </div>
-        <div className="toolbar-group">
-          <div className="search-field">
-            <Search size={15} />
-            <input aria-label="Buscar eventos" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar" />
-          </div>
-          <div className="view-switcher">
-            {views.map((option) => (
-              <button key={option} aria-pressed={view === option} className={view === option ? 'view-active' : ''} onClick={() => setView(option)}>
-                {viewLabels[option]}
-              </button>
-            ))}
-          </div>
-          <button
-            className="icon-button calendar-filter-toggle"
-            aria-label="Filtros del calendario"
-            aria-expanded={filtersOpen}
-            aria-controls="calendar-mini-panel"
-            onClick={() => setFiltersOpen(!filtersOpen)}
-          >
-            <SlidersHorizontal size={16} />
+        <div className="calendar-heading-actions">
+          <button className="ghost-button" type="button" onClick={() => {
+            const currentDate = dateKey(new Date());
+            const file = buildCalendarFile(entries, currentDate);
+            if (file.count) downloadCalendarFile(file.text, currentDate);
+            setExportNotice(file.count ? 'Se generó el archivo .ics.' : 'No hay eventos guardados desde hoy para exportar.');
+          }}><Download size={16} aria-hidden="true" /> Exportar .ics</button>
+          <button className="primary-button" type="button" onClick={() => openNewEvent(selectedDate, view === 'month' ? undefined : 10)}>
+            <Plus size={17} aria-hidden="true" /> Crear
           </button>
         </div>
       </div>
 
-      <div className="calendar-layout">
-        <aside id="calendar-mini-panel" className={'calendar-mini-panel' + (filtersOpen ? ' calendar-panel-open' : '')}>
-          <MiniCalendar date={date} today={today} onChange={setDate} />
-          <div className="filter-title"><span>Mis calendarios</span></div>
-          <div className="calendar-filters">
-            {categories.map((category) => (
-              <label key={category} className={hiddenCategories.includes(category) ? '' : 'filter-active'}>
-                <input type="checkbox" checked={!hiddenCategories.includes(category)} onChange={() => toggleCategory(category)} />
-                <span aria-hidden="true" className={`filter-dot filter-${category.toLowerCase()}`} />
-                {category}
-                <span aria-hidden="true" className="filter-count">{events.filter((event) => event.category === category).length}</span>
-              </label>
-            ))}
+      <div className="calendar-export-status" role="status">{exportNotice}</div>
+      <CalendarReminders entries={entries} now={study.now} />
+      <StudyToolbar study={study} tab={tab} onTab={setTab} />
+      {tab === 'priorities' && <StudyPriorities study={study} />}
+      {tab === 'tasks' && <>
+        <CalendarTasks entries={entries} onSelect={selectEvent} onToggle={(entry) => onEventsChange(entries.map((item) =>
+          item.id === entry.id && item.task ? { ...item, task: { ...item.task, completed: !item.task.completed } } : item))} />
+        <StudyTasks study={study} />
+      </>}
+      {tab === 'agenda' && <>
+        <StudyOverview study={study} plan={study.currentPlan} events={overviewEvents} onSelect={selectEvent} />
+        <div className="calendar-toolbar">
+          <div className="toolbar-group">
+            <button className="today-button" onClick={() => setDate(new Date())}>Hoy</button>
+            <button className="icon-button" aria-label="Período anterior" onClick={() => movePeriod(-1)}>
+              <ChevronLeft size={17} />
+            </button>
+            <button className="icon-button" aria-label="Período siguiente" onClick={() => movePeriod(1)}>
+              <ChevronRight size={17} />
+            </button>
+            <span className="month-label">{monthFormatter.format(date)} <strong>{date.getFullYear()}</strong></span>
           </div>
-          <div className="study-tip"><span className="tip-icon">✦</span><div><strong>Pequeño paso</strong><p>Hoy tienes 45 min libres para avanzar en Matemática.</p></div></div>
-        </aside>
-
-        <div className="calendar-board">
-          {view === 'week' && <WeekView days={days} today={today} eventsByDate={eventsByDate} onOpen={openNewEvent} onSelect={setDraft}
-            scrollHour={initialEvent ? Math.max(0, Number(initialEvent.start.slice(0, 2)) - 1) : 8} />}
-          {view === 'day' && <DayView date={date} events={eventsByDate.get(selectedDate) ?? []} onOpen={openNewEvent} onSelect={setDraft} />}
-          {view === 'month' && <MonthView date={date} today={today} eventsByDate={eventsByDate} onOpen={openNewEvent} onSelect={setDraft} />}
+          <div className="toolbar-group">
+            <div className="search-field">
+              <Search size={15} />
+              <input aria-label="Buscar eventos" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar" />
+            </div>
+            <div className="view-switcher">
+              {views.map((option) => (
+                <button key={option} aria-pressed={view === option} className={view === option ? 'view-active' : ''} onClick={() => setView(option)}>
+                  {viewLabels[option]}
+                </button>
+              ))}
+            </div>
+            <button
+              className="icon-button calendar-filter-toggle"
+              aria-label="Filtros del calendario"
+              aria-expanded={filtersOpen}
+              aria-controls="calendar-mini-panel"
+              onClick={() => setFiltersOpen(!filtersOpen)}
+            >
+              <SlidersHorizontal size={16} />
+            </button>
+          </div>
         </div>
-      </div>
 
+        <div className="calendar-layout">
+          <aside id="calendar-mini-panel" className={'calendar-mini-panel' + (filtersOpen ? ' calendar-panel-open' : '')}>
+            <MiniCalendar date={date} today={today} onChange={setDate} />
+            <div className="filter-title"><span>Mis calendarios</span></div>
+            <div className="calendar-filters">
+              {categories.map((category) => (
+                <label key={category} className={hiddenCategories.includes(category) ? '' : 'filter-active'}>
+                  <input type="checkbox" checked={!hiddenCategories.includes(category)} onChange={() => toggleCategory(category)} />
+                  <span aria-hidden="true" className={`filter-dot filter-${category.toLowerCase()}`} />
+                  {category}
+                  <span aria-hidden="true" className="filter-count">{events.filter((event) => event.category === category).length}</span>
+                </label>
+              ))}
+            </div>
+          </aside>
+
+          <div className="calendar-board">
+            {view === 'week' && <WeekView days={days} today={today} eventsByDate={eventsByDate} onOpen={openNewEvent} onSelect={selectEvent}
+              scrollHour={initialEvent ? Math.max(0, Number(initialEvent.start.slice(0, 2)) - 1) : 8} />}
+            {view === 'day' && <DayView date={date} events={eventsByDate.get(selectedDate) ?? []} onOpen={openNewEvent} onSelect={selectEvent} />}
+            {view === 'month' && <MonthView date={date} today={today} eventsByDate={eventsByDate} onOpen={openNewEvent} onSelect={selectEvent} />}
+          </div>
+        </div>
+      </>}
+
+      {study.timerOpen && <StudyTimerDialog study={study} />}
       {draft && (
         <EventComposer
-          key={draft.id}
-          event={draft}
-          editing={Boolean(existingEvent)}
-          onChange={setDraft}
+          key={draft.entry.id}
+          entry={draft.entry}
+          readOnly={draft.entry.id.startsWith('school:')}
+          editing={existingEvent}
+          allDayDefault={draft.allDayDefault}
           onClose={() => setDraft(null)}
           onSave={saveEvent}
           onDelete={() => {
-            onEventsChange(events.filter((event) => event.id !== draft.id));
+            onEventsChange(events.filter((event) => event.id !== draft.entry.id));
             setDraft(null);
           }}
         />
@@ -285,14 +349,17 @@ function MiniCalendar({ date, today, onChange }: { date: Date; today: string; on
 
 interface CalendarGridProps {
   today: string;
-  eventsByDate: Map<string, CalendarEvent[]>;
+  eventsByDate: Map<string, DisplayEntry[]>;
   onOpen: OpenSlot;
   onSelect: (event: CalendarEvent) => void;
 }
 
 function WeekView({ days, today, eventsByDate, onOpen, onSelect, scrollHour }: CalendarGridProps & { days: Date[]; scrollHour: number }) {
   const timelineRef = useRef<HTMLDivElement>(null);
-  const columns = days.map((day) => ({ day, blocks: getWeekBlocks(eventsByDate.get(dateKey(day)) ?? []) }));
+  const columns = days.map((day) => {
+    const events = eventsByDate.get(dateKey(day)) ?? [];
+    return { day, allDay: events.filter((event) => event.allDay), blocks: getWeekBlocks(events.filter((event) => !event.allDay)) };
+  });
   const gridHeight = Math.max(
     hours.length * hourHeight,
     ...columns.flatMap(({ blocks }) => blocks.map(({ top, height }) => top + height)),
@@ -318,6 +385,12 @@ function WeekView({ days, today, eventsByDate, onOpen, onSelect, scrollHour }: C
           </button>
         ))}
       </div>
+      {columns.some(({ allDay }) => allDay.length > 0) && <div className="calendar-all-day-week">
+        <span>Todo el día</span>
+        {columns.map(({ day, allDay }) => <div key={dateKey(day)} className="calendar-all-day-cell">
+          {allDay.map((event) => <EntryChip key={occurrenceKey(event)} event={event} onSelect={onSelect} />)}
+        </div>)}
+      </div>}
       <div className="week-grid" style={{ minHeight: gridHeight }}>
         <div className="time-column">{hours.map((hour) => <span key={hour}>{timeLabel(hour)}</span>)}</div>
         {columns.map(({ day, blocks }) => {
@@ -330,9 +403,10 @@ function WeekView({ days, today, eventsByDate, onOpen, onSelect, scrollHour }: C
               ))}
               {blocks.map(({ event, top, height, lane, lanes }) => (
                 <button
-                  key={event.id}
+                  key={occurrenceKey(event)}
                   className={`calendar-event event-${event.color}`}
                   style={{
+                    ...eventColorStyle(event),
                     top,
                     height,
                     left: `calc(${lane / lanes * 100}% + 4px)`,
@@ -354,12 +428,13 @@ function WeekView({ days, today, eventsByDate, onOpen, onSelect, scrollHour }: C
 
 function DayView({ date, events, onOpen, onSelect }: {
   date: Date;
-  events: CalendarEvent[];
+  events: DisplayEntry[];
   onOpen: OpenSlot;
   onSelect: (event: CalendarEvent) => void;
 }) {
   const timelineRef = useRef<HTMLDivElement>(null);
   const morningRef = useRef<HTMLDivElement>(null);
+  const allDay = events.filter((event) => event.allDay);
 
   useEffect(() => {
     if (timelineRef.current && morningRef.current) timelineRef.current.scrollTop = morningRef.current.offsetTop;
@@ -372,14 +447,18 @@ function DayView({ date, events, onOpen, onSelect }: {
         <strong>{date.getDate()}</strong>
         <small>de {monthFormatter.format(date)}</small>
       </div>
+      {allDay.length > 0 && <div className="calendar-all-day-list">
+        <span>Todo el día</span>
+        {allDay.map((event) => <EntryChip key={occurrenceKey(event)} event={event} onSelect={onSelect} />)}
+      </div>}
       <div className="calendar-timeline day-timeline" ref={timelineRef}>
         {hours.map((hour) => (
           <div className="day-row" key={hour} ref={hour === 8 ? morningRef : undefined}>
             <span>{timeLabel(hour)}</span>
             <div className="calendar-slot-container">
               <button className="calendar-slot slot-fill" aria-label={`Crear evento a las ${timeLabel(hour)}`} onClick={() => onOpen(dateKey(date), hour)} />
-              {events.filter((event) => Math.floor(minutes(event.start) / 60) === hour).map((event) => (
-                <button key={event.id} className={`calendar-event day-event event-${event.color}`} onClick={() => onSelect(event)}>
+              {events.filter((event) => !event.allDay && Math.floor(minutes(event.start) / 60) === hour).map((event) => (
+                <button key={occurrenceKey(event)} className={`calendar-event day-event event-${event.color}`} style={eventColorStyle(event)} onClick={() => onSelect(event)}>
                   <EventContent event={event} showTime />
                 </button>
               ))}
@@ -403,11 +482,7 @@ function MonthView({ date, today, eventsByDate, onOpen, onSelect }: CalendarGrid
             <div className={`month-cell calendar-slot-container${monthClass}`} key={key}>
               <button className="calendar-slot slot-fill" aria-label={`Crear evento el ${dateFormatter.format(day)}`} onClick={() => onOpen(key)} />
               <span>{day.getDate()}</span>
-              {eventsByDate.get(key)?.map((event) => (
-                <button key={event.id} className={`month-event event-${event.color}`} onClick={() => onSelect(event)}>
-                  <EventContent event={event} />
-                </button>
-              ))}
+              {eventsByDate.get(key)?.map((event) => <EntryChip key={occurrenceKey(event)} event={event} onSelect={onSelect} />)}
             </div>
           );
         })}
@@ -416,80 +491,77 @@ function MonthView({ date, today, eventsByDate, onOpen, onSelect }: CalendarGrid
   );
 }
 
-function EventContent({ event, showTime }: { event: CalendarEvent; showTime?: boolean }) {
+function EntryChip({ event, onSelect }: { event: DisplayEntry; onSelect: (event: CalendarEvent) => void }) {
+  const completed = event.task?.completed;
+  return <button type="button" className={`month-event event-${event.color}`} data-completed={completed || undefined}
+    style={eventColorStyle(event)} aria-label={event.task ? `${event.title}, ${completed ? 'tarea completada' : 'tarea pendiente'}` : undefined}
+    title={event.title} onClick={() => onSelect(event)}>
+    {event.task && <CircleCheck size={13} aria-hidden="true" />}
+    <EventContent event={event} />
+  </button>;
+}
+
+function EventContent({ event, showTime }: { event: DisplayEntry; showTime?: boolean }) {
   return (
     <>
       <strong>{event.title}</strong>
-      {showTime && <span>{event.start} – {event.end}</span>}
+      {showTime && <span>{event.start} – {event.end === '24:00' ? '00:00' : event.end}</span>}
       {event.location && <small><MapPin size={11} aria-hidden="true" /><span>{event.location}</span></small>}
     </>
   );
 }
 
-function EventComposer({ event, editing, onChange, onClose, onSave, onDelete }: {
-  event: CalendarEvent;
-  editing: boolean;
-  onChange: (event: CalendarEvent) => void;
-  onClose: () => void;
-  onSave: (event: CalendarEvent) => void;
-  onDelete: () => void;
+function CalendarTasks({ entries, onSelect, onToggle }: {
+  entries: CalendarEntry[];
+  onSelect: (entry: CalendarEntry) => void;
+  onToggle: (entry: CalendarEntry) => void;
 }) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const titleRef = useRef<HTMLInputElement>(null);
-  const [error, setError] = useState('');
-  const updateEvent = (changes: Partial<CalendarEvent>) => {
-    onChange({ ...event, ...changes });
-    setError('');
-  };
+  const tasks = entries.filter((entry) => entry.task).sort((a, b) => a.date.localeCompare(b.date));
+  return <section className="calendar-task-list">
+    <h2>Tareas del calendario</h2>
+    {tasks.length ? <ul>{tasks.map((entry) => (
+      <li key={entry.id} style={eventColorStyle(entry)} data-completed={entry.task?.completed || undefined}>
+        <input type="checkbox" aria-label={entry.title + ' completada'} checked={entry.task?.completed ?? false}
+          onChange={() => onToggle(entry)} />
+        <button type="button" onClick={() => onSelect(entry)}>{entry.title}</button>
+        <small>{dateFormatter.format(new Date(entry.date + 'T12:00:00'))} · {entry.task?.duration} min</small>
+      </li>
+    ))}</ul> : <p>Todavía no hay tareas con fecha límite.</p>}
+  </section>;
+}
 
+function CalendarReminders({ entries, now }: { entries: CalendarEntry[]; now: number }) {
+  const announced = useRef(new Set<string>());
+  const previousCheck = useRef(now - 60_000);
+  const [notices, setNotices] = useState<{ key: string; title: string }[]>([]);
   useEffect(() => {
-    const dialog = dialogRef.current;
-    dialog?.showModal();
-    titleRef.current?.focus();
-    return () => dialog?.close();
-  }, []);
+    const from = previousCheck.current;
+    previousCheck.current = now;
+    const due = entries.flatMap((entry) => {
+      const reminder = entry.details?.reminders.overrides[0];
+      if (!reminder) return [];
+      const lead = reminder.minutes * 60_000;
+      const firstDay = dateKey(new Date(from + lead));
+      const lastDay = dateKey(new Date(now + lead));
+      return occurrenceDates(entry, firstDay, lastDay).flatMap((date) => {
+        const start = entry.details?.start;
+        const time = start?.date ? '00:00' : entry.start;
+        const dateTime = date === entry.date && start?.dateTime ? start.dateTime : date + 'T' + time;
+        const trigger = new Date(dateTime).getTime() - lead;
+        const key = entry.id + ':' + trigger;
+        if (trigger < from || trigger > now || announced.current.has(key)) return [];
+        announced.current.add(key);
+        return [{ key, title: entry.title }];
+      });
+    });
+    if (due.length) setNotices((current) => [...current, ...due]);
+  }, [entries, now]);
 
-  const submit = (submission: FormEvent<HTMLFormElement>) => {
-    submission.preventDefault();
-    if (!event.title.trim()) {
-      setError('Escribe un nombre para el evento.');
-      return;
-    }
-    if (minutes(event.end) < minutes(event.start)) {
-      setError('La hora de fin debe ser igual o posterior a la de inicio.');
-      return;
-    }
-    onSave(event);
-  };
-
-  return (
-    <dialog className="composer-panel" ref={dialogRef} aria-labelledby="event-composer-heading" onCancel={onClose}>
-      <form onSubmit={submit}>
-        <div className="composer-top">
-          <h2 id="event-composer-heading">{editing ? 'Editar evento' : 'Nuevo evento'}</h2>
-          <button type="button" aria-label="Cerrar" onClick={onClose}>×</button>
-        </div>
-        <label>Nombre del evento<input className="composer-title" ref={titleRef} required value={event.title} onChange={(input) => updateEvent({ title: input.target.value })} /></label>
-        <label>Fecha<input type="date" required value={event.date} onChange={(input) => updateEvent({ date: input.target.value })} /></label>
-        <div className="form-row">
-          <label>Inicio<input type="time" required value={event.start} onChange={(input) => updateEvent({ start: input.target.value })} /></label>
-          <label>Fin<input type="time" required value={event.end} onChange={(input) => updateEvent({ end: input.target.value })} /></label>
-        </div>
-        <label>Sala o ubicación<input value={event.location ?? ''} onChange={(input) => updateEvent({ location: input.target.value })} placeholder="Ej. Sala 203" /></label>
-        <label>Categoría
-          <select value={event.category} onChange={(input) => {
-            const category = input.target.value as Category;
-            updateEvent({ category, color: category === event.category ? event.color : categoryColors[category] });
-          }}>
-            {categories.map((category) => <option key={category}>{category}</option>)}
-          </select>
-        </label>
-        {error && <p className="composer-error" role="alert">{error}</p>}
-        <div className="composer-actions">
-          {editing && <button className="delete-button" type="button" onClick={onDelete}>Eliminar</button>}
-          <button className="primary-button" type="submit">Guardar</button>
-        </div>
-      </form>
-    </dialog>
-  );
+  return <div className="calendar-reminders" role="status">
+    {notices.map(({ key, title }) => <div className="study-notice" key={key}>
+      <Bell size={16} aria-hidden="true" /><span>Recordatorio · {title}</span>
+      <button type="button" className="icon-button" aria-label={'Cerrar recordatorio de ' + title}
+        onClick={() => setNotices((current) => current.filter((notice) => notice.key !== key))}><X size={16} /></button>
+    </div>)}
+  </div>;
 }

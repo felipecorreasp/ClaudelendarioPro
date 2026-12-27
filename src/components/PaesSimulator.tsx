@@ -1,23 +1,23 @@
-import { ListFilter, Search, Target } from 'lucide-react';
+import { Search, Target } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { getNemScore, nemGroups, nemSource } from '@/data/nemScores';
 import type { NemGroup } from '@/data/nemScores';
 import { admissionReferences, comparisonYears } from '@/data/paesCutoffs';
 import type { AdmissionReference, ComparisonYear, Ponderaciones, ResultadoAdmision } from '@/data/paesCutoffs';
+import { convertPaesScore, paesTests } from '@/data/paesConversion';
+import type { PaesTest } from '@/data/paesConversion';
 import { importedSchoolRanking } from '@/data/mockData';
-import { formatGrade, getNem, levels, parseGrade } from '@/lib/schoolGrades';
+import { formatGrade, getNem, nemLevels, parseGrade } from '@/lib/schoolGrades';
 import { readStoredValue, writeStoredValue } from '@/lib/storage';
-
-const tests = [
-  { key: 'lector', label: 'Competencia Lectora' },
-  { key: 'm1', label: 'Matemática M1' },
-  { key: 'm2', label: 'Matemática M2' },
-  { key: 'ciencias', label: 'Ciencias' },
-  { key: 'historia', label: 'Historia' },
-  { key: 'ranking', label: 'Ranking' },
-] as const;
+import { attemptsStorageKey, formatPaesScore, getAttemptScore, scenarios, summarizeAttempts } from './paes/attempts';
+import type { PaesAttempt, Scenario, ScoreDraft, TestScores } from './paes/attempts';
+import { PaesAttempts } from './paes/PaesAttempts';
+import { PaesChart } from './paes/PaesChart';
+import { PaesConversionNote, PaesScoreInput } from './paes/PaesScoreInput';
+import './paes/paesAttempts.css';
 
 const universities = [...new Set(admissionReferences.map((item) => item.universidad))];
+const historicalYears = comparisonYears.filter((year) => year !== 2027);
 const weightFields = [
   { key: 'nem', label: 'NEM' },
   { key: 'ranking', label: 'Ranking' },
@@ -59,7 +59,18 @@ function loadCustomWeights() {
   return migrated;
 }
 
-function defaultWeights(item: AdmissionReference): Ponderaciones {
+function defaultWeights(item: AdmissionReference, year: ComparisonYear): Ponderaciones {
+  if (year === 2027) {
+    const record = item.admision2027;
+    if (!record) return { nem: null, ranking: null, lectora: null, m1: null, m2: null, ciencias: null, historia: null, electiva: null };
+    const weights = record.ponderaciones;
+    if (record.electivaHistoriaOCiencias === true) {
+      const electiva = weights.ciencias === weights.historia ? weights.ciencias : null;
+      return { ...weights, ciencias: 0, historia: 0, electiva };
+    }
+    return { ...weights, electiva: record.electivaHistoriaOCiencias === false ? 0 : null };
+  }
+
   if (item.ponderacionesExternas) return item.ponderacionesExternas.valores;
 
   const weights = item.ponderaciones;
@@ -68,6 +79,26 @@ function defaultWeights(item: AdmissionReference): Ponderaciones {
     : 0;
   // El PDF repite el porcentaje en ambas pruebas cuando comparten la electiva.
   return electiva ? { ...weights, ciencias: 0, historia: 0, electiva } : { ...weights, electiva };
+}
+
+function weightedScore(weights: Ponderaciones, tests: TestScores, nem: number | null, ranking: number) {
+  const { lector, m1, m2, ciencias, historia } = tests;
+  const electiva = ciencias === undefined || historia === undefined
+    ? ciencias ?? historia
+    : Math.max(ciencias, historia);
+  const scores = { nem, ranking, lectora: lector, m1, m2, ciencias, historia, electiva };
+  let total = 0;
+  let weighted = 0;
+
+  for (const { key } of weightFields) {
+    const weight = weights[key];
+    const score = scores[key];
+    if (weight == null || (weight > 0 && score == null)) return null;
+    total += weight;
+    weighted += weight * (score ?? 0);
+  }
+
+  return Math.abs(total - 100) < 0.000001 ? weighted / 100 : null;
 }
 
 function getCutoff(item: AdmissionReference, year: ComparisonYear) {
@@ -128,7 +159,7 @@ function AdmissionDetails({ item, year }: { item: AdmissionReference; year: Comp
         <div className="paes-trend">
           <strong>Último matriculado 2023–2026 · {formatDifference(Math.round((last - first) * 100) / 100)}</strong>
           <ol aria-label="Historial de puntajes y vacantes">
-            {comparisonYears.map((option) => {
+            {historicalYears.map((option) => {
               const record = item.resultados?.[option];
               return <li key={option} className={option === year ? 'paes-trend-current' : undefined}>
                 <span>{option}</span>
@@ -143,6 +174,43 @@ function AdmissionDetails({ item, year }: { item: AdmissionReference; year: Comp
   );
 }
 
+function Admission2027Details({ item, weights }: { item: AdmissionReference; weights: Ponderaciones }) {
+  const admission = item.admision2027;
+  const external = item.referenciaPdf;
+  return <div className="paes-admission-details">
+    <strong>Oferta de Admisión 2027</strong>
+    {admission?.fuenteUrl ? <>
+      <dl className="paes-admission-metrics">
+        <div><dt>Código DEMRE confirmado</dt><dd>{admission.codigoDemre ?? 'Sin dato'}</dd></div>
+        <div><dt>Vacantes regulares</dt><dd>{admission.vacantes ?? 'Sin dato'}</dd></div>
+        <div><dt>Ponderado mínimo de postulación</dt><dd>{admission.puntajeMinimoPostulacion ?? 'Sin dato'}</dd></div>
+        <div><dt>Exige M2</dt><dd>{admission.exigeM2 === null ? 'Sin dato' : admission.exigeM2 ? 'Sí' : 'No'}</dd></div>
+        <div><dt>Electiva Historia o Ciencias</dt><dd>{admission.electivaHistoriaOCiencias === null ? 'Sin dato' : admission.electivaHistoriaOCiencias ? 'Sí · mayor puntaje disponible' : 'No'}</dd></div>
+      </dl>
+      {Object.values(weights).some((weight) => weight !== null) && <dl className="paes-admission-metrics">
+        {weightFields.map(({ key, label }) => {
+          if (admission.electivaHistoriaOCiencias === true && (key === 'ciencias' || key === 'historia')) return null;
+          return <div key={key}><dt>{label}</dt><dd>{weights[key] === null ? 'Sin dato' : `${weights[key]} %`}</dd></div>;
+        })}
+      </dl>}
+      {admission.nota && <p>{admission.nota}</p>}
+      <a href={admission.fuenteUrl} target="_blank" rel="noreferrer">Consultar fuente oficial</a>
+    </> : <p>El PDF no confirma requisitos de Admisión 2027 para esta carrera.</p>}
+    {external && <div className="paes-secondary-data">
+      <span className="paes-reference-badge">Referencia externa (no oficial)</span>
+      <dl className="paes-admission-metrics">
+        {external.codigo && <div><dt>Código referencial</dt><dd>{external.codigo}</dd></div>}
+        {external.ponderaciones && <div><dt>Ponderaciones referenciales</dt><dd>{external.ponderaciones}</dd></div>}
+        {external.vacantes !== undefined && <div><dt>Vacantes 2027 referenciales</dt><dd>{external.vacantes}</dd></div>}
+        {external.minimo && <div><dt>Mínimo referencial</dt><dd>{external.minimo}</dd></div>}
+        {external.corte && <div><dt>Corte referencial (selección / matrícula)</dt><dd>{external.corte}</dd></div>}
+      </dl>
+      <p>Fuentes citadas por el PDF · {external.fuente}</p>
+      {external.nota && <p>{external.nota}</p>}
+    </div>}
+  </div>;
+}
+
 function admissionCount(result?: ResultadoAdmision) {
   if (result?.vacantes !== undefined) return result.vacantes + ' vacantes ' + (result.tipoVacantes ?? '');
   if (result?.convocados !== undefined) return result.convocados + ' convocados';
@@ -150,6 +218,7 @@ function admissionCount(result?: ResultadoAdmision) {
 
 const initialSimulation = {
   scores: { lector: 780, m1: 820, m2: 650, ciencias: 720, historia: 650, ranking: importedSchoolRanking },
+  entries: {} as Partial<Record<PaesTest, ScoreDraft>>,
   group: 'A' as NemGroup,
   nemGrade: null as number | null,
   nemScore: null as number | null,
@@ -161,8 +230,10 @@ export function PaesSimulator({ annualAverages }: { annualAverages: (number | nu
   const [simulation, setSimulation] = useState(() => readStoredValue(storageKey, initialSimulation));
   const [search, setSearch] = useState('');
   const [selectedUniversity, setSelectedUniversity] = useState('');
-  const [year, setYear] = useState<ComparisonYear>(2026);
-  const [showFilters, setShowFilters] = useState(false);
+  const [year, setYear] = useState<ComparisonYear>(2027);
+  const [attempts, setAttempts] = useState(() => readStoredValue<PaesAttempt[]>(attemptsStorageKey, []));
+  const [scenario, setScenario] = useState<Scenario | null>(null);
+  const [chartProgram, setChartProgram] = useState<string | null>(null);
   const [weightEditor, setWeightEditor] = useState<string | null>(null);
   const [openAdmission, setOpenAdmission] = useState<string | null>(null);
   const [customWeights, setCustomWeights] = useState(loadCustomWeights);
@@ -183,17 +254,41 @@ export function PaesSimulator({ annualAverages }: { annualAverages: (number | nu
   const grade = simulation.nemGrade ?? automaticGrade;
   const convertedScore = getNemScore(grade, simulation.group);
   const nemScore = simulation.nemScore ?? convertedScore;
-  const scores = {
-    ...simulation.scores,
-    nem: nemScore,
-    lectora: simulation.scores.lector,
-    electiva: Math.max(simulation.scores.ciencias, simulation.scores.historia),
-  };
-  const query = normalizeSearch(search.trim());
-  const filtered = admissionReferences.filter((item) =>
-    (!selectedUniversity || item.universidad === selectedUniversity) &&
-    normalizeSearch([item.carrera, item.sede, item.universidad, item.sigla, item.codigoDemre].join(' ')).includes(query)
-  );
+  const included = attempts.filter((attempt) => attempt.included).sort((a, b) => a.date.localeCompare(b.date));
+  const summary = summarizeAttempts(included);
+  const activeScenario = included.length ? scenario : null;
+  const scenarioLabel = scenarios.find(({ key }) => key === activeScenario)?.label;
+  const manualScores: TestScores = {};
+  for (const { key } of paesTests) {
+    const entry = simulation.entries?.[key];
+    if (entry?.value === '') continue;
+    const score = entry
+      ? convertPaesScore(key, entry.mode, Number(entry.value), Number(entry.omitted))
+      : simulation.scores[key];
+    if (score !== null) manualScores[key] = score;
+  }
+  const scores = activeScenario ? summary.scores[activeScenario] : manualScores;
+  const keywords = normalizeSearch(search.trim()).split(/\s+/).filter(Boolean);
+  const hasCareerFilters = Boolean(keywords.length || selectedUniversity);
+  const filtered = hasCareerFilters ? admissionReferences.filter((item) => {
+    if (year !== 2027 && item.soloAdmision2027) return false;
+    if (selectedUniversity && item.universidad !== selectedUniversity) return false;
+    const record = year === 2027 ? item.admision2027 : undefined;
+    const searchable = normalizeSearch([item.carrera, record?.carrera, item.sede, item.universidad, item.sigla,
+      year === 2027 ? record?.codigoDemre : item.codigoDemre].join(' '));
+    return keywords.every((word) => searchable.includes(word));
+  }) : [];
+
+  function saveAttempts(next: PaesAttempt[]) {
+    try {
+      writeStoredValue(attemptsStorageKey, next);
+      setAttempts(next);
+      if (!next.some((attempt) => attempt.included)) setScenario(null);
+      return true;
+    } catch {
+      return false;
+    }
+  }
 
   const openEditor = (field: 'grade' | 'score', value: number | null) => {
     setEditor(field);
@@ -210,22 +305,23 @@ export function PaesSimulator({ annualAverages }: { annualAverages: (number | nu
       <div className="paes-grid">
         <div className="paes-card simulator-card">
           <div className="card-title-row">
-            <div><h3>Simulador de puntajes</h3><p>Ingresa tus puntajes en la escala de 100 a 1.000.</p></div>
+            <div><h3>Simulador de puntajes</h3><p>{scenarioLabel ?? 'Ingresa tus puntajes en la escala de 100 a 1.000.'}</p></div>
             <Target size={20} className="muted-icon" aria-hidden="true" />
           </div>
-          <div className="slider-list">
-            {tests.map(({ key, label }) => (
-              <label className="slider-row" key={key}>
-                <span>{label}</span>
-                <div>
-                  <input type="range" min="100" max="1000" step="1" value={simulation.scores[key]} onChange={(event) => {
-                    const value = Number(event.target.value);
-                    setSimulation((current) => ({ ...current, scores: { ...current.scores, [key]: value } }));
-                  }} />
-                  <output>{simulation.scores[key]}</output>
-                </div>
-              </label>
-            ))}
+          <div className="slider-list paes-simulator-inputs">
+            {!activeScenario && <PaesConversionNote />}
+            {paesTests.map(({ key, label }) => activeScenario ? (
+              <div className="slider-row" key={key}><span>{label}</span><div><output className="paes-scenario-score">{formatPaesScore(scores[key])}</output></div></div>
+            ) : <PaesScoreInput key={key} test={key} label={label}
+              entry={simulation.entries?.[key] ?? { mode: 'score', value: String(simulation.scores[key]), omitted: '' }}
+              onChange={(entry) => setSimulation((current) => ({ ...current, entries: { ...current.entries, [key]: entry } }))} />)}
+            <label className="slider-row">
+              <span>Ranking</span>
+              <div><input type="range" min="100" max="1000" step="1" value={simulation.scores.ranking} onChange={(event) => {
+                const value = Number(event.target.value);
+                setSimulation((current) => ({ ...current, scores: { ...current.scores, ranking: value } }));
+              }} /><output>{formatPaesScore(simulation.scores.ranking)}</output></div>
+            </label>
             <div className="paes-nem-score">
               <span>Puntaje NEM</span>
               <output>{nemScore ?? '—'}</output>
@@ -261,7 +357,7 @@ export function PaesSimulator({ annualAverages }: { annualAverages: (number | nu
             <span className="nem-badge">{formatGrade(grade)}</span>
           </div>
           <div className="nem-year-list">
-            {levels.map((level, index) => (
+            {nemLevels.map((level, index) => (
               <div key={level}><span>{level}</span><strong>{formatGrade(annualAverages[index])}</strong></div>
             ))}
           </div>
@@ -301,16 +397,18 @@ export function PaesSimulator({ annualAverages }: { annualAverages: (number | nu
         </div>
       </div>
 
+      <PaesAttempts attempts={attempts} included={included} stats={summary.stats} scenario={activeScenario}
+        onScenario={setScenario} onChange={saveAttempts} />
+
       <div className="cutoff-section">
         <div className="section-title-row">
-          <div><h3>Cortes de admisión {year}</h3><p>Compara tu proyección con el corte del año seleccionado. Las ponderaciones pueden variar entre procesos.</p></div>
-          <button type="button" className="ghost-button paes-filter-button" aria-expanded={showFilters} aria-controls="paes-cutoff-filters" onClick={() => setShowFilters(!showFilters)}>
-            <ListFilter size={15} aria-hidden="true" /> Filtrar
-          </button>
+          <div><h3>Admisión {year}</h3><p>{year === 2027
+            ? 'Proyecta tu puntaje con las ponderaciones de la oferta 2027. Los cortes se publican después de la selección.'
+            : 'Compara tu proyección con el corte del año seleccionado. Las ponderaciones pueden variar entre procesos.'}</p></div>
         </div>
-        {showFilters && <div className="cutoff-filters" id="paes-cutoff-filters">
+        <div className="cutoff-filters">
           <div className="search-field">
-            <Search size={15} aria-hidden="true" /><input aria-label="Carrera" placeholder="Buscar carrera" value={search} onChange={(event) => setSearch(event.target.value)} />
+            <Search size={15} aria-hidden="true" /><input type="search" aria-label="Carrera o palabra clave" placeholder="Buscar carrera o palabra clave" value={search} onChange={(event) => setSearch(event.target.value)} />
           </div>
           <select aria-label="Universidad" value={selectedUniversity} onChange={(event) => setSelectedUniversity(event.target.value)}>
             <option value="">Todas las universidades</option>
@@ -319,60 +417,96 @@ export function PaesSimulator({ annualAverages }: { annualAverages: (number | nu
           <select aria-label="Año de comparación" value={year} onChange={(event) => setYear(Number(event.target.value) as ComparisonYear)}>
             {comparisonYears.map((option) => <option key={option} value={option}>{option}</option>)}
           </select>
-        </div>}
+        </div>
+        {scenarioLabel && <p className="paes-active-scenario">Escenario aplicado · {scenarioLabel}</p>}
         {filtered.length ? (
           <div className="cutoff-table">
             <div className="cutoff-row cutoff-header"><span>Universidad / carrera</span><span>Corte {year}</span><span>Tu puntaje</span><span>Diferencia</span></div>
             {filtered.map((item) => {
-              const id = programId(item);
-              const weights = customWeights[id] ?? defaultWeights(item);
+              const id = year === 2027 ? `${programId(item)}|2027` : programId(item);
+              const baseWeights = defaultWeights(item, year);
+              const personalWeights = customWeights[id];
+              const admission = year === 2027 ? item.admision2027 : undefined;
+              const combinedElective = admission?.electivaHistoriaOCiencias === true;
+              const chosenWeights = personalWeights ?? baseWeights;
+              const weights = combinedElective ? { ...chosenWeights, ciencias: 0, historia: 0 } : chosenWeights;
               const total = weightFields.reduce((sum, { key }) => sum + (weights[key] ?? 0), 0);
               const complete = weightFields.every(({ key }) => weights[key] !== null);
               const validTotal = Math.abs(total - 100) < 0.000001;
-              const predicted = complete && validTotal && (nemScore !== null || weights.nem === 0)
-                ? weightFields.reduce((sum, { key }) => sum + (scores[key] ?? 0) * (weights[key] ?? 0), 0) / 100
-                : null;
+              const predicted = weightedScore(weights, scores, nemScore, simulation.scores.ranking);
+              const worst = included.length ? weightedScore(weights, summary.scores.worst, nemScore, simulation.scores.ranking) : null;
+              const best = included.length ? weightedScore(weights, summary.scores.best, nemScore, simulation.scores.ranking) : null;
               const cutoff = getCutoff(item, year);
               const difference = predicted === null || !cutoff ? null : Math.round((predicted - cutoff.puntaje) * 100) / 100;
               const editing = weightEditor === id;
               const showingAdmission = openAdmission === id;
-              const count = admissionCount(item.resultados?.[year]);
-              const m2Requirement = item.exigeM2 ? 'Exige M2' : item.exigeM2 === undefined && (item.ponderaciones.m2 ?? 0) > 0 ? 'M2 ponderada' : '';
-              const requirements = [m2Requirement, item.exigePruebaEspecial && 'Prueba especial'].filter(Boolean);
+              const showingChart = chartProgram === id;
+              const count = year === 2027 ? admission?.vacantes != null && `${admission.vacantes} vacantes regulares` : admissionCount(item.resultados?.[year]);
+              const m2Requirement = year === 2027 ? admission?.exigeM2 && 'Exige M2'
+                : item.exigeM2 ? 'Exige M2' : item.exigeM2 === undefined && (item.ponderaciones.m2 ?? 0) > 0 ? 'M2 ponderada' : '';
+              const requirements = [m2Requirement, combinedElective && 'Historia o Ciencias', year !== 2027 && item.exigePruebaEspecial && 'Prueba especial'].filter(Boolean);
+              const codigo = year === 2027 ? admission?.codigoDemre : item.codigoDemre;
               return (
                 <div className="cutoff-row" key={id}>
                   <div>
                     <strong>{item.carrera}</strong>
-                    <small>{[item.universidad, item.sede, item.facultad, item.codigoDemre && 'DEMRE ' + item.codigoDemre].filter(Boolean).join(' · ')}</small>
+                    <small>{[item.universidad, item.sede, item.facultad, codigo && 'DEMRE ' + codigo].filter(Boolean).join(' · ')}</small>
                     {requirements.length > 0 && <small className="paes-requirements">{requirements.join(' · ')}</small>}
+                    {admission?.nota && <small>{admission.nota}</small>}
+                    {year === 2027 && item.referenciaPdf && <span className="paes-reference-badge">Referencia externa (no oficial)</span>}
                     <div className="paes-program-actions">
-                      {(item.resultados || item.fuenteRequisitos) &&
+                      {(year === 2027 || item.resultados || item.fuenteRequisitos) &&
                         <button type="button" className="school-text-button paes-program-details" aria-expanded={showingAdmission} onClick={() => setOpenAdmission(showingAdmission ? null : id)}>
-                          {item.sigla === 'UC' ? 'Ver tendencia 2023–2026' : 'Datos de admisión'}
+                          {year !== 2027 && item.sigla === 'UC' ? 'Ver tendencia 2023–2026' : 'Datos de admisión'}
                         </button>}
                       <button type="button" className="school-text-button paes-program-details" aria-expanded={editing} onClick={() => setWeightEditor(editing ? null : id)}>
                         Simular otras ponderaciones
+                      </button>
+                      <button type="button" className="school-text-button paes-program-details" aria-expanded={showingChart} onClick={() => setChartProgram(showingChart ? null : id)}>
+                        Evolución del ponderado
                       </button>
                     </div>
                   </div>
                   <div>
                     {cutoff?.fuente
                       ? <a href={cutoff.fuente} target="_blank" rel="noreferrer"><strong>{formatGrade(cutoff.puntaje)}</strong></a>
-                      : <strong>{cutoff ? formatGrade(cutoff.puntaje) : 'Sin dato'}</strong>}
+                      : <strong>{cutoff ? formatGrade(cutoff.puntaje) : year === 2027 ? 'Por publicar' : 'Sin dato'}</strong>}
                     {cutoff?.metrica && <small>{cutoff.metrica}</small>}
                     {cutoff?.externa && <span className="paes-reference-badge">Referencia externa (no oficial)</span>}
                     {count && <small>{count}</small>}
+                    {admission?.puntajeMinimoPostulacion != null && <small>Mínimo ponderado · {admission.puntajeMinimoPostulacion}</small>}
                   </div>
-                  <div><strong>{formatGrade(predicted)}</strong>{customWeights[id] && predicted !== null && <small>Escenario personal</small>}</div>
+                  <div>
+                    <strong>{formatGrade(predicted)}</strong>
+                    {personalWeights && predicted !== null && <small>Ponderaciones personales</small>}
+                    {year === 2027 && !personalWeights && !complete && <small>Ponderaciones sin confirmar o parciales</small>}
+                    {year !== 2027 && !personalWeights && item.ponderacionesExternas && <span className="paes-reference-badge">Referencia externa (no oficial)</span>}
+                    {activeScenario && predicted === null && <small>Proyección incompleta</small>}
+                    {worst !== null && best !== null && <small>Rango ponderado · {formatPaesScore(worst)}–{formatPaesScore(best)}</small>}
+                  </div>
                   <span className={difference === null || difference === 0 ? '' : difference < 0 ? 'cutoff-short' : 'cutoff-over'}>
                     {difference === null ? '—' : formatDifference(difference)}
                   </span>
-                  {showingAdmission && <AdmissionDetails item={item} year={year} />}
+                  {showingAdmission && (year === 2027 ? <Admission2027Details item={item} weights={baseWeights} /> : <AdmissionDetails item={item} year={year} />)}
+                  {showingChart && <section className="paes-weighted-evolution">
+                    <h4>Evolución del ponderado en {item.carrera}</h4>
+                    <p className="paes-muted">Usa el NEM, el Ranking y las ponderaciones actuales para cada ensayo incluido. Si la carrera pondera Ciencias o Historia como electiva, se usa el mayor puntaje disponible.</p>
+                    <PaesChart label={`Evolución del ponderado en ${item.carrera}`} attempts={included} series={[{
+                      label: 'Puntaje ponderado', color: 'var(--accent)', values: included.map((attempt) => {
+                        const attemptScores: TestScores = {};
+                        for (const { key } of paesTests) {
+                          const value = getAttemptScore(attempt, key);
+                          if (value !== null) attemptScores[key] = value;
+                        }
+                        return weightedScore(weights, attemptScores, nemScore, simulation.scores.ranking);
+                      }),
+                    }]} emptyMessage="Para ver la evolución, incluye un ensayo con los puntajes requeridos y revisa el NEM y las ponderaciones de la carrera." />
+                  </section>}
                   {editing && <div className="paes-weight-editor">
                     <p>Completa los porcentajes hasta sumar 100 %. Usa 0 para factores que no aplican.</p>
-                    {item.exigePruebaEspecial && <p>Esta proyección usa los factores ingresados. La carrera también exige una prueba especial.</p>}
+                    {year !== 2027 && item.exigePruebaEspecial && <p>Esta proyección usa los factores ingresados. La carrera también exige una prueba especial.</p>}
                     <div className="paes-weight-fields">
-                      {weightFields.map(({ key, label }) => (
+                      {weightFields.filter(({ key }) => !combinedElective || (key !== 'ciencias' && key !== 'historia')).map(({ key, label }) => (
                         <label key={key}>{label}
                           <input type="number" min="0" max="100" step="any" placeholder="Sin dato" value={weights[key] ?? ''} onChange={(event) => {
                             const input = event.target;
@@ -395,7 +529,9 @@ export function PaesSimulator({ annualAverages }: { annualAverages: (number | nu
                             return next;
                           });
                         }}>Restablecer ponderaciones</button>
-                        : item.ponderacionesExternas
+                        : year === 2027
+                          ? admission?.fuenteUrl && <a href={admission.fuenteUrl} target="_blank" rel="noreferrer">Fuente oficial de la oferta</a>
+                          : item.ponderacionesExternas
                           ? <a href={item.ponderacionesExternas.fuente} target="_blank" rel="noreferrer">Ponderaciones externas de {item.ponderacionesExternas.anio}</a>
                           : item.fuente?.split(' | ').map((source, index) => <a key={source} href={source} target="_blank" rel="noreferrer">Fuente{index > 0 ? ' adicional' : ''}</a>)}
                     </div>
@@ -404,7 +540,11 @@ export function PaesSimulator({ annualAverages }: { annualAverages: (number | nu
               );
             })}
           </div>
-        ) : <p className="nem-hint">No hay carreras que coincidan con la búsqueda.</p>}
+        ) : <div className="paes-career-empty" role="status">
+          <Search size={20} aria-hidden="true" />
+          <strong>{hasCareerFilters ? 'Sin resultados' : 'Busca una carrera'}</strong>
+          <p>{hasCareerFilters ? 'Prueba con otra palabra clave o cambia la universidad.' : 'Escribe el nombre de una carrera, una palabra clave o elige una universidad.'}</p>
+        </div>}
       </div>
     </div>
   );
