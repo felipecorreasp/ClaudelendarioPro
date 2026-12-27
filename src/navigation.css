@@ -1,5 +1,8 @@
 .app-main.main-content { overflow: clip; }
 
+/* Keep the viewport anchored to the content as the sidebar follows the page height. */
+.sidebar { overflow-anchor: none; }
+
 .app-topbar {
   position: sticky;
   top: 0;

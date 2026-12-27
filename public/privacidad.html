@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Política de Privacidad de Claudelendario: cómo usamos y protegemos tus datos."
+    />
+    <meta name="theme-color" content="#f3f3f1" />
+    <title>Política de Privacidad · Claudelendario</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "DM Sans", "Segoe UI", sans-serif;
+        color: #242321;
+        background: #f3f3f1;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        --accent: #e14a3b;
+        --muted: #777772;
+        --line: #e5e5e1;
+        --surface: #fff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        padding: 32px 20px;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page {
+        width: min(100%, 760px);
+        margin: 0 auto;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 48px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #242321;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        border-radius: 10px;
+        background: var(--accent);
+        color: white;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .back-link {
+        color: var(--muted);
+        font-size: 13px;
+        text-decoration-color: var(--line);
+        text-underline-offset: 4px;
+      }
+
+      .back-link:hover,
+      .contact-link:hover {
+        color: var(--accent);
+      }
+
+      main {
+        padding: clamp(26px, 6vw, 52px);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface);
+        box-shadow: 0 16px 42px rgb(36 35 33 / 4%);
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2 {
+        font-family: "Space Grotesk", "Segoe UI", sans-serif;
+        letter-spacing: -0.045em;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(30px, 6vw, 42px);
+        line-height: 1.12;
+      }
+
+      .intro {
+        margin: 14px 0 34px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      section {
+        padding: 22px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      h2 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+
+      section p {
+        margin: 0;
+        color: #5d5c57;
+        font-size: 14px;
+        line-height: 1.75;
+      }
+
+      .contact-link {
+        color: var(--accent);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+
+      footer {
+        padding: 22px 0 4px;
+        color: var(--muted);
+        font-size: 12px;
+        text-align: center;
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding: 22px 14px;
+        }
+
+        .topbar {
+          margin-bottom: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Claudelendario, página principal">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          Claudelendario
+        </a>
+        <a class="back-link" href="/">Volver al inicio</a>
+      </header>
+
+      <main>
+        <p class="eyebrow">Claudelendario</p>
+        <h1>Política de Privacidad</h1>
+        <p class="intro">
+          Cuidamos tus datos y los usamos solo para que puedas organizar y respaldar tu vida académica.
+        </p>
+
+        <section>
+          <h2>Datos que recopilamos</h2>
+          <p>
+            Cuando inicias sesión con Google, Supabase Auth nos proporciona tu nombre, correo electrónico e ID de usuario
+            para crear y mantener tu sesión.
+          </p>
+        </section>
+
+        <section>
+          <h2>Cómo los usamos</h2>
+          <p>
+            Usamos estos datos únicamente para autenticarte y para respaldar y sincronizar en Supabase tus propios datos
+            académicos, como calendario, notas, ensayos PAES y malla.
+          </p>
+        </section>
+
+        <section>
+          <h2>Aislamiento y seguridad</h2>
+          <p>
+            Cada usuario solo puede ver y editar sus propios datos. Supabase Row Level Security (RLS) aplica este
+            aislamiento en la base de datos. No vendemos ni compartimos tus datos con terceros.
+          </p>
+        </section>
+
+        <section>
+          <h2>Eliminar tus datos o pedir ayuda</h2>
+          <p>
+            Para solicitar la eliminación de tus datos o recibir ayuda, escríbenos a
+            <a class="contact-link" href="mailto:felipecorreaspillaga@gmail.com">felipecorreaspillaga@gmail.com</a>.
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        <a class="back-link" href="/">Volver a Claudelendario</a>
+      </footer>
+    </div>
+  </body>
+</html>
