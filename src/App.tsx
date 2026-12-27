@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { UserRound } from 'lucide-react';
 import { CalendarView } from '@/components/CalendarView';
 import { StudyPage } from '@/components/calendar/StudyPage';
 import { HelpButton } from '@/components/help/HelpButton';
@@ -7,6 +8,7 @@ import { SchoolGrades } from '@/components/SchoolGrades';
 import type { SchoolView } from '@/components/SchoolGrades';
 import { SettingsModal } from '@/components/SettingsModal';
 import { Sidebar } from '@/components/Sidebar';
+import { SyncStatusBadge } from '@/components/SyncStatusBadge';
 import { UniGrades } from '@/components/UniGrades';
 import type { UniversityView } from '@/components/UniGrades';
 import { useAuth } from '@/context/useAuth';
@@ -35,8 +37,7 @@ const headings: Record<Exclude<Page, 'calendar' | 'settings'>, { title: string; 
   friends: { title: 'Amigos', help: 'amigos' },
 };
 
-function App() {
-  const { syncConflict, resolvingSync, resolveSyncConflict, authError } = useAuth();
+function Workspace() {
   const [page, setPage] = useState<Page>('calendar');
   const [academicMode, setAcademicMode] = useState<AcademicMode>(() =>
     readStoredValue<AcademicMode>(modeKey, 'school') === 'university' ? 'university' : 'school',
@@ -89,6 +90,12 @@ function App() {
                 onClick={() => changeMode('university')}>Universitario</button>
             </div>
             <HelpButton sectionId="general" />
+            <div className="app-account-controls">
+              <SyncStatusBadge />
+              <button type="button" className="ghost-button app-account-button" aria-label="Cuenta" onClick={() => navigate('settings')}>
+                <UserRound size={15} aria-hidden="true" /><span>Cuenta</span>
+              </button>
+            </div>
           </div>
         </header>
         {page === 'calendar' && <CalendarView events={events} onEventsChange={setEvents} initialEvent={calendarFocus} />}
@@ -107,24 +114,33 @@ function App() {
         )}
         {page === 'settings' && <SettingsModal preferences={preferences} onPreferencesChange={setPreferences} />}
       </main>
-      {syncConflict && (
-        <div className="sync-conflict-backdrop">
-          <section className="sync-conflict-dialog" role="dialog" aria-modal="true" aria-labelledby="sync-conflict-title">
-            <span className="eyebrow">SINCRONIZACIÓN</span>
-            <h2 id="sync-conflict-title">Ya tienes datos guardados en la nube</h2>
-            <p>Elige qué versión quieres usar. La opción elegida reemplazará los datos de la otra ubicación.</p>
-            {authError && <p className="auth-error" role="alert">{authError}</p>}
-            <div className="sync-conflict-actions">
-              <button className="ghost-button" disabled={resolvingSync} onClick={() => void resolveSyncConflict('local')}>
-                Sobrescribir con los locales
-              </button>
-              <button className="primary-button" disabled={resolvingSync} onClick={() => void resolveSyncConflict('cloud')}>
-                Cargar sus datos de la nube
-              </button>
-            </div>
-          </section>
+    </div>
+  );
+}
+
+function App() {
+  const { loading, syncInitializing, workspaceVersion, syncConflict, resolvingSync, resolveSyncConflict, syncStatus } = useAuth();
+  if (loading || syncInitializing) {
+    return <main className="sync-startup" role="status">{loading ? 'Cargando tu espacio…' : 'Comprobando el respaldo de tu cuenta…'}</main>;
+  }
+  if (!syncConflict) return <Workspace key={workspaceVersion} />;
+
+  return (
+    <div className="sync-conflict-backdrop">
+      <section className="sync-conflict-dialog" role="dialog" aria-modal="true" aria-labelledby="sync-conflict-title" aria-busy={resolvingSync}>
+        <h2 id="sync-conflict-title">Ya tienes datos guardados en la nube</h2>
+        <p>Elige qué versión usar para vincular este navegador. La opción elegida reemplazará los datos de la otra ubicación.</p>
+        {syncStatus.kind === 'error' && <p className="auth-error" role="alert">{syncStatus.message}</p>}
+        {resolvingSync && <p role="status">Guardando…</p>}
+        <div className="sync-conflict-actions">
+          <button className="ghost-button" disabled={resolvingSync} onClick={() => void resolveSyncConflict('local')}>
+            Usar los datos locales
+          </button>
+          <button className="primary-button" disabled={resolvingSync} onClick={() => void resolveSyncConflict('cloud')}>
+            Cargar los datos de la nube
+          </button>
         </div>
-      )}
+      </section>
     </div>
   );
 }

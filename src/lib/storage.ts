@@ -1,6 +1,32 @@
+const syncPrefix = 'claudelendario-sync:';
+const metadataKey = syncPrefix + 'metadata';
+const absentDefaults = new Map<string, string>();
+
+export const appStorageChange = 'claudelendario-storage-change';
+export const isAppStorageKey = (key: string | null): key is string =>
+  key !== null && key.startsWith('claudelendario-') && !key.startsWith(syncPrefix);
+
+export interface AppSnapshot {
+  state: Record<string, string>;
+  updated_at: string | null;
+}
+
+interface SyncMetadata {
+  updated_at: string | null;
+  ownerId: string | null;
+  linkedUsers: string[];
+  linking: boolean;
+}
+
+const emptyMetadata: SyncMetadata = { updated_at: null, ownerId: null, linkedUsers: [], linking: false };
+
 export function readStoredValue<T>(key: string, fallback: T): T {
   try {
     const storedValue = localStorage.getItem(key);
+    if (storedValue === null && isAppStorageKey(key)) {
+      const value = JSON.stringify(fallback);
+      if (value !== undefined) absentDefaults.set(key, value);
+    }
     return storedValue ? (JSON.parse(storedValue) as T) : fallback;
   } catch {
     return fallback;
@@ -8,9 +34,16 @@ export function readStoredValue<T>(key: string, fallback: T): T {
 }
 
 export function writeStoredValue<T>(key: string, value: T): void {
-  localStorage.setItem(key, JSON.stringify(value));
-  if (key.startsWith('claudelendario-')) {
-    window.dispatchEvent(new Event('claudelendario-storage-change'));
+  const serialized = JSON.stringify(value);
+  if (serialized === undefined) return;
+  const previous = localStorage.getItem(key);
+  const relevant = isAppStorageKey(key);
+  if (previous === serialized || (relevant && previous === null && absentDefaults.get(key) === serialized)) return;
+  localStorage.setItem(key, serialized);
+  if (relevant) {
+    absentDefaults.delete(key);
+    stampLocalSnapshot(nextUpdatedAt(readSyncMetadata().updated_at));
+    window.dispatchEvent(new Event(appStorageChange));
   }
 }
 
@@ -18,7 +51,7 @@ export function getLocalAppState(): Record<string, string> {
   const state: Record<string, string> = {};
   for (let index = 0; index < localStorage.length; index += 1) {
     const key = localStorage.key(index);
-    if (!key?.startsWith('claudelendario-')) continue;
+    if (!isAppStorageKey(key)) continue;
     const value = localStorage.getItem(key);
     if (value === null) continue;
 
@@ -32,24 +65,88 @@ export function getLocalAppState(): Record<string, string> {
   return state;
 }
 
-export function replaceLocalAppState(state: unknown): void {
+export function parseAppState(state: unknown): Record<string, string> {
   if (typeof state !== 'object' || state === null || Array.isArray(state)) {
     throw new Error('El respaldo en la nube contiene datos no válidos.');
   }
 
-  const entries: Array<[string, string]> = [];
+  const result: Record<string, string> = {};
   for (const [key, value] of Object.entries(state)) {
-    if (!key.startsWith('claudelendario-') || typeof value !== 'string') {
+    if (!isAppStorageKey(key) || typeof value !== 'string') {
       throw new Error('El respaldo en la nube contiene datos no válidos.');
     }
-    entries.push([key, value]);
+    try {
+      JSON.parse(value);
+    } catch {
+      throw new Error('El respaldo en la nube contiene un valor JSON no válido.');
+    }
+    result[key] = value;
   }
+  return result;
+}
 
+function replaceAppValues(state: Record<string, string>) {
   for (let index = localStorage.length - 1; index >= 0; index -= 1) {
     const key = localStorage.key(index);
-    if (key?.startsWith('claudelendario-')) localStorage.removeItem(key);
+    if (isAppStorageKey(key) && !(key in state)) localStorage.removeItem(key);
   }
-  for (const [key, value] of entries) {
-    localStorage.setItem(key, value);
+  for (const [key, value] of Object.entries(state)) {
+    if (localStorage.getItem(key) !== value) localStorage.setItem(key, value);
   }
+  absentDefaults.clear();
+}
+
+export const readSyncMetadata = () => readStoredValue<SyncMetadata>(metadataKey, emptyMetadata);
+
+function updateSyncMetadata(update: Partial<SyncMetadata>) {
+  localStorage.setItem(metadataKey, JSON.stringify({ ...readSyncMetadata(), ...update }));
+}
+
+export function updatedAtTime(value: string | null) {
+  const parsed = value === null ? Number.NaN : Date.parse(value);
+  return Number.isFinite(parsed) ? parsed : -Infinity;
+}
+
+export function nextUpdatedAt(...dates: (string | null)[]) {
+  return new Date(Math.max(Date.now(), ...dates.map((date) => updatedAtTime(date) + 1))).toISOString();
+}
+
+export function stampLocalSnapshot(updated_at: string | null) {
+  updateSyncMetadata({ updated_at: updated_at === null ? null : new Date(updated_at).toISOString() });
+}
+
+export const getLocalSnapshot = (): AppSnapshot => ({
+  state: getLocalAppState(),
+  updated_at: readSyncMetadata().updated_at,
+});
+
+export function sameAppState(first: AppSnapshot['state'], second: AppSnapshot['state']) {
+  const keys = Object.keys(first);
+  return keys.length === Object.keys(second).length && keys.every((key) => first[key] === second[key]);
+}
+
+export function applyCloudSnapshot(snapshot: AppSnapshot) {
+  replaceAppValues(snapshot.state);
+  stampLocalSnapshot(snapshot.updated_at);
+}
+
+export function setLinking(linking: boolean) {
+  updateSyncMetadata({ linking });
+}
+
+export function markAccountLinked(userId: string) {
+  const { linkedUsers } = readSyncMetadata();
+  updateSyncMetadata({ ownerId: userId, linkedUsers: [...new Set([...linkedUsers, userId])], linking: false });
+}
+
+export function selectLocalAccount(userId: string) {
+  const { ownerId } = readSyncMetadata();
+  if (!ownerId || ownerId === userId) return false;
+  const key = syncPrefix + 'account:' + userId;
+  const saved = readStoredValue<AppSnapshot>(key, { state: {}, updated_at: null });
+  localStorage.setItem(syncPrefix + 'account:' + ownerId, JSON.stringify(getLocalSnapshot()));
+  applyCloudSnapshot(saved);
+  updateSyncMetadata({ ownerId: userId });
+  localStorage.removeItem(key);
+  return true;
 }
