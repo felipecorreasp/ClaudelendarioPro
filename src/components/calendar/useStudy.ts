@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { readStoredValue, writeStoredValue } from '@/lib/storage';
 import type { CalendarEvent } from '@/types';
-import { dateKey, initialStudyState, minutes, planWeek } from './studyPlan';
+import { dateKey, initialStudyState, minutes, planWeek, studyStorageKey } from './studyPlan';
 import type { StudySettings, StudyTimer } from './studyPlan';
-
-const storageKey = 'claudelendario-study-v1';
 
 export function secondsLeft(timer: StudyTimer, now: number) {
   return timer.deadline === null ? timer.remaining : Math.max(0, Math.ceil((timer.deadline - now) / 1000));
@@ -17,7 +15,7 @@ function newTimer(phase: 'focus' | 'break', label: string, duration: number): St
 }
 
 export function useStudy(events: CalendarEvent[]) {
-  const [state, setState] = useState(() => readStoredValue(storageKey, initialStudyState));
+  const [state, setState] = useState(() => readStoredValue(studyStorageKey, initialStudyState));
   const [timerOpen, setTimerOpen] = useState(false);
   const [now, setNow] = useState(Date.now);
   const [notice, setNotice] = useState('');
@@ -31,7 +29,7 @@ export function useStudy(events: CalendarEvent[]) {
     [today, state, events],
   );
 
-  useEffect(() => { writeStoredValue(storageKey, state); }, [state]);
+  useEffect(() => { writeStoredValue(studyStorageKey, state); }, [state]);
   useEffect(() => () => { void audio.current?.close().catch(() => {}); }, []);
   useEffect(() => {
     const interval = window.setInterval(() => setNow(Date.now()), timer?.deadline != null ? 1000 : 15000);

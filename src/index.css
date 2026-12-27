@@ -495,6 +495,11 @@ button { cursor: pointer; }
 }
 .uc-week-event + .uc-week-event { margin-top: 3px; }
 .uc-week-event small { display: block; font-size: 9px; }
+.uc-week-details { overflow-wrap: anywhere; margin-top: 2px; }
+.uc-section-row > .uc-section-toggles { flex: 0 1 auto; min-width: min-content; }
+.uc-save-schedule, .uc-saved-schedules { margin-top: 12px; }
+.uc-saved-schedules h4 { margin: 10px 0 5px; }
+.uc-saved-schedules .uc-section-row, .uc-result-header { flex-wrap: wrap; }
 .uc-selected-sections { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
 .uc-selected-sections > span { border-left: 3px solid currentColor; border-radius: 4px; padding: 4px 6px; font-size: 10px; }
 .uc-export { margin-top: 12px; }

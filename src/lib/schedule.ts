@@ -42,6 +42,7 @@ export interface ScheduleSection {
   credits: number;
   meetings: ScheduleMeeting[];
   needsScheduleReview?: boolean;
+  excluded?: boolean;
   source?: { semester: string; offered: number | null; available: number | null };
 }
 
@@ -49,6 +50,7 @@ export interface ScheduleCourse {
   code: string;
   name: string;
   sections: ScheduleSection[];
+  fixedNrc?: string;
 }
 
 export interface ScheduleFilters {
@@ -59,6 +61,7 @@ export interface ScheduleFilters {
   campus: string;
   professor: string;
   professorCourse: string;
+  availableOnly?: boolean;
 }
 
 export const defaultScheduleFilters: ScheduleFilters = {
@@ -104,74 +107,79 @@ function slotBit({ day, module }: ScheduleBlock) {
   return 1n << BigInt(index);
 }
 
-export function scheduleCombinations(courses: ScheduleCourse[], filters: ScheduleFilters) {
-  const allowed = courses.map((course, index) => course.sections.flatMap((section) => {
-    if (section.needsScheduleReview) return [];
-    if (filters.campus && comparable(section.campus) !== comparable(filters.campus)) return [];
-    if (filters.professor.trim() && (!filters.professorCourse || filters.professorCourse === course.code) &&
-        !comparable(section.professor).includes(comparable(filters.professor))) return [];
-    let mask = 0n;
-    const blocks: SelectedSection['blocks'] = [];
-    for (const meeting of section.meetings) {
-      const slots = parseUcModules(meeting.modules);
-      if (!slots) return [];
-      for (const slot of slots) {
-        if (filters.freeDays.includes(slot.day) || filters.avoidedModules.includes(slot.module) ||
-            (filters.freeLunch && slot.module === 'ALM')) return [];
-        const bit = slotBit(slot);
-        if (filters.noOverlap && (mask & bit) !== 0n) return [];
-        mask |= bit;
-        blocks.push({ ...slot, type: meeting.type, room: meeting.room });
-      }
-    }
-    if (!blocks.length) return [];
-    const choice: SelectedSection = { course, section, color: colors[index % colors.length], blocks };
-    return [{ choice, mask: filters.noOverlap ? mask : 0n }];
-  }));
+export const scheduleOptionLimit = 300;
 
-  const suffix = Array<bigint>(allowed.length + 1).fill(0n);
-  const memo = allowed.map(() => new Map<bigint, bigint>());
-  for (let index = allowed.length - 1; index >= 0; index--) {
-    suffix[index] = allowed[index].reduce((mask, section) => mask | section.mask, suffix[index + 1]);
-  }
-  const count = (index: number, occupied: bigint): bigint => {
-    if (index === allowed.length) return 1n;
-    const relevant = occupied & suffix[index];
-    const saved = memo[index].get(relevant);
-    if (saved !== undefined) return saved;
-    let total = 0n;
-    for (const section of allowed[index]) {
-      if ((relevant & section.mask) === 0n) total += count(index + 1, relevant | section.mask);
-    }
-    memo[index].set(relevant, total);
-    return total;
-  };
+export interface ScheduleOptions {
+  selections: SelectedSection[][];
+  unavailable: { code: string; reasons: string[] }[];
+  limit: 'options' | 'work' | null;
+}
 
-  const total = courses.length && allowed.every((sections) => sections.length) ? count(0, 0n) : 0n;
-  return {
-    total,
-    unavailable: courses.filter((_, index) => !allowed[index].length).map(({ code }) => code),
-    optionAt(position: bigint): SelectedSection[] {
-      if (position < 0n || position >= total) return [];
-      const selection: SelectedSection[] = [];
-      let occupied = 0n;
-      let remaining = position;
-      for (const [index, sections] of allowed.entries()) {
-        for (const section of sections) {
-          if ((occupied & section.mask) !== 0n) continue;
-          const combinations = count(index + 1, occupied | section.mask);
-          if (remaining >= combinations) {
-            remaining -= combinations;
-            continue;
-          }
-          selection.push(section.choice);
-          occupied |= section.mask;
-          break;
+export async function scheduleCombinations(courses: ScheduleCourse[], filters: ScheduleFilters, signal: AbortSignal): Promise<ScheduleOptions> {
+  const unavailable: ScheduleOptions['unavailable'] = [];
+  const selections: SelectedSection[][] = [];
+  const choices = courses.map((course, index) => {
+    const reasons = new Set<string>();
+    const reject = (reason: string): [] => { reasons.add(reason); return []; };
+    const active = course.sections.filter((section) => !section.excluded && (!course.fixedNrc || section.nrc === course.fixedNrc));
+    const allowed = active.flatMap((section) => {
+      if (section.needsScheduleReview) return reject('horario incompleto');
+      if (filters.availableOnly && (section.source?.available ?? 0) <= 0) return reject('sin vacantes confirmadas');
+      if (filters.campus && comparable(section.campus) !== comparable(filters.campus)) return reject('filtro de campus');
+      if (filters.professor.trim() && (!filters.professorCourse || filters.professorCourse === course.code) &&
+          !comparable(section.professor).includes(comparable(filters.professor))) return reject('filtro de profesor');
+      let mask = 0n;
+      const blocks: SelectedSection['blocks'] = [];
+      for (const meeting of section.meetings) {
+        const slots = parseUcModules(meeting.modules);
+        if (!slots) return reject('horario incompleto');
+        for (const slot of slots) {
+          if (filters.freeDays.includes(slot.day)) return reject('días libres');
+          if (filters.avoidedModules.includes(slot.module)) return reject('módulos evitados');
+          if (filters.freeLunch && slot.module === 'ALM') return reject('almuerzo libre');
+          const bit = slotBit(slot);
+          if (filters.noOverlap && (mask & bit) !== 0n) return reject('tope dentro de la sección');
+          mask |= bit;
+          blocks.push({ ...slot, type: meeting.type, room: meeting.room });
         }
       }
-      return selection;
-    },
-  };
+      if (!blocks.length) return reject('horario incompleto');
+      const choice: SelectedSection = { course, section, color: colors[index % colors.length], blocks };
+      return [{ choice, index, mask: filters.noOverlap ? mask : 0n }];
+    });
+    if (!allowed.length) unavailable.push({
+      code: course.code,
+      reasons: active.length ? [...reasons] : ['sin secciones activas'],
+    });
+    return allowed;
+  });
+
+  if (!courses.length || unavailable.length) return { selections, unavailable, limit: null };
+
+  choices.sort((left, right) => left.length - right.length);
+  const path: typeof choices[number][number][] = [];
+  const occupied = [0n];
+  const positions = [0];
+  let depth = 0;
+  for (let step = 1; depth >= 0; step++) {
+    if (step > 250_000) return { selections, unavailable, limit: 'work' };
+    if (step % 512 === 0) {
+      await new Promise<void>((resolve) => setTimeout(resolve, 0));
+      signal.throwIfAborted();
+    }
+    const candidate = choices[depth][positions[depth]++];
+    if (!candidate) { depth--; continue; }
+    if ((occupied[depth] & candidate.mask) !== 0n) continue;
+    path[depth] = candidate;
+    if (depth === choices.length - 1) {
+      if (selections.length === scheduleOptionLimit) return { selections, unavailable, limit: 'options' };
+      selections.push([...path].sort((left, right) => left.index - right.index).map(({ choice }) => choice));
+    } else {
+      occupied[depth + 1] = occupied[depth] | candidate.mask;
+      positions[++depth] = 0;
+    }
+  }
+  return { selections, unavailable, limit: null };
 }
 
 export function scheduleDateKey(date: Date) {

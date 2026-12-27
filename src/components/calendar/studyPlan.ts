@@ -4,6 +4,7 @@ export type Intensity = 'Tranquilo' | 'Normal' | 'Intenso';
 
 export const dailyMinutes: Record<Intensity, number> = { Tranquilo: 30, Normal: 60, Intenso: 90 };
 export const weekdays = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+export const studyStorageKey = 'claudelendario-study-v1';
 
 export interface StudyTask {
   id: string;
@@ -161,7 +162,10 @@ export function planWeek(date: Date, today: string, state: StudyState, existing:
 export function studyProgress(sessions: StudySession[], now: Date, plannedMinutes: number) {
   const today = dateKey(now);
   const monday = dateKey(weekStart(now));
-  const days = [...new Set(sessions.map(({ startedAt }) => dateKey(new Date(startedAt))))].sort();
+  const validSessions = sessions.filter(({ startedAt, minutes: duration }) =>
+    Number.isFinite(startedAt) && startedAt <= now.getTime() && Number.isFinite(duration) && duration > 0,
+  );
+  const days = [...new Set(validSessions.map(({ startedAt }) => dateKey(new Date(startedAt))))].sort();
   let best = 0;
   let run = 0;
   let last = '';
@@ -170,10 +174,11 @@ export function studyProgress(sessions: StudySession[], now: Date, plannedMinute
     best = Math.max(best, run);
     last = day;
   }
-  const streak = last && daysUntil(last, today) <= 1 ? run : 0;
+  const daysSinceLastActivity = last ? daysUntil(last, today) : Infinity;
+  const streak = daysSinceLastActivity >= 0 && daysSinceLastActivity <= 1 ? run : 0;
   const hours = new Map<number, number>();
   let weeklyMinutes = 0;
-  for (const session of sessions) {
+  for (const session of validSessions) {
     const start = new Date(session.startedAt);
     const key = dateKey(start);
     if (key >= monday && key <= today) weeklyMinutes += session.minutes;
@@ -182,5 +187,8 @@ export function studyProgress(sessions: StudySession[], now: Date, plannedMinute
   }
   const bestHour = [...hours].sort(([hourA, totalA], [hourB, totalB]) => totalB - totalA || hourA - hourB)[0]?.[0];
   const compliance = plannedMinutes ? Math.min(100, Math.round(weeklyMinutes * 100 / plannedMinutes)) : null;
-  return { streak, best, weeklyMinutes, compliance, bestHour: bestHour === undefined ? null : timeAt(bestHour * 60) };
+  return {
+    streak, best, weeklyMinutes, lastActiveDate: last || null, compliance,
+    bestHour: bestHour === undefined ? null : timeAt(bestHour * 60),
+  };
 }

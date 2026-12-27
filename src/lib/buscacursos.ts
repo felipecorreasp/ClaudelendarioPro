@@ -2,6 +2,7 @@ import { activityTypes, parseUcModules } from '@/lib/schedule';
 import type { ScheduleCourse } from '@/lib/schedule';
 
 export const buscacursosApiUrl = import.meta.env.VITE_BUSCACURSOS_API_URL?.trim() ?? '';
+export const localBuscaCursosTerm = '2026-3';
 
 interface Vacancy {
   ofrecidas: number | null;
@@ -25,6 +26,25 @@ export interface OfficialCourse {
   sigla: string;
   nombre: string;
   secciones: OfficialSection[];
+}
+
+export const normalizeLookup = (text: string) =>
+  text.normalize('NFD').replace(/\p{Diacritic}/gu, '').trim().toLowerCase();
+
+export async function searchLocalCourses(query: string, signal: AbortSignal): Promise<OfficialCourse[]> {
+  const { default: catalog } = await import('@/data/buscacursos/2026-3.json');
+  signal.throwIfAborted();
+  const words = normalizeLookup(query).split(/\s+/).filter(Boolean);
+  const courses = new Map<string, OfficialCourse>();
+  for (const { sigla, nombre, ...section } of catalog.secciones) {
+    const course = courses.get(sigla) ?? { semestre: localBuscaCursosTerm, sigla, nombre, secciones: [] };
+    course.secciones.push(section);
+    courses.set(sigla, course);
+  }
+  return [...courses.values()].filter(({ sigla, nombre, secciones }) => {
+    const text = normalizeLookup([sigla, nombre].join(' '));
+    return secciones.some(({ nrc }) => words.every((word) => text.includes(word) || nrc === word));
+  });
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;

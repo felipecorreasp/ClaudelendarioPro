@@ -115,6 +115,7 @@
 .study-panels { grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); align-items: start; }
 .study-metrics { grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); }
 .study-progress { display: grid; gap: 12px; }
+.study-friends { display: grid; gap: 10px; }
 .study-card {
   min-width: 0;
   padding: 14px;
@@ -139,6 +140,20 @@
 .study-metric { display: grid; gap: 6px; align-content: start; }
 .study-metric > span { color: var(--muted); font-size: 11px; }
 .study-metric > strong { font: 600 24px 'Space Grotesk', sans-serif; }
+.study-friend-code, .study-add-friend > div { display: flex; align-items: center; gap: 8px; }
+.study-friend-code { justify-content: space-between; padding: 11px 0; }
+.study-friend-code > strong { font: 600 22px 'Space Grotesk', sans-serif; letter-spacing: .12em; overflow-wrap: anywhere; }
+.study-add-friend { display: grid; gap: 7px; margin-top: 8px; }
+.study-add-friend > label { font-weight: 600; }
+.study-add-friend input { flex: 1; width: 100%; text-transform: uppercase; }
+.study-error { color: #b33e34; }
+.study-friend-avatar { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%; object-fit: cover; }
+.study-friend-avatar-fallback { display: grid; place-items: center; background: var(--soft); color: var(--muted); font-weight: 700; }
+.study-friend-rank { width: 24px; flex: 0 0 24px; color: var(--muted); font-weight: 700; text-align: center; }
+.study-friend-details { display: grid; gap: 3px; flex: 1; min-width: 0; }
+.study-friend-details > small { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+.study-friend-hours { flex: 0 0 auto; text-align: right; }
+.study-friend-hours > small { display: block; margin-top: 3px; font-weight: 400; }
 .study-share { display: grid; gap: 6px; }
 .study-card button:disabled { opacity: .55; cursor: default; }
 .study-dialog {
@@ -158,4 +173,7 @@
   .study-card .study-task-form { grid-template-columns: 1fr 1fr; }
   .study-card .study-task-form > :first-child { grid-column: 1 / -1; }
   .study-reminder-popover { left: 0; right: auto; }
+  .study-add-friend > div { align-items: stretch; flex-direction: column; }
+  .study-friend-ranking > li { gap: 6px; }
+  .study-friend-avatar { width: 30px; height: 30px; flex-basis: 30px; }
 }

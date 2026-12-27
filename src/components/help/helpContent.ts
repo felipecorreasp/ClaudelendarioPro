@@ -22,7 +22,7 @@ export const helpContent: Readonly<Record<HelpSectionId, HelpTutorial>> = {
     steps: [
       'Elige Escolar o Universitario en la barra superior. Académico muestra las vistas de ese modo en la barra lateral.',
       'Abre Calendario y entra en Hoy / Semana para consultar tu agenda. Usa Nuevo evento para registrar una actividad.',
-      'Abre Progreso en la barra lateral para consultar tu racha, el tiempo estudiado y tus logros. En Amigos puedes elegir qué te gustaría compartir.',
+      'Abre Progreso para consultar tu racha, el tiempo estudiado y tus logros. Con Google, Amigos te permite enviar solicitudes y ver el ranking semanal de tus amistades.',
       'Tus eventos, notas, sesiones y ajustes se guardan en este navegador. Vuelve al mismo perfil del navegador para encontrarlos. Si borras los datos del sitio, se perderá el guardado local.',
     ],
   },
@@ -95,9 +95,10 @@ export const helpContent: Readonly<Record<HelpSectionId, HelpTutorial>> = {
   amigos: {
     title: 'Amigos',
     steps: [
-      'Abre Amigos en la barra lateral.',
-      'Marca qué te gustaría compartir en el futuro: Racha, Horas de estudio o Logros.',
-      'Tus preferencias se guardan en este navegador. Compartir progreso está deshabilitado mientras la app funciona en modo local.',
+      'Inicia sesión con Google y abre Amigos para ver y copiar tu código de amigo.',
+      'Ingresa el código de otra persona para enviarle una solicitud. Acepta o rechaza las solicitudes recibidas.',
+      'Con una solicitud aceptada, verás el ranking semanal con el nombre, avatar, rachas y horas estudiadas de tus amistades.',
+      'Sin iniciar sesión, tus datos de estudio siguen funcionando en modo local, pero no puedes agregar amigos ni compartir tu racha.',
     ],
   },
   ajustes: {

@@ -44,7 +44,7 @@ export function writeStoredValue<T>(key: string, value: T): void {
   if (relevant) {
     absentDefaults.delete(key);
     stampLocalSnapshot(nextUpdatedAt(readSyncMetadata().updated_at));
-    window.dispatchEvent(new Event(appStorageChange));
+    window.dispatchEvent(new CustomEvent(appStorageChange, { detail: { key } }));
   }
 }
 

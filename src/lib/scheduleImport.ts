@@ -113,8 +113,10 @@ export function mergeScheduleCourses(current: ScheduleCourse[], incoming: Schedu
   for (const course of incoming) {
     const existing = byCode.get(course.code);
     const sections = new Map(existing?.sections.map((section) => [section.nrc, section]));
-    for (const section of course.sections) sections.set(section.nrc, section);
-    byCode.set(course.code, { ...course, name: course.name || existing?.name || '', sections: [...sections.values()] });
+    for (const section of course.sections) {
+      sections.set(section.nrc, { ...section, excluded: sections.get(section.nrc)?.excluded ?? section.excluded });
+    }
+    byCode.set(course.code, { ...existing, ...course, name: course.name || existing?.name || '', sections: [...sections.values()] });
   }
   return [...byCode.values()];
 }

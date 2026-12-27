@@ -1,9 +1,11 @@
-import { Check, Flame, Pencil, Plus, Trash2, Trophy, Users } from 'lucide-react';
+import { Check, Copy, Flame, Pencil, Plus, Trash2, Trophy, Users } from 'lucide-react';
 import { useId, useState } from 'react';
 import type { FormEvent } from 'react';
+import { useAuth } from '@/context/useAuth';
 import { minutes, studyProgress, weekdays } from './studyPlan';
 import type { FixedBlock, PlannedEvent, StudyTask } from './studyPlan';
 import type { StudyController } from './useStudy';
+import { useFriends } from './useFriends';
 
 const dateFormatter = new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 'short' });
 
@@ -209,20 +211,114 @@ export function StudyProgress({ study, plan }: { study: StudyController; plan: P
   );
 }
 
-export function StudyFriends({ study }: { study: StudyController }) {
-  const { sharing } = study.state.settings;
+function formatStudyHours(totalMinutes: number) {
+  return (totalMinutes / 60).toLocaleString('es-CL', { maximumFractionDigits: 1 }) + ' h';
+}
+
+function profileInitial(name: string | null) {
+  return name?.trim().charAt(0).toLocaleUpperCase('es-CL') || '?';
+}
+
+export function StudyFriends() {
+  const { user } = useAuth();
+  const social = useFriends(user);
+  const [friendCodeDraft, setFriendCodeDraft] = useState('');
+  const [copyError, setCopyError] = useState('');
+  const [copied, setCopied] = useState(false);
+
+  if (!user) {
+    return (
+      <section className="study-workspace study-card study-friends">
+        <div className="study-panel-heading"><h2><Users size={17} aria-hidden="true" /> Amigos</h2></div>
+        <p>Inicia sesión con Google para agregar amigos y compartir tu racha.</p>
+      </section>
+    );
+  }
+
+  async function copyFriendCode() {
+    if (!social.friendCode) return;
+    setCopyError('');
+    try {
+      await navigator.clipboard.writeText(social.friendCode);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopyError('No se pudo copiar el código. Selecciónalo y cópialo manualmente.');
+    }
+  }
+
   return (
-    <section className="study-workspace study-card">
-      <div className="study-panel-heading"><h2><Users size={17} aria-hidden="true" /> Preferencias para compartir</h2></div>
-      <p>Modo local. La opción de compartir con amigos todavía no está disponible.</p>
-      <fieldset className="study-share">
-        <legend>Qué te gustaría compartir</legend>
-        {([['streak', 'Racha'], ['minutes', 'Horas de estudio'], ['achievements', 'Logros']] as const).map(([key, label]) => (
-          <label className="study-check" key={key}><input type="checkbox" checked={sharing[key]}
-            onChange={(event) => study.updateSettings({ sharing: { ...sharing, [key]: event.target.checked } })} />{label}</label>
-        ))}
-      </fieldset>
-      <button type="button" className="ghost-button" disabled>Compartir progreso</button>
-    </section>
+    <div className="study-workspace study-friends">
+      <section className="study-card">
+        <div className="study-panel-heading"><h2><Users size={17} aria-hidden="true" /> Tu código de amigo</h2></div>
+        <p className="study-quiet">Compártelo para que otras personas puedan enviarte una solicitud.</p>
+        <div className="study-friend-code">
+          <strong>{social.loading ? 'Cargando…' : social.friendCode || 'No disponible'}</strong>
+          <button type="button" className="ghost-button" disabled={!social.friendCode || social.working}
+            onClick={() => void copyFriendCode()}><Copy size={14} aria-hidden="true" /> {copied ? 'Copiado' : 'Copiar código'}</button>
+        </div>
+        {copyError && <p className="study-error" role="alert">{copyError}</p>}
+        <form className="study-add-friend" onSubmit={(event) => {
+          event.preventDefault();
+          void social.addFriend(friendCodeDraft).then((added) => {
+            if (added) setFriendCodeDraft('');
+          });
+        }}>
+          <label htmlFor="study-friend-code">Agregar amigo por código</label>
+          <div>
+            <input id="study-friend-code" autoComplete="off" value={friendCodeDraft}
+              onChange={(event) => setFriendCodeDraft(event.target.value)} placeholder="Ej. A1B2C3D4EF56" />
+            <button type="submit" className="primary-button" disabled={social.working || social.loading}>Enviar solicitud</button>
+          </div>
+        </form>
+      </section>
+
+      {social.error && <p className="study-error" role="alert">{social.error}</p>}
+      {social.notice && <p className="study-notice" role="status">{social.notice}</p>}
+
+      <section className="study-card">
+        <div className="study-panel-heading"><h2>Solicitudes recibidas</h2></div>
+        {social.loading ? <p className="study-empty" role="status">Cargando solicitudes…</p>
+          : !social.requests.length ? <p className="study-empty">No tienes solicitudes pendientes.</p>
+            : <ul className="study-items">
+              {social.requests.map(({ id, profile }) => {
+                const name = profile.display_name || 'Estudiante';
+                return <li key={id}>
+                  {profile.avatar_url
+                    ? <img className="study-friend-avatar" src={profile.avatar_url} alt="" referrerPolicy="no-referrer" />
+                    : <span className="study-friend-avatar study-friend-avatar-fallback" aria-hidden="true">{profileInitial(profile.display_name)}</span>}
+                  <div><strong>{name}</strong><small>Quiere agregarte como amigo</small></div>
+                  <button type="button" className="primary-button" disabled={social.working}
+                    onClick={() => void social.respondToRequest(id, true)}>Aceptar</button>
+                  <button type="button" className="ghost-button" disabled={social.working}
+                    onClick={() => void social.respondToRequest(id, false)}>Rechazar</button>
+                </li>;
+              })}
+            </ul>}
+      </section>
+
+      <section className="study-card">
+        <div className="study-panel-heading"><h2>Ranking semanal</h2></div>
+        <p className="study-quiet">Se comparte tu nombre, avatar, racha actual, mejor racha y tiempo estudiado esta semana.</p>
+        {social.loading ? <p className="study-empty" role="status">Cargando amigos…</p>
+          : !social.friends.length ? <p className="study-empty">Cuando aceptes una solicitud, tus amigos aparecerán aquí.</p>
+            : <ol className="study-items study-friend-ranking">
+              {social.friends.map((friend, index) => {
+                const name = friend.display_name || 'Estudiante';
+                return <li key={friend.id}>
+                  <span className="study-friend-rank">{index + 1}</span>
+                  {friend.avatar_url
+                    ? <img className="study-friend-avatar" src={friend.avatar_url} alt="" referrerPolicy="no-referrer" />
+                    : <span className="study-friend-avatar study-friend-avatar-fallback" aria-hidden="true">{profileInitial(friend.display_name)}</span>}
+                  <div className="study-friend-details">
+                    <strong>{name}</strong>
+                    <small><Flame size={12} aria-hidden="true" /> {formatDays(friend.current_streak)} actual · {formatDays(friend.best_streak)} mejor</small>
+                  </div>
+                  <strong className="study-friend-hours">{formatStudyHours(friend.weekly_study_minutes)}<small>esta semana</small></strong>
+                </li>;
+              })}
+            </ol>}
+      </section>
+    </div>
   );
 }

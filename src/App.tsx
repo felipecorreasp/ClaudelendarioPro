@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { UserRound } from 'lucide-react';
 import { CalendarView } from '@/components/CalendarView';
 import { StudyPage } from '@/components/calendar/StudyPage';
+import { useStudyProfileSync } from '@/components/calendar/useStudyProfileSync';
 import { HelpButton } from '@/components/help/HelpButton';
 import type { HelpSectionId } from '@/components/help/helpContent';
 import { SchoolGrades } from '@/components/SchoolGrades';
@@ -38,6 +39,7 @@ const headings: Record<Exclude<Page, 'calendar' | 'settings'>, { title: string; 
 };
 
 function Workspace() {
+  useStudyProfileSync();
   const [page, setPage] = useState<Page>('calendar');
   const [academicMode, setAcademicMode] = useState<AcademicMode>(() =>
     readStoredValue<AcademicMode>(modeKey, 'school') === 'university' ? 'university' : 'school',

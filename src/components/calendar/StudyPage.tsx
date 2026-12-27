@@ -19,7 +19,7 @@ export function StudyPage({ page, events }: { page: 'progress' | 'friends'; even
   const study = useStudy(plannerEvents);
 
   return <>
-    {page === 'progress' ? <StudyProgress study={study} plan={study.currentPlan} /> : <StudyFriends study={study} />}
+    {page === 'progress' ? <StudyProgress study={study} plan={study.currentPlan} /> : <StudyFriends />}
     {study.timerOpen && <StudyTimerDialog study={study} />}
   </>;
 }
