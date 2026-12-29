@@ -18,6 +18,7 @@ export interface SyncReview {
   preferred?: SyncChoice;
   localUpdatedAt: string | null;
   cloudUpdatedAt: string | null;
+  cloudHasData: boolean;
   version: number;
 }
 
@@ -66,7 +67,6 @@ export function useCloudSync(userId: string | null) {
     let activeReconcile: Promise<boolean> | undefined;
     let review: ReviewCopies | null = null;
     let reviewVersion = 0;
-    let firstSync = true;
     let changed = false;
     let lastChange = 0;
 
@@ -111,7 +111,6 @@ export function useCloudSync(userId: string | null) {
         stampLocalSnapshot(snapshot.updated_at);
       }
       markAccountLinked(accountId, snapshot.updated_at);
-      firstSync = false;
       review = null;
       const current = getLocalSnapshot();
       changed = current.updated_at !== new Date(snapshot.updated_at).toISOString() || !sameAppState(current.state, snapshot.state);
@@ -127,7 +126,11 @@ export function useCloudSync(userId: string | null) {
     }
 
     function showReview(local: AppSnapshot, cloud: CloudSnapshot | null, kind: SyncReview['kind'], preferred?: SyncChoice) {
-      const view = { kind, preferred, localUpdatedAt: local.updated_at, cloudUpdatedAt: cloud?.updated_at ?? null, version: ++reviewVersion };
+      const view = {
+        kind, preferred, localUpdatedAt: local.updated_at, cloudUpdatedAt: cloud?.updated_at ?? null,
+        cloudHasData: Boolean(cloud && Object.keys(cloud.state).length),
+        version: ++reviewVersion,
+      };
       review = { local, cloud, view };
       publish({ initializing: false, review: view, resolving: false });
     }
@@ -151,15 +154,13 @@ export function useCloudSync(userId: string | null) {
           }
           if (operation?.type === 'confirm' && review &&
               (!sameSnapshot(local, review.local) || !sameSnapshot(cloud, review.cloud))) {
-            showReview(local, cloud, review.view.kind);
+            showReview(local, cloud, review.view.kind, operation.choice);
             publish({ status: { kind: 'error', message: 'Una copia cambió. Revisa las versiones y confirma nuevamente.' } });
             return false;
           }
 
           const direction = operation?.choice ?? chooseSyncDirection(local, cloud, readSyncMetadata().lastSyncedAt);
-          const replacesExistingCopy = cloud && !sameAppState(local.state, cloud.state)
-            && Object.keys(direction === 'cloud' ? local.state : cloud.state).length > 0;
-          if (direction === 'review' || (!operation && firstSync && replacesExistingCopy)) {
+          if (direction === 'review') {
             showReview(local, cloud, 'conflict');
             return false;
           }
@@ -229,10 +230,9 @@ export function useCloudSync(userId: string | null) {
     };
     const cancelReview = () => {
       if (review?.view.kind !== 'manual' || activeReconcile) return;
-      const { local, cloud } = review;
       review = null;
-      publish({ review: null, status: cloud && sameAppState(local.state, cloud.state)
-        ? { kind: 'synced', updatedAt: cloud.updated_at } : { kind: 'local' } });
+      publish({ review: null });
+      void reconcile();
     };
     actions.current = { retry, flush, requestReview, cancelReview, resolve: (choice) => reconcile({ type: 'confirm', choice }) };
     window.addEventListener(appStorageChange, change);

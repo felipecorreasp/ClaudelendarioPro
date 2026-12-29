@@ -6,7 +6,6 @@ import { SchoolGradeSheet } from '@/components/school/SchoolGradeSheet';
 import { SchoolSchedule } from '@/components/school/SchoolSchedule';
 import { courseTimetablesKey, initialSchoolSchedule, loadCourseTimetables, loadPreviousSchoolSchedule } from '@/components/calendar/schoolTimetable';
 import type { CourseTimetables } from '@/components/calendar/schoolTimetable';
-import { importedSchoolYears, legacySchoolSemesterTotals } from '@/data/mockData';
 import {
   formatGrade, formatSemesterGrade, getNem, levels, mean, nemLevels, parseGrade, periodAverage, periodLabels,
   recommendGradeRemovals, recordedOrCalculatedAverage, removableCount, semesterBreakdown, semesters,
@@ -33,52 +32,14 @@ type SchoolCourse = {
 
 const courseLabel = ({ name, calendarYear }: SchoolCourse) => calendarYear ? `${name} · ${calendarYear}` : name;
 
-function loadSchoolYears() {
-  const years = readStoredValue<typeof importedSchoolYears | null>(legacyStorageKey, null) ?? structuredClone(importedSchoolYears);
-  for (const level of levels) {
-    const year = years[level] ?? (years[level] = structuredClone(importedSchoolYears[level]));
-    if (year.workbookLayoutApplied) continue;
-    const original = importedSchoolYears[level];
-    for (const semester of semesters) {
-      let matched = false;
-      const count = year.informativeCounts?.[semester] ?? original.informativeCounts?.[semester] ?? 3;
-      for (const subject of year.subjects) {
-        if (subject.informativeGroups?.[semester]?.some(Boolean) || subject.evaluationNames?.[semester]?.some(Boolean)) continue;
-        const source = original.subjects.find(({ name }) => name === subject.name);
-        const groups = source?.informativeGroups?.[semester];
-        if (!source || !groups) continue;
-
-        const grades = subject[semester];
-        const expected = source[semester];
-        const copiedTotal = level === 'IV° Medio' ? legacySchoolSemesterTotals[subject.name]?.[semester] : undefined;
-        const sameGrades = expected.every((grade, index) => grades[index] === grade);
-        const includesCopiedTotal = copiedTotal !== undefined && grades.length === expected.length + 1 && grades[grades.length - 1] === copiedTotal;
-        if (!groups.length && !includesCopiedTotal) continue;
-        if (!sameGrades || (grades.length !== expected.length && !includesCopiedTotal)) continue;
-
-        if (includesCopiedTotal) {
-          subject[semester] = grades.slice(0, -1);
-          if (subject.evaluationNames?.[semester]) subject.evaluationNames[semester] = subject.evaluationNames[semester]?.slice(0, -1);
-        }
-        subject.informativeGroups = { ...subject.informativeGroups, [semester]: groups.map((group) => group <= count ? group : 0) };
-        matched = true;
-      }
-      if (matched) {
-        year.informativeCounts = { ...year.informativeCounts, [semester]: count };
-        year.informativeWidths ??= {};
-        year.informativeWidths[semester] ??= original.informativeWidths?.[semester];
-      }
-    }
-    year.workbookLayoutApplied = true;
-  }
-  return years;
-}
-
 function loadCourses(): SchoolCourse[] {
   const stored = readStoredValue<SchoolCourse[] | null>(storageKey, null);
   if (Array.isArray(stored)) return stored;
-  const years = loadSchoolYears();
-  return levels.map((level) => ({ id: level, name: level, level, grades: years[level] }));
+  const years = readStoredValue<Partial<Record<Level, SchoolYear>> | null>(legacyStorageKey, null);
+  return levels.flatMap((level) => {
+    const grades = years?.[level];
+    return grades ? [{ id: level, name: level, level, grades }] : [];
+  });
 }
 
 export type SchoolView = 'grades' | 'paes' | 'schedule';
@@ -93,7 +54,7 @@ export function SchoolGrades({ view, onViewChange }: {
   const [timetables, setTimetables] = useState(loadCourseTimetables);
   const [previousSchedule] = useState(loadPreviousSchoolSchedule);
   const [period, setPeriod] = useState<Period>('firstSemester');
-  const [selectedId, setSelectedId] = useState(() => readStoredValue(selectionKey, 'III° Medio'));
+  const [selectedId, setSelectedId] = useState(() => readStoredValue(selectionKey, ''));
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [settings, setSettings] = useState<number | null>(null);
   const [addingSubject, setAddingSubject] = useState(false);

@@ -7,14 +7,12 @@ import { UniversityAssessmentSheet } from '@/components/UniversityAssessmentShee
 import { CourseGoal } from '@/components/university/CourseGoal';
 import { ScheduleBuilder } from '@/components/ScheduleBuilder';
 import type { SendSchedule } from '@/components/ScheduleBuilder';
-import { curriculumCourses, universityCourses, universityWorkbook } from '@/data/mockData';
 import { formatGrade } from '@/lib/schoolGrades';
 import { readStoredValue, writeStoredValue } from '@/lib/storage';
 import { mergeUniversityImport } from '@/lib/mergeGradeImport';
 import type { UniversityGradeState } from '@/lib/mergeGradeImport';
-import { seedUniversityDetails } from '@/lib/universityDetailDefaults';
 import {
-  assessmentWeight, courseProgress, normalizeUniversityGrade, semesterSummary,
+  assessmentWeight, courseProgress, currentUniversitySemester, normalizeUniversityGrade, semesterSummary,
   universityCourseRows, universitySemesters, validAssessmentWeight,
 } from '@/lib/universityGrades';
 import type { TrackedCourse, UniversityCourseRow } from '@/lib/universityGrades';
@@ -23,40 +21,16 @@ import type { CurriculumCourse, UniversityAssessment } from '@/types';
 const curriculumKey = 'claudelendario-curriculum-excel-v1';
 const gradesKey = 'claudelendario-university-grades-excel-v1';
 const universityStateKey = 'claudelendario-university-state-v2';
-const curriculumSeedIds = new Set(curriculumCourses.map((course) => course.id));
-const importedIds = new Set(universityCourses.flatMap(({ curriculumId }) => curriculumId ? [curriculumId] : []));
-const originalAssessmentIds = new Set(universityCourses.filter((course) => course.assessments.length).map(({ id }) => id));
-
 function initialCurriculum() {
-  const saved = readStoredValue<CurriculumCourse[] | null>(curriculumKey, null);
-  if (saved) return saved;
-  const previous = readStoredValue('claudelendario-curriculum', curriculumCourses);
-  const originals = new Map(previous.map((row) => [row.id, row]));
-  for (const row of curriculumCourses) {
-    if (!importedIds.has(row.id)) continue;
-    const old = originals.get(row.id);
-    const imported = universityCourses.find((course) => course.curriculumId === row.id);
-    originals.set(row.id, old ? {
-      ...old,
-      sigla: row.sigla,
-      semester: row.semester,
-      credits: row.credits,
-      status: imported?.importedNote === undefined ? old.status : row.status,
-      note: imported?.importedNote === undefined ? old.note : row.note,
-    } : row);
-  }
-  return [...originals.values()];
+  return readStoredValue<CurriculumCourse[] | null>(curriculumKey, null)
+    ?? readStoredValue<CurriculumCourse[]>('claudelendario-curriculum', []);
 }
 
 function initialCourses() {
   const saved = readStoredValue<TrackedCourse[] | null>(gradesKey, null);
   if (saved) return saved;
   const previous = readStoredValue<TrackedCourse[]>('claudelendario-university-grades', []);
-  const custom = previous.filter((row) =>
-    !['example-MAT1001', 'example-FIS1000', 'example-ING1001'].includes(row.id)
-    && !(row.curriculumId && importedIds.has(row.curriculumId))
-  );
-  return [...universityCourses, ...custom];
+  return previous.filter((row) => !['example-MAT1001', 'example-FIS1000', 'example-ING1001'].includes(row.id));
 }
 
 export type UniversityView = 'grades' | 'curriculum' | 'schedule';
@@ -64,20 +38,12 @@ export type UniversityView = 'grades' | 'curriculum' | 'schedule';
 export function UniGrades({ onSendSchedule, view }: { onSendSchedule: SendSchedule; view?: UniversityView }) {
   const [selectedTab, setTab] = useState<UniversityView>('grades');
   const tab = view ?? selectedTab;
-  const [semester, setSemester] = useState(universitySemesters[0]);
+  const [semester, setSemester] = useState(currentUniversitySemester);
   const [showAdd, setShowAdd] = useState(false);
-  const [university, setUniversity] = useState(() => {
-    const state = readStoredValue<UniversityGradeState | null>(universityStateKey, null) ?? {
-      curriculum: initialCurriculum(), tracked: initialCourses(), showWorkbook: true,
-    };
-    return seedUniversityDetails({
-      ...state,
-      tracked: state.tracked.map((course) => !course.assessments.length && originalAssessmentIds.has(course.id)
-        ? { ...course, hadAssessments: true }
-        : course),
-    });
+  const [university, setUniversity] = useState(() => readStoredValue<UniversityGradeState | null>(universityStateKey, null) ?? {
+    curriculum: initialCurriculum(), tracked: initialCourses(), showWorkbook: false,
   });
-  const { curriculum, tracked, showWorkbook } = university;
+  const { curriculum, tracked } = university;
 
   useEffect(() => { writeStoredValue(universityStateKey, university); }, [university]);
   const setCurriculum = (update: SetStateAction<CurriculumCourse[]>) => setUniversity((current) => ({
@@ -88,16 +54,10 @@ export function UniGrades({ onSendSchedule, view }: { onSendSchedule: SendSchedu
   }));
 
   const rows = universityCourseRows(curriculum, tracked);
-  const semesters = [...new Set([...universitySemesters, ...rows.map((row) => row.semester)])].sort();
+  const semesters = [...new Set([...universitySemesters, semester, ...rows.map((row) => row.semester)])].sort();
   const courses = rows.filter((course) => course.semester === semester);
-  const trackedIds = new Set(tracked.map((course) => course.id));
-  const academicRows = rows.filter((row) =>
-    !showWorkbook || !universityWorkbook[row.semester] || trackedIds.has(row.id) ||
-    (row.curriculum && !curriculumSeedIds.has(row.curriculum.id))
-  );
-  const academicCourseIds = new Set(academicRows.flatMap((row) => row.curriculum ? [row.curriculum.id] : []));
-  const summary = semesterSummary(academicRows, semester);
-  const workbook = showWorkbook ? universityWorkbook[semester] : undefined;
+  const academicCourseIds = new Set(rows.flatMap((row) => row.curriculum ? [row.curriculum.id] : []));
+  const summary = semesterSummary(rows, semester);
   const linkedIds = new Set(tracked.map((course) => course.curriculumId));
   const unlinkedRows = curriculum.filter((course) => !linkedIds.has(course.id));
 
@@ -172,7 +132,6 @@ export function UniGrades({ onSendSchedule, view }: { onSendSchedule: SendSchedu
             <div><span>Créditos rendidos</span><strong>{summary.completedCredits}</strong><small>acumulados hasta este semestre</small></div>
             <div className="pga-highlight"><span>PGA estimado</span><strong>{formatGrade(summary.finalPga)}</strong><small>incluye las tendencias hasta este semestre</small></div>
           </div>
-          {workbook?.issue && <p className="uni-course-hint uni-current-note">La hoja aún no tiene notas finales para los ramos de este semestre. Las cifras originales están en el resumen del Excel.</p>}
           <p className="grade-sheet-help">Edita en las celdas o pega desde Excel. Usa «Detalle» para los controles e informes de una evaluación.</p>
 
           {showAdd && <NewCourseForm semester={semester} onSave={(course) => {
@@ -189,24 +148,6 @@ export function UniGrades({ onSendSchedule, view }: { onSendSchedule: SendSchedu
               />
             ))}
           </div>
-          {workbook && <details className="school-calculation grades-card">
-            <summary>{semesters.indexOf(semester) + 1} Sem · Resumen y evaluaciones auxiliares del Excel</summary>
-            <p>Promedio guardado {formatGrade(workbook.semesterAverage)} · PGA inicial {formatGrade(workbook.previousPga)} · Créditos rendidos {workbook.completedCredits ?? '—'} · PGA final {formatGrade(workbook.finalPga)}</p>
-            {workbook.issue && <p>{workbook.issue}</p>}
-            {semester === '2025-2' && <p>En esta hoja, «Créditos rendidos» es el saldo al inicio del semestre.</p>}
-            {semester === '2026-2' && <p>La hoja muestra 210 créditos rendidos. Los ramos del resumen y el denominador del PGA suman 215.</p>}
-            {semester === '2027-1' && <p>Los 50 créditos de los ramos listados están planificados y aún no tienen notas finales.</p>}
-            {semester === '2027-2' && <p>El Excel menciona un OFG de 10 créditos y cuatro cupos sin nombre. La malla conserva sus ramos identificados.</p>}
-            {workbook.issue && <p>Selección Atletismo aparece sin créditos ni nota en esta hoja.</p>}
-            {workbook.groups.map((group) => <div key={group.name}>
-              <strong>{group.name}{group.weight === undefined ? '' : ' · ' + group.weight + ' %'}</strong>
-              {group.grade != null && <p>{group.gradeLabel ?? 'Resultado guardado'} {formatGrade(group.grade)}</p>}
-              <ul>{group.rows.map((row, index) => <li key={index}>
-                {row.label} · {'points' in row ? (row.points ?? '—') + (typeof row.points === 'number' ? ' puntos' : '') : formatGrade(row.grade)}
-                {row.weight === undefined ? '' : ' · ' + row.weight + ' %'}
-              </li>)}</ul>
-            </div>)}
-          </details>}
         </>
       )}
     </div>

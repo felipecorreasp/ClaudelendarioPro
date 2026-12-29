@@ -4,6 +4,7 @@ import { useAuth } from '@/context/useAuth';
 import { HelpButton } from '@/components/help/HelpButton';
 import { GoogleCalendarSettings } from '@/components/calendar/GoogleCalendarControls';
 import { AppInstallationCard } from '@/components/settings/AppInstallationCard';
+import { CloudSyncCard } from '@/components/settings/CloudSyncCard';
 import { calendarColor, calendarColorOptions } from '@/components/settings/calendarColors';
 import { SettingsDataPanel } from '@/components/settings/SettingsDataPanel';
 import { SemesterCountdown } from '@/components/settings/SemesterCountdown';
@@ -19,7 +20,7 @@ interface SettingsProps {
 }
 
 export function SettingsModal({ preferences, onPreferencesChange, events, onSaveTerm }: SettingsProps) {
-  const { user, loading, authError, signInWithGoogle, signOut, requestSyncReview } = useAuth();
+  const { user, loading, authError, signInWithGoogle, signOut } = useAuth();
   const [detail, setDetail] = useState<'colors' | 'privacy' | null>(null);
   const colorsId = useId();
   const privacyId = useId();
@@ -68,16 +69,13 @@ export function SettingsModal({ preferences, onPreferencesChange, events, onSave
           <div className="settings-card celebration-card"><div className="settings-card-heading"><div className="settings-heading-icon celebration-icon"><Sparkles size={17} /></div><div><h3>Modo Celebración</h3><p>Pequeños detalles cuando alcances un logro.</p></div><button className={`toggle ${preferences.celebration ? 'toggle-on' : ''}`} onClick={() => setPreference('celebration', !preferences.celebration)}><span /></button></div></div>
         </div>
         <aside className="settings-side">
+          <CloudSyncCard />
           <GoogleCalendarSettings />
           <SemesterCountdown events={events} onSave={onSaveTerm} />
           <AppInstallationCard />
           <div className="settings-links">
             <button type="button" aria-expanded={detail === 'colors'} aria-controls={detail === 'colors' ? colorsId : undefined}
               onClick={() => setDetail((current) => current === 'colors' ? null : 'colors')}><Contrast size={16} /><span>Colores del calendario</span><ChevronRight size={15} /></button>
-            {user && <>
-              <button type="button" onClick={() => requestSyncReview('cloud')}><Cloud size={16} /><span>Cargar datos de respaldo</span><ChevronRight size={15} /></button>
-              <button type="button" onClick={() => requestSyncReview('local')}><Cloud size={16} /><span>Sincronizar con la nube</span><ChevronRight size={15} /></button>
-            </>}
             <button type="button" aria-expanded={detail === 'privacy'} aria-controls={detail === 'privacy' ? privacyId : undefined}
               onClick={() => setDetail((current) => current === 'privacy' ? null : 'privacy')}><ShieldCheck size={16} /><span>Privacidad y datos</span><ChevronRight size={15} /></button>
           </div>

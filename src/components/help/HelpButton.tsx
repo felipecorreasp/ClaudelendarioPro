@@ -19,7 +19,7 @@ const tutorials = {
       { title: 'Elige tu modo académico', instruction: 'Pulsa Escolar o Universitario en la barra superior. Luego elige una herramienta en el grupo Académico de la barra lateral. En Escolar, el Horario escolar se abre desde Notas Escolares.', controls: ['Escolar / Universitario', 'Académico', 'Notas Escolares'] },
       { title: 'Abre tu agenda', instruction: 'Entra en Calendario para consultar tu día o semana. Pulsa Crear para registrar un evento o una tarea.', controls: ['Crear', 'Calendario', 'Día · Semana · Mes'] },
       { title: 'Consulta tu progreso', instruction: 'Después de registrar una sesión de estudio en Calendario, abre Progreso en la barra lateral para ver tus minutos de esta semana, tu racha y los logros.', controls: ['Progreso', 'Racha', 'Logros'] },
-      { title: 'Encuentra tus datos al volver', instruction: 'En modo local, los cambios se guardan en el perfil de navegador que estás usando. En Cuenta puedes iniciar sesión con Google para habilitar el respaldo si está disponible. Revisa el estado del guardado en la barra superior.', controls: ['Cuenta', 'Solo local', 'Sincronizado en la nube'] },
+      { title: 'Encuentra tus datos al volver', instruction: 'Los cambios se guardan en este navegador. Si inicias sesión con Google, también se envían automáticamente a la nube. Revisa el estado junto a Cuenta.', controls: ['Cuenta', 'Solo en este navegador', 'Local y nube al día'] },
       { title: 'Consulta la ayuda de una pantalla', instruction: 'Pulsa el botón de ayuda junto al título de una pantalla para abrir su guía. Usa el selector Tema para ir directamente a otro apartado.', controls: ['? · Ayuda', 'Tema', 'Anterior · Siguiente'] },
     ],
   },
@@ -139,7 +139,7 @@ const tutorials = {
     title: 'Ajustes',
     steps: [
       { title: 'Personaliza la apariencia', instruction: 'En Ajustes, busca Apariencia. En Tema elige Claro u Oscuro. En Paleta de color, elige una paleta o selecciona Personalizado para escoger un color de acento.', controls: ['Apariencia', 'Claro · Oscuro', 'Paleta de color', 'Personalizado'] },
-      { title: 'Consulta el estado de tu cuenta', instruction: 'Pulsa Cuenta en la barra superior para ir a Ajustes. En Tu perfil, revisa qué cuenta está conectada o pulsa Iniciar sesión con Google. El indicador junto a Cuenta muestra el estado del respaldo.', controls: ['Cuenta', 'Tu perfil', 'Iniciar sesión con Google', 'Sincronizado en la nube'] },
+      { title: 'Consulta el estado de tu cuenta', instruction: 'Pulsa Cuenta para abrir Ajustes. En Guardado y sincronización puedes ver si tus datos ya están en la nube y revisar la hora de la última sincronización.', controls: ['Cuenta', 'Guardado y sincronización', 'Local y nube al día'] },
     ],
   },
 } as const satisfies Record<string, TutorialTopic>;

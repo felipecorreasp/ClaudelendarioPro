@@ -6,7 +6,6 @@ import { admissionReferences, comparisonYears } from '@/data/paesCutoffs';
 import type { AdmissionReference, ComparisonYear, Ponderaciones, ResultadoAdmision } from '@/data/paesCutoffs';
 import { convertPaesScore, paesTests } from '@/data/paesConversion';
 import type { PaesTest } from '@/data/paesConversion';
-import { importedSchoolRanking } from '@/data/mockData';
 import { formatGrade, getNem, nemLevels, parseGrade } from '@/lib/schoolGrades';
 import { readStoredValue, writeStoredValue } from '@/lib/storage';
 import { attemptsStorageKey, formatPaesScore, getAttemptScore, scenarios, summarizeAttempts } from './paes/attempts';
@@ -81,12 +80,13 @@ function defaultWeights(item: AdmissionReference, year: ComparisonYear): Pondera
   return electiva ? { ...weights, ciencias: 0, historia: 0, electiva } : { ...weights, electiva };
 }
 
-function weightedScore(weights: Ponderaciones, tests: TestScores, nem: number | null, ranking: number) {
+function weightedScore(weights: Ponderaciones, tests: TestScores, nem: number | null, ranking: number | null) {
   const { lector, m1, m2, ciencias, historia } = tests;
   const electiva = ciencias === undefined || historia === undefined
     ? ciencias ?? historia
     : Math.max(ciencias, historia);
-  const scores = { nem, ranking, lectora: lector, m1, m2, ciencias, historia, electiva };
+  const validRanking = ranking !== null && Number.isInteger(ranking) && ranking >= 100 && ranking <= 1000 ? ranking : null;
+  const scores = { nem, ranking: validRanking, lectora: lector, m1, m2, ciencias, historia, electiva };
   let total = 0;
   let weighted = 0;
 
@@ -217,7 +217,7 @@ function admissionCount(result?: ResultadoAdmision) {
 }
 
 const initialSimulation = {
-  scores: { lector: 780, m1: 820, m2: 650, ciencias: 720, historia: 650, ranking: importedSchoolRanking },
+  scores: { lector: null, m1: null, m2: null, ciencias: null, historia: null, ranking: null } as Record<PaesTest | 'ranking', number | null>,
   entries: {} as Partial<Record<PaesTest, ScoreDraft>>,
   group: 'A' as NemGroup,
   nemGrade: null as number | null,
@@ -313,14 +313,15 @@ export function PaesSimulator({ annualAverages }: { annualAverages: (number | nu
             {paesTests.map(({ key, label }) => activeScenario ? (
               <div className="slider-row" key={key}><span>{label}</span><div><output className="paes-scenario-score">{formatPaesScore(scores[key])}</output></div></div>
             ) : <PaesScoreInput key={key} test={key} label={label}
-              entry={simulation.entries?.[key] ?? { mode: 'score', value: String(simulation.scores[key]), omitted: '' }}
+              entry={simulation.entries?.[key] ?? { mode: 'score', value: simulation.scores[key]?.toString() ?? '', omitted: '' }}
               onChange={(entry) => setSimulation((current) => ({ ...current, entries: { ...current.entries, [key]: entry } }))} />)}
             <label className="slider-row">
               <span>Ranking</span>
-              <div><input type="range" min="100" max="1000" step="1" value={simulation.scores.ranking} onChange={(event) => {
-                const value = Number(event.target.value);
+              <div><input type="number" min="100" max="1000" step="1" placeholder="100–1.000" value={simulation.scores.ranking ?? ''} onChange={(event) => {
+                const number = event.target.valueAsNumber;
+                const value = Number.isFinite(number) ? number : null;
                 setSimulation((current) => ({ ...current, scores: { ...current.scores, ranking: value } }));
-              }} /><output>{formatPaesScore(simulation.scores.ranking)}</output></div>
+              }} /></div>
             </label>
             <div className="paes-nem-score">
               <span>Puntaje NEM</span>

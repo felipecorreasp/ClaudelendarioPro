@@ -24,28 +24,10 @@ export interface CourseTimetables {
   importedPrevious?: boolean;
 }
 
-const template: [SchoolKind, string, string, string][] = [
-  ['Jefatura', 'Jefatura', '08:20', '08:30'],
-  ['Clase', 'Bloque 1', '08:30', '09:10'],
-  ['Clase', 'Bloque 2', '09:10', '09:50'],
-  ['Estudio', 'Hora de estudio', '09:50', '10:20'],
-  ['Recreo', 'Recreo', '10:20', '10:40'],
-  ['Clase', 'Bloque 3', '10:40', '11:20'],
-  ['Clase', 'Bloque 4', '11:20', '12:00'],
-  ['Recreo', 'Recreo', '12:00', '12:10'],
-  ['Clase', 'Bloque 5', '12:10', '12:50'],
-  ['Clase', 'Bloque 6', '12:50', '13:30'],
-  ['Almuerzo', 'Almuerzo', '13:30', '14:20'],
-  ['Clase', 'Bloque 7', '14:20', '15:00'],
-  ['Clase', 'Bloque 8', '15:00', '15:40'],
-];
-
 const legacyScheduleKey = 'claudelendario-school-schedule-v1';
 export const courseTimetablesKey = 'claudelendario-school-timetables-v1';
 export const initialSchoolSchedule: SchoolSchedule = {
-  days: Array.from({ length: 5 }, () => template.map(([kind, title, start, end], index) => ({
-    id: 'template-' + index, kind, title, start, end,
-  }))),
+  days: Array.from({ length: 5 }, () => []),
 };
 
 export function loadCourseTimetables() {
@@ -59,7 +41,7 @@ export function loadPreviousSchoolSchedule(): SchoolSchedule | null {
 
 export function currentSchoolSchedule(): SchoolSchedule | null {
   const { currentCourseId, byCourse } = loadCourseTimetables();
-  return currentCourseId === null ? null : byCourse[currentCourseId] ?? initialSchoolSchedule;
+  return currentCourseId === null ? null : byCourse[currentCourseId] ?? null;
 }
 
 export function checkSchoolBlock(day: SchoolBlock[], block: SchoolBlock) {

@@ -1,6 +1,13 @@
 .settings-detail-panel { margin-top: 10px; padding: 13px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
 .settings-detail-panel h3 { margin: 0 0 5px; font-size: 13px; font-weight: 600; }
 .settings-detail-panel p { margin: 0 0 9px; font-size: 11px; color: var(--muted); }
+
+.settings-sync-content { display: grid; gap: 8px; font-size: 12px; }
+.settings-sync-content p { margin: 0; }
+.settings-sync-content > button, .settings-sync-manual > button { justify-self: start; }
+.settings-sync-manual { border-top: 1px solid var(--line); padding-top: 8px; }
+.settings-sync-manual summary { cursor: pointer; font-weight: 600; }
+.settings-sync-manual > :not(summary) { margin-top: 8px; }
 .settings-calendar-swatches { display: grid; gap: 5px; margin: 8px 0 12px; }
 .settings-calendar-swatches label { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; }
 .settings-calendar-swatches input { width: 38px; height: 28px; border: 0; padding: 0; background: transparent; cursor: pointer; }

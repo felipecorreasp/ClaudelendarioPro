@@ -6,6 +6,10 @@ export const universitySemesters = [
   '2028-1', '2028-2', '2029-1', '2029-2', '2030-1',
 ];
 
+export function currentUniversitySemester(date = new Date()) {
+  return `${date.getFullYear()}-${date.getMonth() < 6 ? '1' : '2'}`;
+}
+
 export interface TrackedCourse extends UniversityCourse {
   id: string;
   semester: string;

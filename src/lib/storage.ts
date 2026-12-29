@@ -146,6 +146,16 @@ export function applyCloudSnapshot(snapshot: AppSnapshot) {
   }
 }
 
+export function applyReviewedLocalState(before: AppSnapshot, state: AppSnapshot['state'], ownerId: string | null) {
+  const current = getLocalSnapshot();
+  if (readSyncMetadata().ownerId !== ownerId || before.updated_at !== current.updated_at || !sameAppState(before.state, current.state)) {
+    return false;
+  }
+  applyCloudSnapshot({ state, updated_at: nextUpdatedAt(current.updated_at) });
+  window.dispatchEvent(new CustomEvent(appStorageChange));
+  return true;
+}
+
 export function setLinking(linking: boolean) {
   updateSyncMetadata({ linking });
 }

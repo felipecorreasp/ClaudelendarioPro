@@ -8,7 +8,7 @@ import { moveCurriculumCourse } from './curriculum/moveCurriculumCourse';
 import { mergeCurriculumImport, mergeCurriculumPdf } from './curriculum/curriculumImport';
 import type { CurriculumRecord } from './curriculum/curriculumImport';
 import { readStoredValue, writeStoredValue } from '@/lib/storage';
-import { creditWeightedAverage, normalizeUniversityGrade, universitySemesters as semesters } from '@/lib/universityGrades';
+import { creditWeightedAverage, currentUniversitySemester, normalizeUniversityGrade, universitySemesters as semesters } from '@/lib/universityGrades';
 import type { CurriculumBlock, CurriculumCourse, CurriculumStatus } from '@/types';
 
 type CurriculumView = 'table' | 'semesters' | 'reference';
@@ -17,8 +17,8 @@ type NewCourseForm = Pick<CurriculumCourse, 'sigla' | 'name' | 'credits' | 'stat
 
 const blockLabels: Record<CurriculumBlock, string> = {
   common: 'Plan Común y Fundamentos de Ingeniería',
-  major: 'Major en Ingeniería Eléctrica (M233)',
-  minor: 'Minor de Amplitud en Ingeniería Industrial (N200)',
+  major: 'Major',
+  minor: 'Minor',
   ofg: 'Formación General (OFG)',
   title: 'Cursos Título',
   requirements: 'Requisitos Adicionales y Prácticas',
@@ -27,7 +27,7 @@ const blockLabels: Record<CurriculumBlock, string> = {
 const blockShortLabels: Record<CurriculumBlock, string> = { common: 'Plan Común', major: 'Major', minor: 'Minor', ofg: 'OFG', title: 'Título', requirements: 'Requisitos' };
 const blockColors: Record<CurriculumBlock, string> = { common: '#8eb9e5', major: '#e19a8f', minor: '#b9d8bd', ofg: '#dec07b', title: '#bba8df', requirements: '#a9aaad' };
 const statuses: CurriculumStatus[] = ['Cursado', 'En curso', 'Pendiente'];
-const defaultForm: NewCourseForm = { sigla: '', name: '', credits: 10, status: 'Pendiente', note: '', semester: '2027-1', block: 'common' };
+const defaultForm: NewCourseForm = { sigla: '', name: '', credits: 10, status: 'Pendiente', note: '', semester: currentUniversitySemester(), block: 'common' };
 
 function curriculumSemesters(courses: CurriculumCourse[]) {
   return [...new Set([...semesters, ...courses.map(({ semester }) => semester)])].sort();
