@@ -13,11 +13,12 @@ interface Props {
   inputRef?: Ref<HTMLInputElement>;
   required?: boolean;
   disabled?: boolean;
+  multipleQueries?: boolean;
   onChange: (value: string) => void;
   onSelect: (suggestion: CourseSuggestion) => void;
 }
 
-export function CourseAutocomplete({ label, value, placeholder, catalog, inputRef, required, disabled, onChange, onSelect }: Props) {
+export function CourseAutocomplete({ label, value, placeholder, catalog, inputRef, required, disabled, multipleQueries, onChange, onSelect }: Props) {
   const id = useId();
   const listId = `${id}-suggestions`;
   const root = useRef<HTMLDivElement>(null);
@@ -25,7 +26,7 @@ export function CourseAutocomplete({ label, value, placeholder, catalog, inputRe
   const [open, setOpen] = useState(false);
   const [highlighted, setHighlighted] = useState(-1);
   const [settled, setSettled] = useState('');
-  const query = normalizeLookup(value);
+  const query = normalizeLookup(multipleQueries ? value.slice(value.lastIndexOf(',') + 1) : value);
   const courses = catalog.status === 'ready' ? catalog.courses : null;
   const suggestions = useMemo(() => courses && query === settled
     ? findCourseSuggestions(courses, settled) : [], [courses, query, settled]);

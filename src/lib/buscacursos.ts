@@ -19,6 +19,9 @@ interface OfficialSection {
   modulos: { tipo: string; modulos: string; sala: string }[];
   salas: string[];
   horarioIncompleto: boolean;
+  areaFg?: string;
+  escuelas?: string[];
+  formato?: string;
 }
 
 export interface OfficialCourse {
@@ -66,13 +69,13 @@ export function loadLocalCourses(semester: string): Promise<OfficialCourse[]> {
   return courses;
 }
 
-export async function searchLocalCourses(semester: string, query: string, signal: AbortSignal): Promise<OfficialCourse[]> {
-  const courses = await loadLocalCourses(semester);
-  signal.throwIfAborted();
-  const words = normalizeLookup(query).split(/\s+/).filter(Boolean);
+export function filterLocalCourses(courses: OfficialCourse[], query: string): OfficialCourse[] {
+  const alternatives = normalizeLookup(query).split(',').map((part) => part.trim().split(/\s+/).filter(Boolean)).filter((words) => words.length);
+  if (!alternatives.length) return courses;
   return courses.filter(({ sigla, nombre, secciones }) => {
     const text = normalizeLookup([sigla, nombre].join(' '));
-    return secciones.some(({ nrc }) => words.every((word) => text.includes(word) || nrc === word));
+    return alternatives.some((words) => words.every((word) =>
+      text.includes(word) || secciones.some(({ nrc }) => nrc === word)));
   });
 }
 

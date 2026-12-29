@@ -11,7 +11,7 @@ from api.buscacursos import CURRENT_COLUMNS, ROW_SELECTOR, cell_text, direct_cel
 ROOT = Path(__file__).resolve().parent
 WORKSPACE = ROOT / "buscacursos_tav_2026"
 ACTIVE = ROOT / "src/data/buscacursos"
-TERMS = {"2026-1", "2026-2", "2026-3"}
+TERMS = {"2026-1", "2026-2", "2026-3", "2027-1"}
 IDENTITY = ("sigla", "seccion", "campus", "creditos")
 
 
@@ -41,6 +41,8 @@ def parse_snapshot(path):
                 or f"semestre={period}&" not in cells[1].get("rel", "")):
             raise ValueError(f"{path.name}: fila {index} incompatible con {period} o con modalidad indeterminada.")
         section = {"sigla": sigla, "nombre": name, **read_section(cells, CURRENT_COLUMNS)}
+        if period == "2027-1":
+            section.update(formato=mode, areaFg=cell_text(cells, 6), escuelas=[school])
         sections.append((section, mode))
         modalities[mode] += 1
     limit = re.search(r"primeros\s+(\d+)\s+resultados", soup.get_text(" ", strip=True), re.IGNORECASE)
@@ -51,7 +53,7 @@ def parse_snapshot(path):
     return period, source, sections
 
 
-def merge(paths):
+def merge(paths, *, include_baseline=True, expected_period=None):
     catalog = {}
     origins = {}
     sources = []
@@ -74,7 +76,17 @@ def merge(paths):
             return
         if any(previous[field] != section[field] for field in IDENTITY):
             raise ValueError(f"{origin}: datos de identificación contradictorios para NRC {nrc}.")
-        differences.update(field for field in previous if previous[field] != section[field])
+        differences.update(field for field in previous if field != "escuelas" and previous[field] != section.get(field))
+        if "escuelas" in section:
+            previous["escuelas"] = sorted(set(previous.get("escuelas", []) + section["escuelas"]))
+            if not previous["areaFg"]:
+                previous["areaFg"] = section["areaFg"]
+            previous["salas"] = list(dict.fromkeys(previous["salas"] + section["salas"]))
+            previous["modulos"] += [meeting for meeting in section["modulos"] if meeting not in previous["modulos"]]
+            for field in ("ofrecidas", "disponibles"):
+                if previous["vacantes"][field] is None:
+                    previous["vacantes"][field] = section["vacantes"][field]
+            previous["horarioIncompleto"] = previous["horarioIncompleto"] and section["horarioIncompleto"]
         if previous["horarioIncompleto"] and not section["horarioIncompleto"]:
             for field in ("modulos", "salas", "horarioIncompleto"):
                 previous[field] = section[field]
@@ -83,6 +95,8 @@ def merge(paths):
 
     for path in paths:
         detected, source, sections = parse_snapshot(path)
+        if expected_period and detected != expected_period:
+            raise ValueError(f"{path.name}: se esperaba {expected_period}, pero la captura corresponde a {detected}.")
         if period and detected != period:
             raise ValueError(f"{path.name}: el lote mezcla {period} y {detected}. Separa los semestres antes de continuar.")
         period = detected
@@ -95,7 +109,7 @@ def merge(paths):
     html_unique = len(catalog)
     baseline = ACTIVE / f"{period}.json"
     baseline_rows = []
-    if baseline.is_file():
+    if include_baseline and baseline.is_file():
         original = json.loads(baseline.read_text(encoding="utf-8"))
         if original["semestre"] != period:
             raise ValueError(f"El período de {baseline.name} no coincide con el lote {period}.")
@@ -122,17 +136,20 @@ def merge(paths):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("html", type=Path, nargs="*", help="Capturas específicas que se leen directamente desde disco.")
     cli.add_argument("--input-dir", type=Path, default=WORKSPACE / "escuelas")
+    cli.add_argument("--expected-period", choices=sorted(TERMS))
+    cli.add_argument("--captures-only", action="store_true", help="Usa solo las capturas, sin incorporar el catálogo activo.")
     cli.add_argument("--check", action="store_true", help="Compara las salidas sin reescribirlas.")
     args = cli.parse_args()
     try:
         folder = args.input_dir.resolve()
-        if not folder.is_relative_to(WORKSPACE.resolve()):
+        if not args.html and not folder.is_relative_to(WORKSPACE.resolve()):
             raise ValueError("La carpeta de entrada debe estar dentro de buscacursos_tav_2026.")
-        paths = sorted(folder.glob("*.html"))
+        paths = sorted(set(path.resolve() for path in args.html)) if args.html else sorted(folder.glob("*.html"))
         if not paths:
             raise ValueError(f"No hay HTML en {folder}.")
-        catalog, report = merge(paths)
+        catalog, report = merge(paths, include_baseline=not args.captures_only, expected_period=args.expected_period)
         period = catalog["semestre"]
         output = WORKSPACE / "catalogos"
         artifacts = {

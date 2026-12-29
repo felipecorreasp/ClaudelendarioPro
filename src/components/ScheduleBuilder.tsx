@@ -1,5 +1,5 @@
 import { CalendarPlus, ChevronLeft, ChevronRight, Plus, Search, Trash2, Upload } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { CourseReviewsLink } from '@/components/CourseReviewsLink';
 import { CourseAutocomplete } from '@/components/schedule/CourseAutocomplete';
@@ -10,7 +10,7 @@ import { restoreSemesterFavorites, restoreSemesterPlan, semesterFavoritesKey, se
 import type { Plan, SavedSchedule } from '@/components/schedule/semesterPlans';
 import { mergeTextSchedule } from '@/components/schedule/parseScheduleText';
 import { useAuth } from '@/context/useAuth';
-import { buscacursosApiUrl, canScheduleSection, fetchOfficialCourses, hasLocalBuscaCursos, localBuscaCursosTerm, normalizeLookup, searchLocalCourses, toScheduleCourse } from '@/lib/buscacursos';
+import { buscacursosApiUrl, canScheduleSection, fetchOfficialCourses, filterLocalCourses, hasLocalBuscaCursos, localBuscaCursosTerm, normalizeLookup, toScheduleCourse } from '@/lib/buscacursos';
 import type { OfficialCourse } from '@/lib/buscacursos';
 import { activityTypes, normalizeCourseCode, overlapActivities, parseUcModules, scheduleCombinations, scheduleDateKey, scheduleEvents, ucDays, ucModules } from '@/lib/schedule';
 import type { ScheduleCourse, ScheduleFilters, ScheduleMeeting, ScheduleOptions, ScheduleSection, SelectedSection } from '@/lib/schedule';
@@ -22,6 +22,7 @@ export type SendSchedule = (events: CalendarEvent[], from: string, to: string) =
 
 const emptyMeeting: ScheduleMeeting = { type: 'Cátedra', modules: '', room: '' };
 const scheduleTerms = [
+  { id: '2027-1', label: '2027-1 · Primer semestre' },
   { id: '2026-3', label: '2026-3 · TAV' },
   { id: '2026-2', label: '2026-2 · Segundo semestre' },
   { id: '2026-1', label: '2026-1 · Primer semestre' },
@@ -395,22 +396,59 @@ function BuscaCursosSearch({ courses, activeSemester, onSemesterChange, localCat
   const [loading, setLoading] = useState(false);
   const [campus, setCampus] = useState('');
   const [professor, setProfessor] = useState('');
+  const [school, setSchool] = useState('');
+  const [area, setArea] = useState('');
+  const [format, setFormat] = useState('');
   const [completeOnly, setCompleteOnly] = useState(false);
+  const [browseAll, setBrowseAll] = useState(false);
+  const [settledCode, setSettledCode] = useState('');
+  const [resultLimit, setResultLimit] = useState(30);
+  const professorList = useId();
   const local = hasLocalBuscaCursos(activeSemester);
-  const activeResults = results?.filter((course) => course.semestre === activeSemester);
-  const sections = activeResults?.flatMap((course) => course.secciones) ?? [];
-  const resultCampuses = [...new Set(sections.map(({ campus }) => campus).filter(Boolean))].sort();
+  const catalogCourses = localCatalog.status === 'ready' ? localCatalog.courses : null;
+  const source = catalogCourses ?? results;
+  const options = useMemo(() => {
+    const sections = source?.flatMap((course) => course.secciones) ?? [];
+    const sorted = (values: (string | undefined)[]) => [...new Set(values.filter((value): value is string => Boolean(value)))]
+      .sort((a, b) => a.localeCompare(b, 'es-CL'));
+    return {
+      campuses: sorted(sections.map((section) => section.campus)),
+      schools: sorted(sections.flatMap((section) => section.escuelas ?? [])),
+      formats: sorted(sections.map((section) => section.formato)),
+      areas: sorted(sections.map((section) => section.areaFg)),
+      professors: sorted(sections.flatMap((section) => section.profesor.split(/\s+,\s+/))),
+    };
+  }, [source]);
+  const showResults = browseAll || Boolean(settledCode.trim() || campus || school || area || format || professor || completeOnly);
+  const activeResults = useMemo(() => local
+    ? showResults && catalogCourses && filterLocalCourses(catalogCourses, settledCode)
+    : results, [local, showResults, catalogCourses, settledCode, results]);
+  const sectionCount = activeResults ? activeResults.reduce((total, course) => total + course.secciones.length, 0) : 0;
   const professorQuery = normalizeLookup(professor);
-  const visibleByCourse = (activeResults ?? []).map((course) => ({
+  const visibleByCourse = useMemo(() => (activeResults || []).map((course) => ({
     course,
     visible: course.secciones.filter((section) =>
       (!campus || section.campus === campus) &&
+      (!school || section.escuelas?.includes(school)) &&
+      (!area || section.areaFg === area) &&
+      (!format || section.formato === format) &&
       normalizeLookup(section.profesor).includes(professorQuery) &&
       (!completeOnly || canScheduleSection(section))),
-  })).filter(({ visible }) => visible.length);
+  })).filter(({ visible }) => visible.length), [activeResults, campus, school, area, format, professorQuery, completeOnly]);
   const visibleCount = visibleByCourse.reduce((total, { visible }) => total + visible.length, 0);
+  const professorSuggestions = useMemo(() => professorQuery
+    ? options.professors.filter((name) => normalizeLookup(name).includes(professorQuery)).slice(0, 20) : [],
+    [options.professors, professorQuery]);
   const pending = useRef<{ controller?: AbortController }>({});
   const lookupInput = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!local) return;
+    const timer = window.setTimeout(() => setSettledCode(code), 160);
+    return () => window.clearTimeout(timer);
+  }, [code, local]);
+
+  useEffect(() => setResultLimit(30), [settledCode, campus, school, area, format, professorQuery, completeOnly]);
 
   useEffect(() => {
     const request = pending.current;
@@ -424,6 +462,11 @@ function BuscaCursosSearch({ courses, activeSemester, onSemesterChange, localCat
   }
 
   const search = async () => {
+    if (local) {
+      setSettledCode(code);
+      setBrowseAll(true);
+      return;
+    }
     if (loading) return;
     setResults(null);
     setError('');
@@ -437,11 +480,10 @@ function BuscaCursosSearch({ courses, activeSemester, onSemesterChange, localCat
     const timeout = window.setTimeout(() => controller.abort(new DOMException('Timeout', 'TimeoutError')), 16_000);
     setLoading(true);
     try {
-      const result = local ? await searchLocalCourses(activeSemester, code, controller.signal)
-        : [await fetchOfficialCourses(activeSemester, sigla, controller.signal)];
+      const result = await fetchOfficialCourses(activeSemester, sigla, controller.signal);
       if (!controller.signal.aborted) {
         setCampus('');
-        setResults(result);
+        setResults([result]);
       }
     } catch (issue) {
       if (controller.signal.reason?.name === 'TimeoutError') setError('La búsqueda tardó demasiado. Intenta de nuevo.');
@@ -465,29 +507,46 @@ function BuscaCursosSearch({ courses, activeSemester, onSemesterChange, localCat
             onClick={() => onSemesterChange(id)}>{label}</button>)}
         </div></fieldset>
         <CourseAutocomplete label={local ? 'Sigla, nombre o NRC' : 'Sigla en BuscaCursos'} value={code} inputRef={lookupInput}
-          placeholder={local ? 'Todos los cursos si está vacío' : 'IEE2103'} catalog={localCatalog} required={!local} disabled={loading}
-          onChange={changeCode} onSelect={({ course, section }) => changeCode(section?.nrc ?? course.sigla)} />
+          placeholder={local ? 'Ej. IIC22, MAT1610' : 'IEE2103'} catalog={localCatalog} required={!local} disabled={loading} multipleQueries={local}
+          onChange={changeCode} onSelect={({ course, section }) => {
+            const selected = code.slice(0, code.lastIndexOf(',') + 1);
+            changeCode((selected ? selected + ' ' : '') + (section?.nrc ?? course.sigla));
+          }} />
         <button className="primary-button" type="submit" disabled={loading}>
           <Search size={15} aria-hidden="true" />{loading ? 'Buscando…' : local ? 'Buscar en catálogo local' : 'Buscar en BuscaCursos'}
         </button>
       </form>
       {local && <p className="grade-sheet-help">{activeSemester === '2026-2'
         ? 'Catálogo local consolidado por escuela. Las capturas de Casa Central e Ingeniería incluyen hasta 500 resultados cada una.'
-        : activeSemester === '2026-3' ? 'Catálogo presencial de 2026 TAV.' : 'Catálogo local de ' + activeSemester + '.'}</p>}
+        : activeSemester === '2026-3' ? 'Catálogo presencial de 2026 TAV.'
+          : 'Catálogo local por escuela. La captura de Ingeniería está limitada a 500 resultados.'}</p>}
       {loading && <p className="uc-inline-status" role="status">Consultando la oferta de secciones…</p>}
+      {local && localCatalog.status === 'loading' && <p role="status">Cargando catálogo local…</p>}
+      {local && localCatalog.status === 'error' && <p role="alert">No se pudo cargar el catálogo local.</p>}
       {error && <p className="uc-inline-error" role="alert">{error}</p>}
+      {source && <div className="uc-lookup-form" role="group" aria-label="Filtros de secciones">
+        {options.areas.length > 0 && <label>Área FG<select value={area} onChange={(event) => setArea(event.target.value)}>
+          <option value="">Todas</option>{options.areas.map((option) => <option key={option}>{option}</option>)}
+        </select></label>}
+        <label>Campus<select value={campus} onChange={(event) => setCampus(event.target.value)}>
+          <option value="">Todos</option>{options.campuses.map((option) => <option key={option}>{option}</option>)}
+        </select></label>
+        {options.schools.length > 0 && <label>Escuela<select value={school} onChange={(event) => setSchool(event.target.value)}>
+          <option value="">Todas</option>{options.schools.map((option) => <option key={option}>{option}</option>)}
+        </select></label>}
+        {options.formats.length > 0 && <label>Formato<select value={format} onChange={(event) => setFormat(event.target.value)}>
+          <option value="">Todos</option>{options.formats.map((option) => <option key={option}>{option}</option>)}
+        </select></label>}
+        <label>Profesor<input value={professor} list={professorList} onChange={(event) => setProfessor(event.target.value)} placeholder="Nombre del profesor" /></label>
+        <datalist id={professorList}>{professorSuggestions.map((option) => <option key={option} value={option} />)}</datalist>
+        <label><input type="checkbox" checked={completeOnly} onChange={(event) => setCompleteOnly(event.target.checked)} /> Horario completo</label>
+      </div>}
       {activeResults && <>
-        {sections.length > 0 && <div className="uc-lookup-form" role="group" aria-label="Filtros de secciones">
-          <label>Campus<select value={campus} onChange={(event) => setCampus(event.target.value)}>
-            <option value="">Todos</option>
-            {resultCampuses.map((option) => <option key={option}>{option}</option>)}
-          </select></label>
-          <label>Profesor<input value={professor} onChange={(event) => setProfessor(event.target.value)} placeholder="Nombre del profesor" /></label>
-          <label><input type="checkbox" checked={completeOnly} onChange={(event) => setCompleteOnly(event.target.checked)} /> Horario completo</label>
-        </div>}
-        <p className="grade-sheet-help" role="status">{visibleCount} de {sections.length} secciones</p>
+        <p className="grade-sheet-help" role="status">{visibleCount
+          ? `${visibleCount} de ${sectionCount} secciones · ${visibleByCourse.length} cursos`
+          : 'No hay secciones que coincidan con la búsqueda y los filtros.'}</p>
         <div className="uc-lookup-results">
-          {visibleByCourse.map(({ course, visible }) => {
+          {visibleByCourse.slice(0, resultLimit).map(({ course, visible }) => {
             const existing = courses.find((item) => item.code === course.sigla);
             return <article className="uc-course" key={course.sigla}>
               <header>
@@ -501,6 +560,7 @@ function BuscaCursosSearch({ courses, activeSemester, onSemesterChange, localCat
                   <div>
                     <strong>NRC {section.nrc}{section.seccion && ' · Sección ' + section.seccion}</strong>
                     <small>{sectionDetails(entry)} · {entry.credits} cr</small>
+                    {(section.formato || section.areaFg) && <small>{[section.formato, section.areaFg].filter(Boolean).join(' · ')}</small>}
                     {section.modulos.length > 0 && <small>{section.modulos.map(({ tipo, modulos, sala }) => [tipo, modulos, sala].filter(Boolean).join(' ')).join(' / ')}</small>}
                   </div>
                   <button type="button" className="ghost-button" onClick={() => onChoose(courseWithSection)}>
@@ -511,6 +571,8 @@ function BuscaCursosSearch({ courses, activeSemester, onSemesterChange, localCat
             </article>;
           })}
         </div>
+        {visibleByCourse.length > resultLimit && <button type="button" className="ghost-button"
+          onClick={() => setResultLimit((limit) => limit + 30)}>Mostrar 30 cursos más</button>}
       </>}
     </section>
   );

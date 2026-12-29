@@ -61,13 +61,14 @@ export async function listGoogleEvents(token: string, options: {
   if (options.to) query.set('timeMax', options.to);
   const events: GoogleEvent[] = [];
   interface EventPage { items?: GoogleEvent[]; nextPageToken?: string }
+  let pageToken: string | undefined;
   do {
+    if (pageToken) query.set('pageToken', pageToken);
     const page = await request<EventPage>(token, `?${query}`, { signal: options.signal });
     events.push(...(page.items ?? []));
     if (options.limit && events.length >= options.limit) return events.slice(0, options.limit);
-    if (!page.nextPageToken) break;
-    query.set('pageToken', page.nextPageToken);
-  } while (true);
+    pageToken = page.nextPageToken;
+  } while (pageToken);
   return events;
 }
 

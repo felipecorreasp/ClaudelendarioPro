@@ -9,7 +9,7 @@ import type { CalendarTab } from './calendar/StudyControls';
 import { StudyBlockDialog } from './calendar/StudyBlockDialog';
 import { StudyPriorities, StudyTasks } from './calendar/StudyPanels';
 import { courseTimetablesKey, currentSchoolSchedule, schoolEvents } from './calendar/schoolTimetable';
-import { addDays, dateKey, fixedEvents, minutes, planWeek, weekStart } from './calendar/studyPlan';
+import { addDays, dateKey, fixedEvents, minutes, newStudyBlock, studyBlocksInRange, weekStart } from './calendar/studyPlan';
 import type { PlannedEvent } from './calendar/studyPlan';
 import { useStudy } from './calendar/useStudy';
 import { EventComposer } from './calendar/EventComposer';
@@ -139,9 +139,6 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
   const week = weekStart(date);
   const days = Array.from({ length: 7 }, (_, index) => addDays(week, index));
   const weekSchoolEvents = schoolEvents(school, days);
-  const plannedWeek = dateKey(week) === currentWeekKey
-    ? study.currentPlan
-    : planWeek(date, today, study.state, [...studyEntries(entries, days), ...weekSchoolEvents]);
   const planned = new Map<string, PlannedEvent>();
   const query = search.trim().toLocaleLowerCase('es-CL');
   const eventsByDate = new Map<string, DisplayEntry[]>();
@@ -161,16 +158,20 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
   for (const event of displayEntries(entries.filter((entry) => !hiddenCategories.includes(entry.category)), displayedDays)) {
     addToDate(event);
   }
-  const studyEvents = view === 'month' ? [] : plannedWeek.filter((block) => displayedKeys.has(block.date));
+  const manualBlocks = Object.values(study.state.studyBlockOverrides ?? {});
+  const studyEvents = hiddenCategories.includes('Personal') ? []
+    : studyBlocksInRange(study.state, dateKey(displayedDays[0]), dateKey(displayedDays[displayedDays.length - 1]));
+  const visibleFixedBlocks = hiddenCategories.includes('Personal') ? []
+    : displayedDays.flatMap((day) => fixedEvents(day, study.state.fixedBlocks));
   const visibleSchoolEvents = view === 'month' ? schoolEvents(school, displayedDays) : weekSchoolEvents;
   for (const event of visibleSchoolEvents) {
     if (displayedKeys.has(event.date) && !hiddenCategories.includes(event.category)) addToDate(event);
   }
-  for (const event of [...displayedDays.flatMap((day) => fixedEvents(day, study.state.fixedBlocks)), ...studyEvents]) {
+  for (const event of [...visibleFixedBlocks, ...studyEvents]) {
     planned.set(event.id, event);
     addToDate(event);
   }
-  const linkedIds = new Set([...entries, ...Object.values(study.state.studyBlockOverrides ?? {})]
+  const linkedIds = new Set([...entries, ...manualBlocks]
     .flatMap((entry) => entry?.googleCalendarOwnerId === google.ownerId && entry?.googleEventId ? [entry.googleEventId] : []));
   for (const event of googleDisplayEntries(google.listed.filter((event) => !linkedIds.has(event.recurringEventId ?? event.id)), displayedDays)) {
     addToDate(event);
@@ -180,6 +181,7 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
   }
 
   const existingEvent = events.some((event) => event.id === draft?.entry.id);
+  const existingStudyBlock = Boolean(studyBlock && study.state.studyBlockOverrides?.[studyBlock.id]);
   const overviewEvents = entries.filter((entry) => !entry.task && entry.category === 'Evaluaciones').flatMap((entry) => {
     const next = entry.date >= today ? entry.date : nextOccurrence(entry, today);
     return next ? [{ ...entry, date: next }] : [];
@@ -253,6 +255,10 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
             if (file.count) downloadCalendarFile(file.text, currentDate);
             setExportNotice(file.count ? 'Se generó el archivo .ics.' : 'No hay eventos guardados desde hoy para exportar.');
           }}><Download size={16} aria-hidden="true" /> Exportar .ics</button>
+          <button className="ghost-button" type="button" onClick={() => {
+            google.clearMessage();
+            setStudyBlock(newStudyBlock(selectedDate, study.state.settings));
+          }}><Plus size={16} aria-hidden="true" /> Bloque de estudio</button>
           <button className="primary-button" type="button" onClick={() => openNewEvent(selectedDate, view === 'month' ? undefined : 10)}>
             <Plus size={17} aria-hidden="true" /> Crear
           </button>
@@ -315,7 +321,8 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
                   <input type="checkbox" checked={!hiddenCategories.includes(category)} onChange={() => toggleCategory(category)} />
                   <span aria-hidden="true" className={`filter-dot filter-${category.toLowerCase()}`} />
                   {category}
-                  <span aria-hidden="true" className="filter-count">{events.filter((event) => event.category === category).length}</span>
+                  <span aria-hidden="true" className="filter-count">{events.filter((event) => event.category === category).length +
+                    (category === 'Personal' ? manualBlocks.filter(Boolean).length + study.state.fixedBlocks.length : 0)}</span>
                 </label>
               ))}
               <label className={google.visible && google.connected ? 'filter-active' : ''}>
@@ -340,8 +347,8 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
       </>}
 
       {study.timerOpen && <StudyTimerDialog study={study} topics={studyTopics} />}
-      {studyBlock && <StudyBlockDialog key={studyBlock.id} block={studyBlock} busy={google.busy}
-        externalActions={googleActions(studyBlock, (link) => {
+      {studyBlock && <StudyBlockDialog key={studyBlock.id} block={studyBlock} creating={!existingStudyBlock} busy={google.busy}
+        externalActions={existingStudyBlock && googleActions(studyBlock, (link) => {
           const linked = { ...studyBlock, ...link };
           study.setState((current) => ({ ...current, studyBlockOverrides: { ...current.studyBlockOverrides, [linked.id]: linked } }));
           setStudyBlock(linked);
@@ -356,11 +363,17 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
             ...block, googleEventId: studyBlock.googleEventId, googleCalendarOwnerId: studyBlock.googleCalendarOwnerId,
           } } }));
           setDate(new Date(block.date + 'T12:00:00'));
+          setTab('agenda');
+          if (!existingStudyBlock) setHiddenCategories((current) => current.filter((category) => category !== 'Personal'));
           setStudyBlock(null);
-          study.setNotice('Bloque de estudio actualizado.');
+          study.setNotice(existingStudyBlock ? 'Bloque de estudio actualizado.' : 'Bloque de estudio agregado.');
         }}
         onDelete={() => void google.removeEntry(studyBlock, () => {
-          study.setState((current) => ({ ...current, studyBlockOverrides: { ...current.studyBlockOverrides, [studyBlock.id]: null } }));
+          study.setState((current) => {
+            const studyBlockOverrides = { ...current.studyBlockOverrides };
+            delete studyBlockOverrides[studyBlock.id];
+            return { ...current, studyBlockOverrides };
+          });
           setStudyBlock(null);
           study.setNotice('Bloque de estudio eliminado.');
         })} />}

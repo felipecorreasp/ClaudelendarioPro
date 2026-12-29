@@ -80,7 +80,7 @@ export function StudyPriorities({ study }: { study: StudyController }) {
     <div className="study-workspace study-panels">
       <section className="study-card">
         <h2>Prioridades de estudio</h2>
-        <small>Las tareas pendientes se programan primero según su fecha límite. Después se alternan estos temas.</small>
+        <small>Guarda los temas que quieres tener a mano en el temporizador.</small>
         {!priorities.length && <p className="study-empty">Aún no hay prioridades.</p>}
         <ul className="study-items">
           {priorities.map((priority) => <li key={priority}>
@@ -108,21 +108,14 @@ export function StudyPriorities({ study }: { study: StudyController }) {
         </form>
         <form className="study-edit-form" onSubmit={savePreferences}>
         <div className="study-form-row">
-          <label>Estudiar desde<input type="time" required value={range.start} onChange={(event) => { setRange({ ...range, start: event.target.value }); setSaved(''); }} /></label>
-          <label>Estudiar hasta<input type="time" required value={range.end} onChange={(event) => { setRange({ ...range, end: event.target.value }); setSaved(''); }} /></label>
+          <label>Inicio preferido<input type="time" required value={range.start} onChange={(event) => { setRange({ ...range, start: event.target.value }); setSaved(''); }} /></label>
+          <label>Fin preferido<input type="time" required value={range.end} onChange={(event) => { setRange({ ...range, end: event.target.value }); setSaved(''); }} /></label>
         </div>
         <div className="study-actions">
           <button type="submit" className="primary-button" aria-describedby={saved ? rangeNotice : undefined}>Guardar preferencias</button>
           {saved && <small id={rangeNotice} role="status">{saved}</small>}
         </div>
         </form>
-        <fieldset className="study-free-days">
-          <legend>Días libres de estudio</legend>
-          <div>
-            {weekdays.map((day, index) => <button type="button" className="ghost-button" key={day} aria-pressed={settings.freeDays.includes(index)}
-              onClick={() => study.updateSettings({ freeDays: settings.freeDays.includes(index) ? settings.freeDays.filter((entry) => entry !== index) : [...settings.freeDays, index] })}>{day}</button>)}
-          </div>
-        </fieldset>
       </section>
       <section className="study-card">
         <div className="study-panel-heading">
@@ -153,10 +146,10 @@ export function StudyPriorities({ study }: { study: StudyController }) {
           {[...fixedBlocks].sort((a, b) => a.weekday - b.weekday || a.start.localeCompare(b.start)).map((item) => <li key={item.id}>
             <div><strong>{item.title}</strong><small>{weekdays[item.weekday]} · {item.start}–{item.end}</small></div>
             <button className="icon-button" type="button" aria-label={'Editar ' + item.title} onClick={() => { setBlock(item); setBlockError(''); }}><Pencil size={15} /></button>
-            <button className="icon-button" type="button" aria-label={'Eliminar ' + item.title} onClick={() => {
+            <button className="ghost-button" type="button" aria-label={'Eliminar ' + item.title} onClick={() => {
               if (block?.id === item.id) setBlock(null);
               study.setState((current) => ({ ...current, fixedBlocks: current.fixedBlocks.filter(({ id }) => id !== item.id) }));
-            }}><Trash2 size={15} /></button>
+            }}>Eliminar</button>
           </li>)}
         </ul>
       </section>
@@ -235,7 +228,8 @@ export function StudyProgress({ study, plan }: { study: StudyController; plan: P
     { label: 'Racha actual', value: formatDays(result.streak) },
     { label: 'Mejor racha', value: formatDays(result.best) },
     { label: 'Estudiado esta semana', value: formatMinutes(result.weeklyMinutes) },
-    { label: 'Cumplimiento', value: result.compliance === null ? '—' : result.compliance + ' %', hint: 'Minutos registrados frente al plan hasta hoy' },
+    { label: 'Cumplimiento', value: result.compliance === null ? '—' : result.compliance + ' %',
+      hint: plannedMinutes > 0 ? `${result.weeklyMinutes} min registrados de ${plannedMinutes} min planificados hasta hoy` : 'Sin minutos planificados hasta hoy' },
     { label: 'Tu mejor hora para estudiar', value: result.bestHour ?? '—', hint: 'Hora con más minutos registrados' },
   ];
   return (

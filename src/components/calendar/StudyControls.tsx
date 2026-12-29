@@ -27,7 +27,7 @@ export function StudyToolbar({ study, tab, onTab }: {
             {intensities.map((item) => <option key={item}>{item}</option>)}
           </select>
         </label>
-        <span className="study-quiet">{dailyMinutes[settings.intensity]} min al día</span>
+        <span className="study-quiet">Meta de {dailyMinutes[settings.intensity]} min al día</span>
         <button type="button" className="primary-button" onClick={() => study.openTimer()}>
           <Play size={15} aria-hidden="true" /> {timer?.phase === 'confirm' ? 'Confirmar sesión' : timer?.startedAt != null ? 'Ver temporizador' : 'Estudiar ahora'}
         </button>
@@ -62,7 +62,6 @@ export function StudyToolbar({ study, tab, onTab }: {
 export function StudyOverview({ study, plan, events, onSelect }: {
   study: StudyController; plan: PlannedEvent[]; events: CalendarEvent[]; onSelect: (event: CalendarEvent) => void;
 }) {
-  const tired = study.state.tiredDays.includes(study.today);
   const todayMinutes = plan.filter((block) => block.date === study.today)
     .reduce((total, block) => total + minutes(block.end) - minutes(block.start), 0);
   const assessments = upcomingAssessments(events, study.today).slice(0, 3);
@@ -70,11 +69,6 @@ export function StudyOverview({ study, plan, events, onSelect }: {
     <div className="study-overview study-workspace">
       <div className="study-overview-today">
         <div><Clock3 size={16} aria-hidden="true" /><strong>{todayMinutes ? todayMinutes + ' min de estudio hoy' : 'Sin bloques de estudio hoy'}</strong></div>
-        <button className="ghost-button" type="button" aria-pressed={tired} onClick={() => {
-          study.setState((current) => ({
-            ...current, tiredDays: tired ? current.tiredDays.filter((day) => day !== study.today) : [...current.tiredDays, study.today],
-          }));
-        }}>{tired ? 'Restaurar carga de hoy' : 'Hoy estoy cansado/a'}</button>
       </div>
       {assessments.length > 0 && <div className="study-assessments" aria-label="Próximas evaluaciones">
         {assessments.map((event) => {
