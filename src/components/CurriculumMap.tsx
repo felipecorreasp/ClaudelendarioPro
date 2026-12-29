@@ -1,9 +1,11 @@
-import { Check, ChevronDown, ChevronRight, Eye, FileImage, ImagePlus, Plus, Search, Trash2, Upload, X } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { ChevronDown, ChevronRight, Eye, FileImage, ImagePlus, Maximize2, Minimize2, Plus, Search, Trash2, Upload, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent, Dispatch, SetStateAction } from 'react';
 import { CourseReviewsLink } from '@/components/CourseReviewsLink';
 import { CurriculumImportDialog } from './curriculum/CurriculumImportDialog';
-import { mergeCurriculumImport } from './curriculum/curriculumImport';
+import { SemesterBoard } from './curriculum/SemesterBoard';
+import { moveCurriculumCourse } from './curriculum/moveCurriculumCourse';
+import { mergeCurriculumImport, mergeCurriculumPdf } from './curriculum/curriculumImport';
 import type { CurriculumRecord } from './curriculum/curriculumImport';
 import { readStoredValue, writeStoredValue } from '@/lib/storage';
 import { creditWeightedAverage, normalizeUniversityGrade, universitySemesters as semesters } from '@/lib/universityGrades';
@@ -37,10 +39,16 @@ export function CurriculumMap({ courses, academicCourseIds, onCoursesChange }: {
   onCoursesChange: Dispatch<SetStateAction<CurriculumCourse[]>>;
 }) {
   const [view, setView] = useState<CurriculumView>('table');
+  const panelRef = useRef<HTMLDivElement>(null);
+  const openingFullscreen = useRef(false);
+  const [nativeFullscreen, setNativeFullscreen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const fullView = nativeFullscreen || expanded;
   const [filter, setFilter] = useState<'Todos' | CurriculumStatus>('Todos');
   const [search, setSearch] = useState('');
   const [openBlocks, setOpenBlocks] = useState<Record<CurriculumBlock, boolean>>({ common: true, major: true, minor: true, ofg: false, title: false, requirements: false });
   const [editingId, setEditingId] = useState<string | null>(null);
+  const closeEditor = useCallback(() => setEditingId(null), []);
   const [showAdd, setShowAdd] = useState(false);
   const [showImport, setShowImport] = useState(false);
   const [importNotice, setImportNotice] = useState('');
@@ -48,12 +56,57 @@ export function CurriculumMap({ courses, academicCourseIds, onCoursesChange }: {
   const [referenceImage, setReferenceImage] = useState(() => readStoredValue('claudelendario-curriculum-reference', ''));
   const [referenceUrl, setReferenceUrl] = useState('');
 
+  useEffect(() => {
+    const panel = panelRef.current;
+    const syncFullscreen = () => setNativeFullscreen(document.fullscreenElement === panel);
+    document.addEventListener('fullscreenchange', syncFullscreen);
+    return () => {
+      document.removeEventListener('fullscreenchange', syncFullscreen);
+      if (panel && document.fullscreenElement === panel) void document.exitFullscreen().catch(() => {});
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !event.defaultPrevented && !panelRef.current?.querySelector('dialog[open], .course-editor')) {
+        setExpanded(false);
+      }
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [expanded]);
+
+  async function toggleFullView() {
+    const panel = panelRef.current;
+    if (!panel || openingFullscreen.current) return;
+    if (document.fullscreenElement === panel) {
+      await document.exitFullscreen().catch(() => {});
+      return;
+    }
+    if (expanded) { setExpanded(false); return; }
+    if (document.fullscreenEnabled && panel.requestFullscreen) {
+      openingFullscreen.current = true;
+      try {
+        await panel.requestFullscreen();
+        return;
+      } catch {
+        if (!panel.isConnected) return;
+      } finally {
+        openingFullscreen.current = false;
+      }
+    }
+    setExpanded(true);
+  }
+
   const updateCourse = <K extends keyof CurriculumCourse>(id: string, key: K, value: CurriculumCourse[K]) =>
     onCoursesChange((current) => current.map((course) => course.id === id ? { ...course, [key]: value } : course));
   const deleteCourse = (id: string) => onCoursesChange((current) => current.filter((course) => course.id !== id));
   const filteredCourses = useMemo(() => courses.filter((course) => (filter === 'Todos' || course.status === filter) && `${course.sigla} ${course.name}`.toLowerCase().includes(search.toLowerCase())), [courses, filter, search]);
   const academicCourses = courses.filter((course) => academicCourseIds.has(course.id));
-  const completedCredits = academicCourses.filter((course) => course.status === 'Cursado').reduce((sum, course) => sum + course.credits, 0);
+  const plannedCourses = courses.filter((course) => !course.outsidePlan);
+  const completedCredits = plannedCourses.filter((course) => course.status === 'Cursado').reduce((sum, course) => sum + course.credits, 0);
+  const totalCredits = plannedCourses.reduce((sum, course) => sum + course.credits, 0);
   const pga = creditWeightedAverage(academicCourses.map((course) => ({
     credits: course.credits, grade: normalizeUniversityGrade(course.note),
   })));
@@ -75,26 +128,32 @@ export function CurriculumMap({ courses, academicCourseIds, onCoursesChange }: {
   };
   const saveReferenceUrl = () => { if (!referenceUrl.trim()) return; setReferenceImage(referenceUrl.trim()); writeStoredValue('claudelendario-curriculum-reference', referenceUrl.trim()); setReferenceUrl(''); };
 
-  return <div className="curriculum-content">
+  return <div ref={panelRef} className={`curriculum-content${expanded ? ' curriculum-expanded' : ''}`}>
     <div className="curriculum-topbar">
       <div><span className="eyebrow">PLAN DE ESTUDIOS</span><h2>Malla curricular</h2><p>Actualiza tu avance y mantén tu ruta completa a la vista.</p></div>
       <div className="curriculum-import-actions">
+        <button className="ghost-button" type="button" aria-pressed={fullView} onClick={() => void toggleFullView()}>
+          {fullView ? <Minimize2 size={16} aria-hidden="true" /> : <Maximize2 size={16} aria-hidden="true" />}
+          {fullView ? 'Salir de vista completa' : 'Vista completa'}
+        </button>
         <button className="ghost-button" type="button" onClick={() => { setShowImport(true); setImportNotice(''); }}>
-          <Upload size={16} aria-hidden="true" /> Importar malla desde texto
+          <Upload size={16} aria-hidden="true" /> Importar malla
         </button>
         <button className="primary-button" type="button" onClick={() => setShowAdd(true)}><Plus size={16} />Agregar ramo</button>
       </div>
     </div>
     <div className="curriculum-import-notice" role="status">{importNotice}</div>
-    <div className="curriculum-summary"><div><span>Créditos cursados</span><strong>{completedCredits}</strong><small>créditos aprobados</small></div><div><span>PGA</span><strong>{pga ? pga.toFixed(2) : '—'}</strong><small>ponderado por créditos</small></div>{(['common', 'major', 'minor', 'ofg', 'title'] as CurriculumBlock[]).map((block) => <div className="block-counter" key={block}><span>{blockShortLabels[block]}</span><strong>{courses.filter((course) => course.block === block && course.status === 'Cursado').length}<small> / {courses.filter((course) => course.block === block).length}</small></strong><i style={{ background: blockColors[block] }} /></div>)}</div>
+    <div className="curriculum-summary"><div><span>Créditos cursados</span><strong>{completedCredits} <small>/ {totalCredits}</small></strong><small>aprobados / total del plan</small></div><div><span>PGA</span><strong>{pga ? pga.toFixed(2) : '—'}</strong><small>ponderado por créditos</small></div>{(['common', 'major', 'minor', 'ofg', 'title'] as CurriculumBlock[]).map((block) => <div className="block-counter" key={block}><span>{blockShortLabels[block]}</span><strong>{plannedCourses.filter((course) => course.block === block && course.status === 'Cursado').length}<small> / {plannedCourses.filter((course) => course.block === block).length}</small></strong><i style={{ background: blockColors[block] }} /></div>)}</div>
     <div className="curriculum-viewbar"><div className="curriculum-viewtoggle"><button className={view === 'table' ? 'curriculum-view-active' : ''} onClick={() => setView('table')}><Eye size={15} />Vista Tabla</button><button className={view === 'semesters' ? 'curriculum-view-active' : ''} onClick={() => setView('semesters')}><ChevronDown size={15} />Vista Semestres</button><button className={view === 'reference' ? 'curriculum-view-active' : ''} onClick={() => setView('reference')}><FileImage size={15} />Imagen de Referencia</button></div>{view !== 'reference' && <div className="curriculum-filters"><div className="search-field"><Search size={14} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar sigla o curso" /></div><div className="status-filter">{(['Todos', ...statuses.filter((status) => status !== 'En curso')] as const).map((status) => <button key={status} className={filter === status ? 'status-filter-active' : ''} onClick={() => setFilter(status)}>{status}</button>)}</div></div>}</div>
     {view === 'table' && <TableView courses={filteredCourses} openBlocks={openBlocks} onToggleBlock={toggleBlock} onUpdate={updateCourse} onDelete={deleteCourse} />}
-    {view === 'semesters' && <SemesterView courses={courses} onSelect={setEditingId} />}
+    {view === 'semesters' && <SemesterBoard courses={plannedCourses} semesters={curriculumSemesters(plannedCourses)}
+      blockColors={blockColors} onSelect={setEditingId} showEdgeControls={fullView}
+      onMove={(id, destination) => onCoursesChange((current) => moveCurriculumCourse(current, id, destination))} />}
     {view === 'reference' && <ReferenceView image={referenceImage} url={referenceUrl} onUrlChange={setReferenceUrl} onUpload={uploadReference} onSaveUrl={saveReferenceUrl} onClear={() => { setReferenceImage(''); writeStoredValue('claudelendario-curriculum-reference', ''); }} onBack={() => setView('table')} courses={filteredCourses} openBlocks={openBlocks} onToggleBlock={toggleBlock} onUpdate={updateCourse} onDelete={deleteCourse} />}
     {showAdd && <AddCoursePanel form={newCourse} onChange={setNewCourse} onClose={() => setShowAdd(false)} onAdd={addCourse} />}
-    {showImport && <CurriculumImportDialog courses={courses} onClose={() => setShowImport(false)} onImport={(imported) => {
+    {showImport && <CurriculumImportDialog courses={courses} onClose={() => setShowImport(false)} onImport={(imported, fromPdf) => {
       const rows = imported.map((course) => ({ ...course, id: 'custom-' + crypto.randomUUID() }));
-      onCoursesChange((current) => mergeCurriculumImport(current, rows));
+      onCoursesChange((current) => (fromPdf ? mergeCurriculumPdf : mergeCurriculumImport)(current, rows));
       setSearch('');
       setFilter('Todos');
       setView('table');
@@ -102,7 +161,7 @@ export function CurriculumMap({ courses, academicCourseIds, onCoursesChange }: {
       setShowImport(false);
       setImportNotice(rows.length === 1 ? 'Se importó 1 ramo.' : `Se importaron ${rows.length} ramos.`);
     }} />}
-    {editingId && <CourseEditor course={courses.find((course) => course.id === editingId)} onChange={updateCourse} onClose={() => setEditingId(null)} />}
+    {editingId && <CourseEditor course={courses.find((course) => course.id === editingId)} onChange={updateCourse} onClose={closeEditor} />}
   </div>;
 }
 
@@ -128,6 +187,7 @@ function TableView({ courses, openBlocks, onToggleBlock, onUpdate, onDelete }: {
             <input className="table-input table-code" value={course.sigla} onChange={(event) => onUpdate(course.id, 'sigla', event.target.value)} />
             <div className="curriculum-course-name">
               <input className="table-input table-name" value={course.name} onChange={(event) => onUpdate(course.id, 'name', event.target.value)} />
+              {course.outsidePlan && <small>Historial · fuera del plan</small>}
               {course.prerequisites && <small>Prerrequisitos · {course.prerequisites}</small>}
             </div>
             <input className="table-input table-credits" type="number" min="0" value={course.credits} onChange={(event) => onUpdate(course.id, 'credits', Number(event.target.value))} />
@@ -152,9 +212,45 @@ function TableView({ courses, openBlocks, onToggleBlock, onUpdate, onDelete }: {
   </div>;
 }
 
-function SemesterView({ courses, onSelect }: { courses: CurriculumCourse[]; onSelect: (id: string) => void }) { return <div className="semester-board">{curriculumSemesters(courses).map((semester) => { const semesterCourses = courses.filter((course) => course.semester === semester); const credits = semesterCourses.reduce((sum, course) => sum + course.credits, 0); return <div className="semester-lane" key={semester}><div className="semester-lane-header"><strong>{semester}</strong><span>{credits} cr</span></div><div className="semester-lane-courses">{semesterCourses.length ? semesterCourses.map((course) => <div className="semester-course-item" key={course.id}><button className="semester-course-card" onClick={() => onSelect(course.id)}><span className="semester-card-top"><i style={{ background: blockColors[course.block] }} />{course.sigla}<b>{course.credits} cr</b></span><strong>{course.name}</strong><small>{course.status === 'Cursado' ? <Check size={12} /> : <span className={`status-dot status-dot-${course.status.toLowerCase().replace(' ', '-')}`} />}{course.status}{course.note && ` · ${course.note}`}</small></button><CourseReviewsLink code={course.sigla} /></div>) : <span className="semester-empty">Sin ramos</span>}</div></div>; })}</div>; }
+function CourseEditor({ course, onChange, onClose }: {
+  course?: CurriculumRecord;
+  onChange: <K extends keyof CurriculumCourse>(id: string, key: K, value: CurriculumCourse[K]) => void;
+  onClose: () => void;
+}) {
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const element = panel.current;
+    if (!element) return;
+    const closeOutside = (event: PointerEvent) => {
+      if (!event.composedPath().includes(element)) onClose();
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !event.defaultPrevented) onClose();
+    };
+    document.addEventListener('pointerdown', closeOutside, true);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside, true);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [course?.id, onClose]);
 
-function CourseEditor({ course, onChange, onClose }: { course?: CurriculumRecord; onChange: <K extends keyof CurriculumCourse>(id: string, key: K, value: CurriculumCourse[K]) => void; onClose: () => void }) { if (!course) return null; return <div className="course-editor"><div><span className="eyebrow">EDICIÓN RÁPIDA</span><h3>{course.sigla}</h3><button onClick={onClose}><X size={15} /></button></div><label>Estado<select value={course.status} onChange={(event) => onChange(course.id, 'status', event.target.value as CurriculumStatus)}>{statuses.map((status) => <option key={status}>{status}</option>)}</select></label><label>Nota<input value={course.note} onChange={(event) => onChange(course.id, 'note', event.target.value)} placeholder="6.5 o A" /></label><label>Semestre<select value={course.semester} onChange={(event) => onChange(course.id, 'semester', event.target.value)}>{curriculumSemesters([course]).map((semester) => <option key={semester}>{semester}</option>)}</select></label>{course.prerequisites && <p className="curriculum-course-prerequisites">Prerrequisitos · {course.prerequisites}</p>}</div>; }
+  if (!course) return null;
+  return <section className="course-editor" role="dialog" aria-label={`Editar ${course.sigla}`} ref={panel}>
+    <div>
+      <span className="eyebrow">EDICIÓN RÁPIDA</span><h3>{course.sigla}</h3>
+      <button type="button" aria-label="Cerrar edición" onClick={onClose}><X size={15} /></button>
+    </div>
+    <label>Estado<select value={course.status} onChange={(event) => onChange(course.id, 'status', event.target.value as CurriculumStatus)}>
+      {statuses.map((status) => <option key={status}>{status}</option>)}
+    </select></label>
+    <label>Nota<input value={course.note} onChange={(event) => onChange(course.id, 'note', event.target.value)} placeholder="6.5 o A" /></label>
+    <label>Semestre<select value={course.semester} onChange={(event) => onChange(course.id, 'semester', event.target.value)}>
+      {curriculumSemesters([course]).map((semester) => <option key={semester}>{semester}</option>)}
+    </select></label>
+    {course.prerequisites && <p className="curriculum-course-prerequisites">Prerrequisitos · {course.prerequisites}</p>}
+  </section>;
+}
 
 function AddCoursePanel({ form, onChange, onClose, onAdd }: { form: NewCourseForm; onChange: (form: NewCourseForm) => void; onClose: () => void; onAdd: () => void }) { return <div className="add-course-panel"><div className="add-course-heading"><div><span className="eyebrow">NUEVO RAMO</span><h3>Agregar a tu malla</h3></div><button onClick={onClose}><X size={16} /></button></div><div className="add-course-grid"><label>Sigla<input value={form.sigla} onChange={(event) => onChange({ ...form, sigla: event.target.value })} placeholder="MAT0000" /></label><label>Curso<input value={form.name} onChange={(event) => onChange({ ...form, name: event.target.value })} placeholder="Nombre del ramo" /></label><label>Créditos<input type="number" min="0" value={form.credits} onChange={(event) => onChange({ ...form, credits: Number(event.target.value) })} /></label><label>Bloque<select value={form.block} onChange={(event) => onChange({ ...form, block: event.target.value as CurriculumBlock })}>{(Object.keys(blockLabels) as CurriculumBlock[]).map((block) => <option key={block} value={block}>{blockShortLabels[block]}</option>)}</select></label><label>Estado<select value={form.status} onChange={(event) => onChange({ ...form, status: event.target.value as CurriculumStatus })}>{statuses.map((status) => <option key={status}>{status}</option>)}</select></label><label>Semestre<select value={form.semester} onChange={(event) => onChange({ ...form, semester: event.target.value })}>{semesters.map((semester) => <option key={semester}>{semester}</option>)}</select></label></div><div className="add-course-actions"><button className="ghost-button" onClick={onClose}>Cancelar</button><button className="primary-button" onClick={onAdd}><Plus size={15} />Agregar ramo</button></div></div>; }
 

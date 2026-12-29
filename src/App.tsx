@@ -3,18 +3,22 @@ import { UserRound } from 'lucide-react';
 import { CalendarView } from '@/components/CalendarView';
 import { StudyPage } from '@/components/calendar/StudyPage';
 import { useStudyProfileSync } from '@/components/calendar/useStudyProfileSync';
+import { removeAutomaticStudyEvents } from '@/components/calendar/studyPlan';
 import { HelpButton } from '@/components/help/HelpButton';
 import type { HelpSectionId } from '@/components/help/helpContent';
 import { SchoolGrades } from '@/components/SchoolGrades';
 import type { SchoolView } from '@/components/SchoolGrades';
 import { SettingsModal } from '@/components/SettingsModal';
+import { calendarColorStyle } from '@/components/settings/calendarColors';
+import { saveAcademicTerm } from '@/components/settings/academicTerms';
 import { Sidebar } from '@/components/Sidebar';
 import { SyncStatusBadge } from '@/components/SyncStatusBadge';
+import { SyncReviewDialog } from '@/components/SyncReviewDialog';
 import { UniGrades } from '@/components/UniGrades';
 import type { UniversityView } from '@/components/UniGrades';
 import { useAuth } from '@/context/useAuth';
 import type { SendSchedule } from '@/components/ScheduleBuilder';
-import { initialEvents } from '@/data/mockData';
+import { initialEvents, removeCalendarDemoEvents } from '@/data/mockData';
 import { replaceScheduleEvents } from '@/lib/schedule';
 import { readStoredValue, writeStoredValue } from '@/lib/storage';
 import type { AcademicMode, CalendarEvent, Page, UserPreferences } from '@/types';
@@ -45,7 +49,8 @@ function Workspace() {
     readStoredValue<AcademicMode>(modeKey, 'school') === 'university' ? 'university' : 'school',
   );
   const [collapsed, setCollapsed] = useState(false);
-  const [events, setEvents] = useState<CalendarEvent[]>(() => readStoredValue(calendarKey, initialEvents));
+  const [events, setEvents] = useState<CalendarEvent[]>(() =>
+    removeAutomaticStudyEvents(removeCalendarDemoEvents(readStoredValue(calendarKey, initialEvents))));
   const [calendarFocus, setCalendarFocus] = useState<Pick<CalendarEvent, 'date' | 'start'>>();
   const [preferences, setPreferences] = useState<UserPreferences>(() => readStoredValue('claudelendario-preferences', defaultPreferences));
 
@@ -78,7 +83,9 @@ function Workspace() {
 
   const accent = preferences.palette === 'classic' ? '#b9744f' : preferences.palette === 'custom' ? preferences.customAccent : '#e14a3b';
   return (
-    <div className="app-shell" data-theme={preferences.theme} data-palette={preferences.palette} style={{ '--accent': accent } as React.CSSProperties}>
+    <div className="app-shell" data-theme={preferences.theme} data-palette={preferences.palette}
+      data-calendar-colors={preferences.calendarColors ? '' : undefined}
+      style={{ '--accent': accent, ...calendarColorStyle(preferences.calendarColors) } as React.CSSProperties}>
       <Sidebar collapsed={collapsed} page={page} academicMode={academicMode}
         onToggle={() => setCollapsed(!collapsed)}
         onPageChange={navigate} />
@@ -114,37 +121,22 @@ function Workspace() {
             {(page === 'progress' || page === 'friends') && <StudyPage page={page} events={events} />}
           </section>
         )}
-        {page === 'settings' && <SettingsModal preferences={preferences} onPreferencesChange={setPreferences} />}
+        {page === 'settings' && <SettingsModal preferences={preferences} onPreferencesChange={setPreferences}
+          events={events} onSaveTerm={(term) => setEvents((current) => saveAcademicTerm(current, term))} />}
       </main>
     </div>
   );
 }
 
 function App() {
-  const { loading, syncInitializing, workspaceVersion, syncConflict, resolvingSync, resolveSyncConflict, syncStatus } = useAuth();
+  const { loading, syncInitializing, workspaceVersion, syncReview } = useAuth();
   if (loading || syncInitializing) {
     return <main className="sync-startup" role="status">{loading ? 'Cargando tu espacio…' : 'Comprobando el respaldo de tu cuenta…'}</main>;
   }
-  if (!syncConflict) return <Workspace key={workspaceVersion} />;
-
-  return (
-    <div className="sync-conflict-backdrop">
-      <section className="sync-conflict-dialog" role="dialog" aria-modal="true" aria-labelledby="sync-conflict-title" aria-busy={resolvingSync}>
-        <h2 id="sync-conflict-title">Ya tienes datos guardados en la nube</h2>
-        <p>Elige qué versión usar para vincular este navegador. La opción elegida reemplazará los datos de la otra ubicación.</p>
-        {syncStatus.kind === 'error' && <p className="auth-error" role="alert">{syncStatus.message}</p>}
-        {resolvingSync && <p role="status">Guardando…</p>}
-        <div className="sync-conflict-actions">
-          <button className="ghost-button" disabled={resolvingSync} onClick={() => void resolveSyncConflict('local')}>
-            Usar los datos locales
-          </button>
-          <button className="primary-button" disabled={resolvingSync} onClick={() => void resolveSyncConflict('cloud')}>
-            Cargar los datos de la nube
-          </button>
-        </div>
-      </section>
-    </div>
-  );
+  return <>
+    {syncReview?.kind !== 'conflict' && <Workspace key={workspaceVersion} />}
+    {syncReview && <SyncReviewDialog key={syncReview.version} review={syncReview} />}
+  </>;
 }
 
 export default App;

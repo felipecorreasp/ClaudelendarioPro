@@ -89,6 +89,16 @@ export function mean(values: number[]): number | null {
   return values.length ? sum(values) / values.length : null;
 }
 
+export function roundSemesterGrade(grade: number): number;
+export function roundSemesterGrade(grade: number | null): number | null;
+export function roundSemesterGrade(grade: number | null) {
+  return grade === null ? null : Math.round(grade * 10 + 1e-10) / 10;
+}
+
+export const semesterGrade = (grades: number[]) => roundSemesterGrade(mean(grades));
+export const formatSemesterGrade = (grade: number | null) => grade === null ? '—'
+  : grade.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
 function unitsFor(subjects: Subject[], semester: Semester): AverageUnit[] {
   const units: AverageUnit[] = [];
   const areas = new Map<string, AverageUnit>();
@@ -118,7 +128,7 @@ export const schoolAreaKey = (area: string) => area.trim().toLocaleLowerCase('es
 export function semesterBreakdown(subjects: Subject[], semester: Semester) {
   return unitsFor(subjects, semester).map(({ name, weight, subjectGrades }) => {
     const grades = subjectGrades.flat();
-    return { name, weight, average: sum(grades.map(({ grade }) => grade)) / grades.length };
+    return { name, weight, average: roundSemesterGrade(sum(grades.map(({ grade }) => grade)) / grades.length) };
   });
 }
 
@@ -174,7 +184,7 @@ export function recommendGradeRemovals(subjects: Subject[], period: Period, limi
         if (!previous) continue;
         for (let count = 0; count < options.length && alreadyUsed + count <= budget; count++) {
           const total = alreadyUsed + count;
-          const average = previous.average + options[count] / (allGrades.length - count) * contribution;
+          const average = previous.average + roundSemesterGrade(options[count] / (allGrades.length - count)) * contribution;
           if (!next[total] || average > next[total]!.average + 1e-10) {
             next[total] = { average, removals: [...previous.removals, ...eligible.slice(0, count)] };
           }

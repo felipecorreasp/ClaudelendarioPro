@@ -11,3 +11,9 @@ createRoot(document.getElementById('root')!).render(
     </AuthProvider>
   </StrictMode>
 );
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  void navigator.serviceWorker.register('/service-worker.js').catch((error: unknown) => {
+    console.warn('No se pudo activar el acceso sin conexión.', error);
+  });
+}

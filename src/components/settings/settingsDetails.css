@@ -1,0 +1,40 @@
+.settings-detail-panel { margin-top: 10px; padding: 13px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.settings-detail-panel h3 { margin: 0 0 5px; font-size: 13px; font-weight: 600; }
+.settings-detail-panel p { margin: 0 0 9px; font-size: 11px; color: var(--muted); }
+.settings-calendar-swatches { display: grid; gap: 5px; margin: 8px 0 12px; }
+.settings-calendar-swatches label { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; }
+.settings-calendar-swatches input { width: 38px; height: 28px; border: 0; padding: 0; background: transparent; cursor: pointer; }
+
+.semester-countdown .year-card-top { margin-bottom: 10px; }
+.semester-countdown p { margin: 0 0 12px; }
+.semester-countdown-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.semester-countdown-actions + p { margin: 10px 0 0; }
+.semester-dates-form { display: grid; gap: 8px; }
+.semester-dates-form h3, .semester-dates-form p { margin: 0; }
+.semester-dates-form label { display: grid; gap: 3px; font-size: 11px; }
+.semester-dates-form input { min-width: 0; border: 1px solid var(--line); border-radius: 6px; padding: 7px; color: var(--text); background: var(--panel); }
+.semester-dates-form button { justify-self: start; }
+.semester-history ul { margin: 0; padding: 0; list-style: none; }
+.semester-history li { display: flex; justify-content: space-between; align-items: center; gap: 5px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 11px; }
+.semester-history small { display: block; color: var(--muted); }
+
+.app-shell[data-calendar-colors] .calendar-page .event-blue:is(:not([style*='--calendar-entry-color']), [style*='#3f68c7']) {
+  --settings-entry-color: var(--settings-calendar-blue);
+}
+.app-shell[data-calendar-colors] .calendar-page .event-coral:is(:not([style*='--calendar-entry-color']), [style*='#d94845']) {
+  --settings-entry-color: var(--settings-calendar-coral);
+}
+.app-shell[data-calendar-colors] .calendar-page .event-yellow:is(:not([style*='--calendar-entry-color']), [style*='#c08a06']) {
+  --settings-entry-color: var(--settings-calendar-yellow);
+}
+.app-shell[data-calendar-colors] .calendar-page .event-mint:is(:not([style*='--calendar-entry-color']), [style*='#16835b']) {
+  --settings-entry-color: var(--settings-calendar-mint);
+}
+.app-shell[data-calendar-colors] .calendar-page .event-lavender:is(:not([style*='--calendar-entry-color']), [style*='#8c58bf']) {
+  --settings-entry-color: var(--settings-calendar-lavender);
+}
+.app-shell[data-calendar-colors] .calendar-page .calendar-board :is(.calendar-event, .month-event) {
+  background: color-mix(in srgb, var(--settings-entry-color, var(--calendar-entry-color)) 18%, var(--surface));
+  border-color: var(--settings-entry-color, var(--calendar-entry-color));
+  color: var(--text);
+}

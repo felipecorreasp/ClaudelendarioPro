@@ -1,12 +1,28 @@
 import { Check, ChevronRight, Cloud, Contrast, Moon, Palette, ShieldCheck, Sparkles, Sun, UserRound } from 'lucide-react';
+import { useId, useState } from 'react';
 import { useAuth } from '@/context/useAuth';
 import { HelpButton } from '@/components/help/HelpButton';
-import type { UserPreferences } from '@/types';
+import { GoogleCalendarSettings } from '@/components/calendar/GoogleCalendarControls';
+import { AppInstallationCard } from '@/components/settings/AppInstallationCard';
+import { calendarColor, calendarColorOptions } from '@/components/settings/calendarColors';
+import { SettingsDataPanel } from '@/components/settings/SettingsDataPanel';
+import { SemesterCountdown } from '@/components/settings/SemesterCountdown';
+import type { AcademicTerm } from '@/components/settings/academicTerms';
+import type { CalendarEvent, UserPreferences } from '@/types';
+import '@/components/settings/settingsDetails.css';
 
-interface SettingsProps { preferences: UserPreferences; onPreferencesChange: (preferences: UserPreferences) => void; }
+interface SettingsProps {
+  preferences: UserPreferences;
+  onPreferencesChange: (preferences: UserPreferences) => void;
+  events: CalendarEvent[];
+  onSaveTerm: (term: AcademicTerm) => void;
+}
 
-export function SettingsModal({ preferences, onPreferencesChange }: SettingsProps) {
-  const { user, loading, authError, signInWithGoogle, signOut } = useAuth();
+export function SettingsModal({ preferences, onPreferencesChange, events, onSaveTerm }: SettingsProps) {
+  const { user, loading, authError, signInWithGoogle, signOut, requestSyncReview } = useAuth();
+  const [detail, setDetail] = useState<'colors' | 'privacy' | null>(null);
+  const colorsId = useId();
+  const privacyId = useId();
   const setPreference = <K extends keyof UserPreferences>(key: K, value: UserPreferences[K]) => onPreferencesChange({ ...preferences, [key]: value });
   const displayName = user?.user_metadata.full_name ?? user?.user_metadata.name ?? user?.email?.split('@')[0] ?? 'Estudiante';
   const avatarUrl = user?.user_metadata.avatar_url ?? user?.user_metadata.picture;
@@ -52,8 +68,32 @@ export function SettingsModal({ preferences, onPreferencesChange }: SettingsProp
           <div className="settings-card celebration-card"><div className="settings-card-heading"><div className="settings-heading-icon celebration-icon"><Sparkles size={17} /></div><div><h3>Modo Celebración</h3><p>Pequeños detalles cuando alcances un logro.</p></div><button className={`toggle ${preferences.celebration ? 'toggle-on' : ''}`} onClick={() => setPreference('celebration', !preferences.celebration)}><span /></button></div></div>
         </div>
         <aside className="settings-side">
-          <div className="year-card"><div className="year-card-top"><span>Año escolar</span><strong>2026</strong></div><div className="year-progress"><span style={{ width: '68%' }} /></div><p>Tu año va en un <b>68%</b>. Vas muy bien.</p><button>Ver años anteriores <ChevronRight size={14} /></button></div>
-          <div className="settings-links"><button><Contrast size={16} /><span>Colores del calendario</span><ChevronRight size={15} /></button><button><Cloud size={16} /><span>Cargar respaldo</span><ChevronRight size={15} /></button><button><ShieldCheck size={16} /><span>Privacidad y datos</span><ChevronRight size={15} /></button></div>
+          <GoogleCalendarSettings />
+          <SemesterCountdown events={events} onSave={onSaveTerm} />
+          <AppInstallationCard />
+          <div className="settings-links">
+            <button type="button" aria-expanded={detail === 'colors'} aria-controls={detail === 'colors' ? colorsId : undefined}
+              onClick={() => setDetail((current) => current === 'colors' ? null : 'colors')}><Contrast size={16} /><span>Colores del calendario</span><ChevronRight size={15} /></button>
+            {user && <>
+              <button type="button" onClick={() => requestSyncReview('cloud')}><Cloud size={16} /><span>Cargar datos de respaldo</span><ChevronRight size={15} /></button>
+              <button type="button" onClick={() => requestSyncReview('local')}><Cloud size={16} /><span>Sincronizar con la nube</span><ChevronRight size={15} /></button>
+            </>}
+            <button type="button" aria-expanded={detail === 'privacy'} aria-controls={detail === 'privacy' ? privacyId : undefined}
+              onClick={() => setDetail((current) => current === 'privacy' ? null : 'privacy')}><ShieldCheck size={16} /><span>Privacidad y datos</span><ChevronRight size={15} /></button>
+          </div>
+          {detail === 'colors' && <section id={colorsId} className="settings-detail-panel" aria-label="Colores del calendario">
+            <h3>Colores base del calendario</h3>
+            <p>Personaliza los cinco colores base de los eventos. Los colores adicionales conservan su tono.</p>
+            <div className="settings-calendar-swatches">
+              {calendarColorOptions.map(({ key, label, color }) => <label key={key}>{label}
+                <input type="color" value={calendarColor(preferences.calendarColors, key, color)}
+                  onChange={(event) => setPreference('calendarColors', { ...preferences.calendarColors, [key]: event.target.value })} />
+              </label>)}
+            </div>
+            {preferences.calendarColors && <button type="button" className="ghost-button"
+              onClick={() => setPreference('calendarColors', undefined)}>Restablecer colores</button>}
+          </section>}
+          {detail === 'privacy' && <SettingsDataPanel id={privacyId} />}
         </aside>
       </div>
     </section>

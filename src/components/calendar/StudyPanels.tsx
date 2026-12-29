@@ -1,11 +1,13 @@
 import { Check, Copy, Flame, Pencil, Plus, Trash2, Trophy, Users } from 'lucide-react';
 import { useId, useState } from 'react';
 import type { FormEvent } from 'react';
+import type { User } from '@supabase/supabase-js';
 import { useAuth } from '@/context/useAuth';
-import { minutes, studyProgress, weekdays } from './studyPlan';
+import { minutes, studyPriorities, studyProgress, weekdays } from './studyPlan';
 import type { FixedBlock, PlannedEvent, StudyTask } from './studyPlan';
 import type { StudyController } from './useStudy';
-import { useFriends } from './useFriends';
+import { progressAudiences, useFriends } from './useFriends';
+import type { ProgressAudience } from './useFriends';
 
 const dateFormatter = new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 'short' });
 
@@ -20,11 +22,32 @@ const formatDays = (days: number) => days === 1 ? '1 día' : days + ' días';
 export function StudyPriorities({ study }: { study: StudyController }) {
   const { settings, fixedBlocks } = study.state;
   const [range, setRange] = useState({ start: settings.start, end: settings.end });
-  const [priorityDraft, setPriorityDraft] = useState(settings.priorities);
+  const [priorityDraft, setPriorityDraft] = useState('');
+  const [editingPriority, setEditingPriority] = useState<string | null>(null);
+  const [priorityNotice, setPriorityNotice] = useState('');
   const [saved, setSaved] = useState('');
   const [block, setBlock] = useState<FixedBlock | null>(null);
   const [blockError, setBlockError] = useState('');
   const rangeNotice = useId();
+  const priorities = studyPriorities(settings.priorities);
+
+  function savePriority(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const title = priorityDraft.trim();
+    if (!title || title.includes(',')) {
+      setPriorityNotice('Ingresa un tema a la vez, sin comas.');
+      return;
+    }
+    if (priorities.some((priority) => priority !== editingPriority && priority.toLocaleLowerCase('es-CL') === title.toLocaleLowerCase('es-CL'))) {
+      setPriorityNotice('Ese tema ya está en tus prioridades.');
+      return;
+    }
+    const next = editingPriority ? priorities.map((priority) => priority === editingPriority ? title : priority) : [...priorities, title];
+    study.updateSettings({ priorities: next.join(', ') });
+    setPriorityDraft('');
+    setEditingPriority(null);
+    setPriorityNotice(editingPriority ? 'Prioridad actualizada.' : 'Prioridad agregada.');
+  }
 
   function savePreferences(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -32,7 +55,7 @@ export function StudyPriorities({ study }: { study: StudyController }) {
       setSaved('La hora de fin debe ser posterior a la de inicio.');
       return;
     }
-    study.updateSettings({ ...range, priorities: priorityDraft.trim() });
+    study.updateSettings(range);
     setSaved('Preferencias guardadas.');
   }
 
@@ -55,12 +78,35 @@ export function StudyPriorities({ study }: { study: StudyController }) {
 
   return (
     <div className="study-workspace study-panels">
-      <form className="study-card" onSubmit={savePreferences}>
+      <section className="study-card">
         <h2>Prioridades de estudio</h2>
-        <label>Temas prioritarios
-          <input value={priorityDraft} onChange={(event) => { setPriorityDraft(event.target.value); setSaved(''); }} placeholder="Ej. Cálculo, Física" />
-        </label>
-        <small>Sepáralos con comas. Las tareas pendientes se programan primero según su fecha límite.</small>
+        <small>Las tareas pendientes se programan primero según su fecha límite. Después se alternan estos temas.</small>
+        {!priorities.length && <p className="study-empty">Aún no hay prioridades.</p>}
+        <ul className="study-items">
+          {priorities.map((priority) => <li key={priority}>
+            <div><strong>{priority}</strong></div>
+            <button className="icon-button" type="button" aria-label={'Editar prioridad ' + priority}
+              onClick={() => { setEditingPriority(priority); setPriorityDraft(priority); setPriorityNotice(''); }}><Pencil size={15} /></button>
+            <button className="icon-button" type="button" aria-label={'Eliminar prioridad ' + priority} onClick={() => {
+              study.updateSettings({ priorities: priorities.filter((entry) => entry !== priority).join(', ') });
+              if (editingPriority === priority) { setEditingPriority(null); setPriorityDraft(''); }
+              setPriorityNotice('Prioridad eliminada.');
+            }}><Trash2 size={15} /></button>
+          </li>)}
+        </ul>
+        <form className="study-edit-form" onSubmit={savePriority}>
+          <label>{editingPriority ? 'Editar tema prioritario' : 'Nuevo tema prioritario'}
+            <input required value={priorityDraft} onChange={(event) => { setPriorityDraft(event.target.value); setPriorityNotice(''); }} placeholder="Ej. Cálculo" />
+          </label>
+          <div className="study-actions">
+            <button type="submit" className="primary-button">{editingPriority ? 'Guardar prioridad' : 'Agregar prioridad'}</button>
+            {editingPriority && <button type="button" className="ghost-button" onClick={() => {
+              setEditingPriority(null); setPriorityDraft(''); setPriorityNotice('');
+            }}>Cancelar</button>}
+            {priorityNotice && <small role="status">{priorityNotice}</small>}
+          </div>
+        </form>
+        <form className="study-edit-form" onSubmit={savePreferences}>
         <div className="study-form-row">
           <label>Estudiar desde<input type="time" required value={range.start} onChange={(event) => { setRange({ ...range, start: event.target.value }); setSaved(''); }} /></label>
           <label>Estudiar hasta<input type="time" required value={range.end} onChange={(event) => { setRange({ ...range, end: event.target.value }); setSaved(''); }} /></label>
@@ -69,6 +115,7 @@ export function StudyPriorities({ study }: { study: StudyController }) {
           <button type="submit" className="primary-button" aria-describedby={saved ? rangeNotice : undefined}>Guardar preferencias</button>
           {saved && <small id={rangeNotice} role="status">{saved}</small>}
         </div>
+        </form>
         <fieldset className="study-free-days">
           <legend>Días libres de estudio</legend>
           <div>
@@ -76,7 +123,7 @@ export function StudyPriorities({ study }: { study: StudyController }) {
               onClick={() => study.updateSettings({ freeDays: settings.freeDays.includes(index) ? settings.freeDays.filter((entry) => entry !== index) : [...settings.freeDays, index] })}>{day}</button>)}
           </div>
         </fieldset>
-      </form>
+      </section>
       <section className="study-card">
         <div className="study-panel-heading">
           <h2>Bloques fijos</h2>
@@ -221,11 +268,6 @@ function profileInitial(name: string | null) {
 
 export function StudyFriends() {
   const { user } = useAuth();
-  const social = useFriends(user);
-  const [friendCodeDraft, setFriendCodeDraft] = useState('');
-  const [copyError, setCopyError] = useState('');
-  const [copied, setCopied] = useState(false);
-
   if (!user) {
     return (
       <section className="study-workspace study-card study-friends">
@@ -234,6 +276,22 @@ export function StudyFriends() {
       </section>
     );
   }
+  return <SignedInFriends key={user.id} user={user} />;
+}
+
+const audienceLabels: Record<ProgressAudience, string> = {
+  private: 'Privado',
+  friends: 'Solo amigos',
+  followers: 'Amigos y seguidores',
+};
+
+function SignedInFriends({ user }: { user: User }) {
+  const social = useFriends(user);
+  const [friendCodeDraft, setFriendCodeDraft] = useState('');
+  const [copyError, setCopyError] = useState('');
+  const [copied, setCopied] = useState(false);
+  const sharingId = useId();
+  const actionDisabled = social.working || social.loading || !friendCodeDraft.trim();
 
   async function copyFriendCode() {
     if (!social.friendCode) return;
@@ -251,7 +309,7 @@ export function StudyFriends() {
     <div className="study-workspace study-friends">
       <section className="study-card">
         <div className="study-panel-heading"><h2><Users size={17} aria-hidden="true" /> Tu código de amigo</h2></div>
-        <p className="study-quiet">Compártelo para que otras personas puedan enviarte una solicitud.</p>
+        <p className="study-quiet">Compártelo para que puedan enviarte una solicitud o seguirte.</p>
         <div className="study-friend-code">
           <strong>{social.loading ? 'Cargando…' : social.friendCode || 'No disponible'}</strong>
           <button type="button" className="ghost-button" disabled={!social.friendCode || social.working}
@@ -264,17 +322,37 @@ export function StudyFriends() {
             if (added) setFriendCodeDraft('');
           });
         }}>
-          <label htmlFor="study-friend-code">Agregar amigo por código</label>
+          <label htmlFor="study-friend-code">Código de amigo</label>
           <div>
             <input id="study-friend-code" autoComplete="off" value={friendCodeDraft}
               onChange={(event) => setFriendCodeDraft(event.target.value)} placeholder="Ej. A1B2C3D4EF56" />
-            <button type="submit" className="primary-button" disabled={social.working || social.loading}>Enviar solicitud</button>
+            <button type="submit" className="primary-button" disabled={actionDisabled}>Enviar solicitud</button>
+            <button type="button" className="ghost-button" disabled={actionDisabled} onClick={() => {
+              void social.followByCode(friendCodeDraft).then((followed) => {
+                if (followed) setFriendCodeDraft('');
+              });
+            }}>Seguir</button>
           </div>
         </form>
       </section>
 
       {social.error && <p className="study-error" role="alert">{social.error}</p>}
       {social.notice && <p className="study-notice" role="status">{social.notice}</p>}
+      <section className="study-card">
+        <div className="study-panel-heading">
+          <h2>Privacidad del progreso</h2>
+          <button type="button" className="ghost-button" disabled={social.working || social.loading}
+            onClick={() => void social.refresh()}>Actualizar</button>
+        </div>
+        <label htmlFor={sharingId}>¿Quién puede ver tu racha y tus minutos de estudio?
+          <select id={sharingId} value={social.audience ?? ''} disabled={social.working || social.loading || social.audience === null}
+            onChange={(event) => void social.changeAudience(event.target.value as ProgressAudience)}>
+            {social.audience === null && <option value="">{social.loading ? 'Cargando…' : 'Preferencia no disponible'}</option>}
+            {progressAudiences.map((value) => <option key={value} value={value}>{audienceLabels[value]}</option>)}
+          </select>
+        </label>
+        <small>Tu progreso es privado por defecto. Las solicitudes pendientes no dan acceso al progreso.</small>
+      </section>
 
       <section className="study-card">
         <div className="study-panel-heading"><h2>Solicitudes recibidas</h2></div>
@@ -298,12 +376,31 @@ export function StudyFriends() {
       </section>
 
       <section className="study-card">
+        <div className="study-panel-heading"><h2>Tus amigos</h2></div>
+        {!social.loading && !social.friends.length && <p className="study-empty">Aún no tienes amistades aceptadas.</p>}
+        {!social.loading && social.friends.length > 0 && <ul className="study-items">
+          {social.friends.map(({ id, profile }) => {
+            const name = profile.display_name || 'Estudiante';
+            return <li key={id}>
+              {profile.avatar_url
+                ? <img className="study-friend-avatar" src={profile.avatar_url} alt="" referrerPolicy="no-referrer" />
+                : <span className="study-friend-avatar study-friend-avatar-fallback" aria-hidden="true">{profileInitial(profile.display_name)}</span>}
+              <div><strong>{name}</strong></div>
+              <button type="button" className="ghost-button" disabled={social.working}
+                onClick={() => {
+                  if (window.confirm('¿Eliminar tu amistad con ' + name + '?')) void social.endFriendship(id);
+                }}>Eliminar amistad</button>
+            </li>;
+          })}
+        </ul>}
+      </section>
+      <section className="study-card">
         <div className="study-panel-heading"><h2>Ranking semanal</h2></div>
-        <p className="study-quiet">Se comparte tu nombre, avatar, racha actual, mejor racha y tiempo estudiado esta semana.</p>
-        {social.loading ? <p className="study-empty" role="status">Cargando amigos…</p>
-          : !social.friends.length ? <p className="study-empty">Cuando aceptes una solicitud, tus amigos aparecerán aquí.</p>
+        <p className="study-quiet">Aquí aparecen las personas que comparten su progreso contigo.</p>
+        {social.loading ? <p className="study-empty" role="status">Cargando progreso compartido…</p>
+          : !social.progress.length ? <p className="study-empty">Por ahora no hay progreso compartido para mostrar.</p>
             : <ol className="study-items study-friend-ranking">
-              {social.friends.map((friend, index) => {
+              {social.progress.map((friend, index) => {
                 const name = friend.display_name || 'Estudiante';
                 return <li key={friend.id}>
                   <span className="study-friend-rank">{index + 1}</span>

@@ -1,15 +1,11 @@
-import { informativeNotes, mean, semesterBreakdown } from '@/lib/schoolGrades';
+import { informativeNotes, mean, roundSemesterGrade, semesterBreakdown } from '@/lib/schoolGrades';
 import type { SchoolYear, Semester, Subject } from '@/lib/schoolGrades';
-
-function roundInformative(grade: number | null): number | null {
-  return grade === null ? null : Math.round(grade * 10 + 1e-10) / 10;
-}
 
 export const formatInformative = (grade: number | null) => grade === null ? '—'
   : grade.toLocaleString('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 export function informativeAverage(grades: number[]) {
-  return roundInformative(mean(grades));
+  return roundSemesterGrade(mean(grades));
 }
 
 function roundedNotes(subject: Subject, semester: Semester, group: number): number[] {
@@ -26,7 +22,7 @@ export function informativeStudentAverage(subjects: Subject[], semester: Semeste
   const projected = subjects.map((subject) => ({ ...subject, [semester]: roundedNotes(subject, semester, group) }));
   const units = semesterBreakdown(projected, semester);
   const weight = units.reduce((sum, unit) => sum + unit.weight, 0);
-  return weight ? roundInformative(units.reduce((sum, unit) => sum + (roundInformative(unit.average) ?? 0) * unit.weight, 0) / weight) : null;
+  return weight ? roundSemesterGrade(units.reduce((sum, unit) => sum + unit.average * unit.weight, 0) / weight) : null;
 }
 
 export function informativeWidths(year: SchoolYear, semester: Semester) {

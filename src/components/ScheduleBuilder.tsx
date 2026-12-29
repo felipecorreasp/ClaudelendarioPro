@@ -2,48 +2,64 @@ import { CalendarPlus, ChevronLeft, ChevronRight, Plus, Search, Trash2, Upload }
 import { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { CourseReviewsLink } from '@/components/CourseReviewsLink';
+import { CourseAutocomplete } from '@/components/schedule/CourseAutocomplete';
 import { ScheduleTextImport } from '@/components/schedule/ScheduleTextImport';
+import { useLocalCourseCatalog } from '@/components/schedule/courseSuggestions';
+import type { LocalCourseCatalog } from '@/components/schedule/courseSuggestions';
+import { restoreSemesterFavorites, restoreSemesterPlan, semesterFavoritesKey, semesterPlanKey } from '@/components/schedule/semesterPlans';
+import type { Plan, SavedSchedule } from '@/components/schedule/semesterPlans';
 import { mergeTextSchedule } from '@/components/schedule/parseScheduleText';
 import { useAuth } from '@/context/useAuth';
-import { buscacursosApiUrl, canScheduleSection, fetchOfficialCourses, localBuscaCursosTerm, normalizeLookup, searchLocalCourses, toScheduleCourse } from '@/lib/buscacursos';
+import { buscacursosApiUrl, canScheduleSection, fetchOfficialCourses, hasLocalBuscaCursos, localBuscaCursosTerm, normalizeLookup, searchLocalCourses, toScheduleCourse } from '@/lib/buscacursos';
 import type { OfficialCourse } from '@/lib/buscacursos';
-import { activityTypes, defaultScheduleFilters, normalizeCourseCode, parseUcModules, scheduleCombinations, scheduleDateKey, scheduleEvents, ucDays, ucModules } from '@/lib/schedule';
+import { activityTypes, normalizeCourseCode, overlapActivities, parseUcModules, scheduleCombinations, scheduleDateKey, scheduleEvents, ucDays, ucModules } from '@/lib/schedule';
 import type { ScheduleCourse, ScheduleFilters, ScheduleMeeting, ScheduleOptions, ScheduleSection, SelectedSection } from '@/lib/schedule';
 import { mergeScheduleCourses, readScheduleFile } from '@/lib/scheduleImport';
-import { readStoredValue, writeStoredValue } from '@/lib/storage';
+import { writeStoredValue } from '@/lib/storage';
 import type { CalendarEvent, CurriculumCourse } from '@/types';
 
 export type SendSchedule = (events: CalendarEvent[], from: string, to: string) => void;
 
-interface Plan {
-  courses: ScheduleCourse[];
-  filters: ScheduleFilters;
-}
-
-const storageKey = 'claudelendario-schedule-builder';
-const savedKey = 'claudelendario-schedule-favorites';
-const startingPlan: Plan = { courses: [], filters: defaultScheduleFilters };
 const emptyMeeting: ScheduleMeeting = { type: 'Cátedra', modules: '', room: '' };
-interface SavedSchedule { id: string; name: string; selection: SelectedSection[] }
+const scheduleTerms = [
+  { id: '2026-3', label: '2026-3 · TAV' },
+  { id: '2026-2', label: '2026-2 · Segundo semestre' },
+  { id: '2026-1', label: '2026-1 · Primer semestre' },
+];
 
 function sectionDetails(section: ScheduleSection) {
-  const available = section.source?.available;
   return [section.professor || 'Profesor sin informar', section.campus || 'Campus sin informar',
-    available == null ? 'Vacantes sin informar' : `${available} vacantes (captura)`,
     section.needsScheduleReview && 'Horario incompleto'].filter(Boolean).join(' · ');
 }
 
-export function ScheduleBuilder({ curriculum, onSend }: {
+interface ScheduleBuilderProps {
   curriculum: CurriculumCourse[];
   onSend: SendSchedule;
+}
+
+export function ScheduleBuilder(props: ScheduleBuilderProps) {
+  const { user } = useAuth();
+  const [semester, setSemester] = useState(localBuscaCursosTerm);
+  const remoteAvailable = Boolean(user && buscacursosApiUrl);
+  const activeSemester = remoteAvailable || hasLocalBuscaCursos(semester) ? semester : localBuscaCursosTerm;
+  return <SemesterSchedule key={activeSemester} {...props} activeSemester={activeSemester}
+    onSemesterChange={setSemester} remoteAvailable={remoteAvailable} accountId={user?.id} />;
+}
+
+function SemesterSchedule({ curriculum, onSend, activeSemester, onSemesterChange, remoteAvailable, accountId }: ScheduleBuilderProps & {
+  activeSemester: string;
+  onSemesterChange: (semester: string) => void;
+  remoteAvailable: boolean;
+  accountId?: string;
 }) {
-  const [plan, setPlan] = useState(() => readStoredValue(storageKey, startingPlan));
+  const localCatalog = useLocalCourseCatalog(activeSemester);
+  const [plan, setPlan] = useState(() => restoreSemesterPlan(activeSemester));
   const [code, setCode] = useState('');
   const [courseError, setCourseError] = useState('');
   const [editor, setEditor] = useState<{ code: string; nrc?: string } | null>(null);
   const [position, setPosition] = useState(0);
   const [calculation, setCalculation] = useState<{ plan: Plan; options?: ScheduleOptions }>();
-  const [saved, setSaved] = useState(() => readStoredValue<SavedSchedule[]>(savedKey, []));
+  const [saved, setSaved] = useState(() => restoreSemesterFavorites(activeSemester));
   const [savedName, setSavedName] = useState('');
   const [openSaved, setOpenSaved] = useState('');
   const [compareSaved, setCompareSaved] = useState('');
@@ -52,9 +68,9 @@ export function ScheduleBuilder({ curriculum, onSend }: {
   const [storageError, setStorageError] = useState(false);
 
   useEffect(() => {
-    try { writeStoredValue(storageKey, plan); setStorageError(false); }
+    try { writeStoredValue(semesterPlanKey(activeSemester), plan); setStorageError(false); }
     catch { setStorageError(true); }
-  }, [plan]);
+  }, [activeSemester, plan]);
 
   const { courses, filters } = plan;
   useEffect(() => {
@@ -75,7 +91,6 @@ export function ScheduleBuilder({ curriculum, onSend }: {
   const activeCourse = courses.find((course) => course.code === editor?.code);
   const campuses = [...new Set(courses.flatMap((course) => course.sections.map((section) => section.campus)).filter(Boolean))].sort();
   const catalogByCode = new Map(curriculum.map((course) => [normalizeCourseCode(course.sigla), course]));
-  const courseCatalog = [...catalogByCode.values()];
   const credits = selection.reduce((total, { section }) => total + section.credits, 0);
 
   const updateCourses = (update: (courses: ScheduleCourse[]) => ScheduleCourse[]) => {
@@ -95,7 +110,7 @@ export function ScheduleBuilder({ curriculum, onSend }: {
 
   function saveFavorites(next: SavedSchedule[]) {
     try {
-      writeStoredValue(savedKey, next);
+      writeStoredValue(semesterFavoritesKey(activeSemester), next);
       setSaved(next);
       return true;
     } catch {
@@ -124,7 +139,7 @@ export function ScheduleBuilder({ curriculum, onSend }: {
     setImporting(true);
     setNotice(null);
     try {
-      const incoming = await readScheduleFile(file);
+      const incoming = await readScheduleFile(file, activeSemester);
       updateCourses((current) => mergeScheduleCourses(current, incoming));
       setEditor(null);
       setNotice({ text: incoming.length + ' ramo(s) importados.', error: false });
@@ -138,7 +153,7 @@ export function ScheduleBuilder({ curriculum, onSend }: {
   return (
     <div className="uc-schedule">
       <div className="page-heading uc-schedule-heading">
-        <div><h2>Generador de horarios</h2><p>Agrega las secciones disponibles y compara combinaciones para tu semana.</p></div>
+        <div><h2>Generador de horarios</h2><p>Plan de {activeSemester} · Los ramos y favoritos se guardan por semestre.</p></div>
         <label className="ghost-button uc-file-button"><Upload size={15} /> {importing ? 'Importando…' : 'Importar JSON o CSV'}
           <input type="file" accept=".json,.csv" disabled={importing} onChange={(event) => void importFile(event)} />
         </label>
@@ -153,7 +168,12 @@ export function ScheduleBuilder({ curriculum, onSend }: {
       }} />
       <div className="uc-schedule-layout">
         <div className="uc-schedule-config">
-          <BuscaCursosSearch courses={courses} onChoose={(course) => {
+          <BuscaCursosSearch courses={courses} activeSemester={activeSemester} onSemesterChange={onSemesterChange}
+            localCatalog={localCatalog} remoteAvailable={remoteAvailable} accountId={accountId} importing={importing} onChoose={(course) => {
+            if (course.sections.some(({ source }) => source?.semester !== activeSemester)) {
+              setNotice({ text: 'Las secciones deben pertenecer al semestre ' + activeSemester + '.', error: true });
+              return;
+            }
             updateCourses((current) => mergeScheduleCourses(current, [course]));
             setNotice({ text: `${course.code} · ${course.sections.length} secciones agregadas o actualizadas.`, error: false });
           }} />
@@ -164,19 +184,27 @@ export function ScheduleBuilder({ curriculum, onSend }: {
               const sigla = normalizeCourseCode(code);
               if (!/^[A-Z][A-Z0-9-]*$/.test(sigla)) { setCourseError('Ingresa una sigla válida, por ejemplo MAT1610.'); return; }
               if (courses.some((course) => course.code === sigla)) { setCourseError('Ese ramo ya está en tu horario.'); return; }
-              const course = courseCatalog.find((item) => normalizeCourseCode(item.sigla) === sigla);
-              updateCourses((current) => [...current, { code: sigla, name: course?.name ?? '', sections: [] }]);
-              setEditor({ code: sigla });
+              const localCourse = localCatalog.status === 'ready'
+                ? localCatalog.courses.find((entry) => normalizeCourseCode(entry.sigla) === sigla) : undefined;
+              const name = localCourse?.nombre || catalogByCode.get(sigla)?.name || '';
+              if (localCourse) {
+                updateCourses((current) => mergeScheduleCourses(current, [catalogScheduleCourse(localCourse)]));
+                setNotice({ text: `${sigla} · ${localCourse.secciones.length} secciones agregadas.`, error: false });
+              } else {
+                updateCourses((current) => [...current, { code: sigla, name, sections: [] }]);
+                setEditor({ code: sigla });
+              }
               setCode('');
               setCourseError('');
             }}>
-              <label>Sigla<input value={code} onChange={(event) => { setCode(event.target.value); setCourseError(''); }}
-                list="uc-schedule-curriculum" placeholder="MAT1610" required /></label>
-              <datalist id="uc-schedule-curriculum">{courseCatalog.map((course) => <option value={course.sigla} key={course.id}>{course.name}</option>)}</datalist>
+              <CourseAutocomplete label="Sigla" value={code} catalog={localCatalog} placeholder="MAT1610" required
+                onChange={(value) => { setCode(value); setCourseError(''); }}
+                onSelect={({ course }) => { setCode(course.sigla); setCourseError(''); }} />
               <button className="primary-button" type="submit"><Plus size={15} /> Agregar ramo</button>
             </form>
             {courseError && <p className="uc-inline-error" role="alert">{courseError}</p>}
             <p className="grade-sheet-help">Agrega a cada sección todos sus bloques obligatorios.</p>
+            <div className="uc-added-courses">
             {courses.map((course) => (
               <article className="uc-course" key={course.code}>
                 <header>
@@ -196,7 +224,7 @@ export function ScheduleBuilder({ curriculum, onSend }: {
                     </div>
                     <div className="uc-toggles uc-section-toggles">
                       <button type="button" aria-pressed={!section.excluded} aria-label={`Incluir NRC ${section.nrc}`}
-                        onClick={() => toggleSection(course, section, false)}>{section.excluded ? 'Excluida' : 'Incluida'}</button>
+                        onClick={() => toggleSection(course, section, false)}>{section.excluded ? 'No agregar' : 'Agregar'}</button>
                       <button type="button" aria-pressed={course.fixedNrc === section.nrc} aria-label={`Fijar NRC ${section.nrc}`}
                         onClick={() => toggleSection(course, section, true)}>{course.fixedNrc === section.nrc ? 'Fijada' : 'Fijar'}</button>
                     </div>
@@ -224,6 +252,7 @@ export function ScheduleBuilder({ curriculum, onSend }: {
                 ) : <button type="button" className="ghost-button uc-add-section" onClick={() => setEditor({ code: course.code })}><Plus size={14} /> Agregar sección</button>}
               </article>
             ))}
+            </div>
             <details className="school-calculation uc-import-example">
               <summary>Formato de importación</summary>
               <p>En CSV usa una fila por actividad y repite la sigla y el NRC. Si el NRC ya existe para ese ramo, se actualiza la sección.</p>
@@ -232,12 +261,31 @@ export function ScheduleBuilder({ curriculum, onSend }: {
               <pre>{JSON.stringify({ ramos: [{ sigla: 'MAT1610', secciones: [{ nrc: '12345', profesor: 'Ana Pérez', campus: 'San Joaquín', creditos: 10, horarios: [{ tipo: 'Cátedra', modulos: 'L-W-V:1', sala: 'A101' }] }] }] }, null, 2)}</pre>
             </details>
           </section>
+        </div>
 
           <section className="grades-card uc-card uc-filters">
             <h3>Restricciones</h3>
-            <label className="uc-check"><input type="checkbox" checked={filters.noOverlap} onChange={(event) => updateFilters({ noOverlap: event.target.checked })} /> Sin topes de horario</label>
+            <div className="uc-restriction-grid">
+            <fieldset><legend>Permitir topes entre</legend><div className="uc-toggles">
+              {overlapActivities.map((type) => <button type="button" key={type} aria-pressed={filters.allowedOverlaps.includes(type)}
+                onClick={() => updateFilters({ allowedOverlaps: filters.allowedOverlaps.includes(type)
+                  ? filters.allowedOverlaps.filter((activity) => activity !== type) : [...filters.allowedOverlaps, type] })}>{type === 'Taller' ? 'Talleres' : `${type}s`}</button>)}
+            </div>
+              <p className="grade-sheet-help">Para permitir un tope, activa el tipo de ambas actividades.</p>
+            </fieldset>
+            <div className="uc-filter-fields">
+              <label>Campus<select value={filters.campus} onChange={(event) => updateFilters({ campus: event.target.value })}>
+                <option value="">Todos</option>
+                {filters.campus && !campuses.includes(filters.campus) && <option>{filters.campus}</option>}
+                {campuses.map((campus) => <option key={campus}>{campus}</option>)}
+              </select></label>
+              <label>Profesor<input value={filters.professor} onChange={(event) => updateFilters({ professor: event.target.value })} placeholder="Buscar por nombre" /></label>
+              {filters.professor.trim() && <label>Buscar profesor en<select value={filters.professorCourse} onChange={(event) => updateFilters({ professorCourse: event.target.value })}>
+                <option value="">Todos los ramos</option>
+                {courses.map((course) => <option key={course.code} value={course.code}>{course.code}</option>)}
+              </select></label>}
+            </div>
             <label className="uc-check"><input type="checkbox" checked={filters.freeLunch} onChange={(event) => updateFilters({ freeLunch: event.target.checked })} /> Almuerzo libre · 13:30–14:50</label>
-            <label className="uc-check"><input type="checkbox" checked={Boolean(filters.availableOnly)} onChange={(event) => updateFilters({ availableOnly: event.target.checked })} /> Solo con vacantes</label>
             <fieldset><legend>Días libres</legend><div className="uc-toggles">
               {ucDays.map(({ code, name }) => <button type="button" key={code} aria-pressed={filters.freeDays.includes(code)}
                 onClick={() => updateFilters({ freeDays: filters.freeDays.includes(code)
@@ -251,20 +299,8 @@ export function ScheduleBuilder({ curriculum, onSend }: {
                 {code} <small>{start}</small>
               </button>)}
             </div></fieldset>
-            <div className="uc-filter-fields">
-              <label>Campus<select value={filters.campus} onChange={(event) => updateFilters({ campus: event.target.value })}>
-                <option value="">Todos</option>
-                {filters.campus && !campuses.includes(filters.campus) && <option>{filters.campus}</option>}
-                {campuses.map((campus) => <option key={campus}>{campus}</option>)}
-              </select></label>
-              <label>Profesor<input value={filters.professor} onChange={(event) => updateFilters({ professor: event.target.value })} placeholder="Buscar por nombre" /></label>
-              {filters.professor.trim() && <label>Buscar profesor en<select value={filters.professorCourse} onChange={(event) => updateFilters({ professorCourse: event.target.value })}>
-                <option value="">Todos los ramos</option>
-                {courses.map((course) => <option key={course.code} value={course.code}>{course.code}</option>)}
-              </select></label>}
             </div>
           </section>
-        </div>
 
         <section className="grades-card uc-card uc-results">
           <div className="uc-result-header">
@@ -286,7 +322,7 @@ export function ScheduleBuilder({ curriculum, onSend }: {
                 : !options ? 'No se pudieron calcular las combinaciones.'
                   : options.unavailable.length ? options.unavailable.map(({ code, reasons }) => `${code}: ${reasons.join(', ')}.`).join(' ')
                     : options.limit === 'work' ? 'Sin opciones en la parte explorada.'
-                      : 'Las secciones compatibles con los filtros tienen topes entre ramos.'}
+                      : 'Las secciones compatibles con los filtros tienen topes no permitidos entre ramos.'}
           </p>}
           <ScheduleWeek selection={selection} />
           {selection.length > 0 && <>
@@ -336,46 +372,64 @@ export function ScheduleBuilder({ curriculum, onSend }: {
   );
 }
 
-function BuscaCursosSearch({ courses, onChoose }: { courses: ScheduleCourse[]; onChoose: (course: ScheduleCourse) => void }) {
-  const { user } = useAuth();
-  const [semester, setSemester] = useState(localBuscaCursosTerm);
+function catalogScheduleCourse(course: OfficialCourse): ScheduleCourse {
+  return {
+    code: course.sigla, name: course.nombre,
+    sections: course.secciones.flatMap((section) => toScheduleCourse(course, section).sections),
+  };
+}
+
+function BuscaCursosSearch({ courses, activeSemester, onSemesterChange, localCatalog, remoteAvailable, accountId, importing, onChoose }: {
+  courses: ScheduleCourse[];
+  activeSemester: string;
+  onSemesterChange: (semester: string) => void;
+  localCatalog: LocalCourseCatalog;
+  remoteAvailable: boolean;
+  accountId?: string;
+  importing: boolean;
+  onChoose: (course: ScheduleCourse) => void;
+}) {
   const [code, setCode] = useState('');
   const [results, setResults] = useState<OfficialCourse[] | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [campus, setCampus] = useState('');
   const [professor, setProfessor] = useState('');
-  const [availableOnly, setAvailableOnly] = useState(false);
   const [completeOnly, setCompleteOnly] = useState(false);
-  const local = semester.trim() === localBuscaCursosTerm;
-  const searchable = local || Boolean(user && buscacursosApiUrl);
-  const sections = results?.flatMap((course) => course.secciones) ?? [];
+  const local = hasLocalBuscaCursos(activeSemester);
+  const activeResults = results?.filter((course) => course.semestre === activeSemester);
+  const sections = activeResults?.flatMap((course) => course.secciones) ?? [];
   const resultCampuses = [...new Set(sections.map(({ campus }) => campus).filter(Boolean))].sort();
   const professorQuery = normalizeLookup(professor);
-  const visibleByCourse = (results ?? []).map((course) => ({
+  const visibleByCourse = (activeResults ?? []).map((course) => ({
     course,
     visible: course.secciones.filter((section) =>
       (!campus || section.campus === campus) &&
       normalizeLookup(section.profesor).includes(professorQuery) &&
-      (!availableOnly || (section.vacantes.disponibles ?? 0) > 0) &&
       (!completeOnly || canScheduleSection(section))),
   })).filter(({ visible }) => visible.length);
   const visibleCount = visibleByCourse.reduce((total, { visible }) => total + visible.length, 0);
   const pending = useRef<{ controller?: AbortController }>({});
+  const lookupInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const request = pending.current;
     return () => request.controller?.abort();
-  }, [user?.id]);
+  }, [accountId]);
+
+  function changeCode(value: string) {
+    setCode(value);
+    setResults(null);
+    setError('');
+  }
 
   const search = async () => {
-    if (!searchable || loading) return;
+    if (loading) return;
     setResults(null);
     setError('');
     const sigla = normalizeCourseCode(code);
-    const term = semester.trim();
-    if (!local && (!/^[0-9]{4}-[123]$/.test(term) || !/^[A-Z][A-Z0-9-]{1,15}$/.test(sigla))) {
-      setError('Ingresa un semestre como 2027-1 y una sigla como IEE2103.');
+    if (!local && !/^[A-Z][A-Z0-9-]{1,15}$/.test(sigla)) {
+      setError('Ingresa una sigla como IEE2103 para consultar este semestre.');
       return;
     }
     const controller = new AbortController();
@@ -383,8 +437,8 @@ function BuscaCursosSearch({ courses, onChoose }: { courses: ScheduleCourse[]; o
     const timeout = window.setTimeout(() => controller.abort(new DOMException('Timeout', 'TimeoutError')), 16_000);
     setLoading(true);
     try {
-      const result = local ? await searchLocalCourses(code, controller.signal)
-        : [await fetchOfficialCourses(term, sigla, controller.signal)];
+      const result = local ? await searchLocalCourses(activeSemester, code, controller.signal)
+        : [await fetchOfficialCourses(activeSemester, sigla, controller.signal)];
       if (!controller.signal.aborted) {
         setCampus('');
         setResults(result);
@@ -405,26 +459,30 @@ function BuscaCursosSearch({ courses, onChoose }: { courses: ScheduleCourse[]; o
     <section className="grades-card uc-card uc-lookup">
       <h3>Oferta de BuscaCursos UC</h3>
       <form className="uc-lookup-form" aria-busy={loading} onSubmit={(event) => { event.preventDefault(); void search(); }}>
-        <label>Semestre<input value={semester} placeholder="2026-3" required disabled={loading}
-          onChange={(event) => { setSemester(event.target.value); setResults(null); setError(''); }} /></label>
-        <label>{local ? 'Sigla, nombre o NRC' : 'Sigla en BuscaCursos'}<input value={code} placeholder={local ? 'Todos los cursos si está vacío' : 'IEE2103'} list="uc-schedule-curriculum" required={!local} disabled={!searchable || loading}
-          onChange={(event) => { setCode(event.target.value); setResults(null); setError(''); }} /></label>
-        <button className="primary-button" type="submit" disabled={!searchable || loading}>
+        <fieldset className="uc-term-picker"><legend>Semestre</legend><div className="uc-toggles">
+          {scheduleTerms.map(({ id, label }) => <button key={id} type="button" aria-pressed={activeSemester === id}
+            disabled={loading || importing || (!hasLocalBuscaCursos(id) && !remoteAvailable)}
+            onClick={() => onSemesterChange(id)}>{label}</button>)}
+        </div></fieldset>
+        <CourseAutocomplete label={local ? 'Sigla, nombre o NRC' : 'Sigla en BuscaCursos'} value={code} inputRef={lookupInput}
+          placeholder={local ? 'Todos los cursos si está vacío' : 'IEE2103'} catalog={localCatalog} required={!local} disabled={loading}
+          onChange={changeCode} onSelect={({ course, section }) => changeCode(section?.nrc ?? course.sigla)} />
+        <button className="primary-button" type="submit" disabled={loading}>
           <Search size={15} aria-hidden="true" />{loading ? 'Buscando…' : local ? 'Buscar en catálogo local' : 'Buscar en BuscaCursos'}
         </button>
       </form>
-      {local && <p className="grade-sheet-help">2026 TAV presencial · vacantes según la captura del catálogo.</p>}
-      {!searchable && <p className="grade-sheet-help">En 2026-3 puedes usar el catálogo local. Para otros períodos puedes importar tus secciones.</p>}
+      {local && <p className="grade-sheet-help">{activeSemester === '2026-2'
+        ? 'Catálogo local consolidado por escuela. Las capturas de Casa Central e Ingeniería incluyen hasta 500 resultados cada una.'
+        : activeSemester === '2026-3' ? 'Catálogo presencial de 2026 TAV.' : 'Catálogo local de ' + activeSemester + '.'}</p>}
       {loading && <p className="uc-inline-status" role="status">Consultando la oferta de secciones…</p>}
       {error && <p className="uc-inline-error" role="alert">{error}</p>}
-      {results && <>
+      {activeResults && <>
         {sections.length > 0 && <div className="uc-lookup-form" role="group" aria-label="Filtros de secciones">
           <label>Campus<select value={campus} onChange={(event) => setCampus(event.target.value)}>
             <option value="">Todos</option>
             {resultCampuses.map((option) => <option key={option}>{option}</option>)}
           </select></label>
           <label>Profesor<input value={professor} onChange={(event) => setProfessor(event.target.value)} placeholder="Nombre del profesor" /></label>
-          <label><input type="checkbox" checked={availableOnly} onChange={(event) => setAvailableOnly(event.target.checked)} /> Solo con vacantes</label>
           <label><input type="checkbox" checked={completeOnly} onChange={(event) => setCompleteOnly(event.target.checked)} /> Horario completo</label>
         </div>}
         <p className="grade-sheet-help" role="status">{visibleCount} de {sections.length} secciones</p>
@@ -434,10 +492,7 @@ function BuscaCursosSearch({ courses, onChoose }: { courses: ScheduleCourse[]; o
             return <article className="uc-course" key={course.sigla}>
               <header>
                 <div><strong>{course.sigla} · {course.nombre}</strong><small>{visible.length} de {course.secciones.length} secciones</small></div>
-                <button type="button" className="ghost-button" onClick={() => onChoose({
-                  code: course.sigla, name: course.nombre,
-                  sections: course.secciones.flatMap((section) => toScheduleCourse(course, section).sections),
-                })}>Agregar curso completo</button>
+                <button type="button" className="ghost-button" onClick={() => onChoose(catalogScheduleCourse(course))}>Agregar curso completo</button>
               </header>
               {visible.map((section) => {
                 const courseWithSection = toScheduleCourse(course, section);
@@ -542,14 +597,19 @@ function ScheduleWeek({ selection }: { selection: SelectedSection[] }) {
       <tbody>{ucModules.map(({ code, start, end }) => (
         <tr className={code === 'ALM' ? 'uc-lunch' : ''} key={code}>
           <th scope="row"><strong>{start}</strong><small>{code === 'ALM' ? 'Almuerzo' : 'Módulo ' + code}</small></th>
-          {ucDays.map((day) => <td key={day.code}>
-            {cells.get(day.code + code)?.map((event, index) => (
-              <div className={'uc-week-event event-' + event.color} key={index} title={[event.course, event.type, event.room, event.details, start + '–' + end].filter(Boolean).join(' · ')}>
-                <strong>{event.course}</strong><small>{event.type}{event.room && ' · ' + event.room}</small>
-                <small className="uc-week-details">{event.details}</small>
-              </div>
-            ))}
-          </td>)}
+          {ucDays.map((day) => {
+            const events = cells.get(day.code + code) ?? [];
+            const overlap = events.length > 1;
+            return <td key={day.code} className={overlap ? 'uc-week-overlap' : undefined}>
+              {overlap && <small className="uc-overlap-label">Tope</small>}
+              {events.map((event, index) => (
+                <div className={'uc-week-event event-' + event.color} key={index} title={[event.course, event.type, event.room, event.details, start + '–' + end].filter(Boolean).join(' · ')}>
+                  <strong>{event.course}</strong><small>{event.type}{event.room && ' · ' + event.room}</small>
+                  <small className="uc-week-details">{event.details}</small>
+                </div>
+              ))}
+            </td>;
+          })}
         </tr>
       ))}</tbody>
     </table>

@@ -1,11 +1,25 @@
 import { normalizeUniversityGrade } from '@/lib/universityGrades';
-import type { CurriculumCourse, CurriculumStatus } from '@/types';
+import type { CurriculumBlock, CurriculumCourse, CurriculumStatus } from '@/types';
 
 export type CurriculumRecord = CurriculumCourse & { prerequisites?: string };
 export type ImportCourse = Pick<CurriculumCourse, 'semester' | 'sigla' | 'name' | 'credits' | 'status'> & {
   note?: string;
   prerequisites?: string;
+  block?: CurriculumBlock;
 };
+
+const curriculumBlocks = new Set(['common', 'major', 'minor', 'ofg', 'title', 'requirements']);
+
+export function parseCurriculumPdfRows(value: unknown): ImportCourse[] {
+  if (!Array.isArray(value) || !value.length || value.length > 400) throw new Error('La malla PDF no contiene un plan válido.');
+  const rows = parseCurriculumImport(JSON.stringify(value), 'json');
+  if (rows.issues.length) throw new Error(rows.issues[0].message);
+  return rows.rows.map(({ course }, index) => {
+    const block = value[index]?.bloque;
+    if (!curriculumBlocks.has(block)) throw new Error('La malla PDF contiene un bloque académico inválido.');
+    return { ...course, block };
+  });
+}
 
 export const separators = [
   { id: 'tab', value: '\t', label: 'Tabulación (Excel/Sheets)' },
@@ -183,6 +197,33 @@ export function planCurriculumImport<T extends ImportCourse>(courses: Curriculum
     const matches = existing.get(courseKey(course)) ?? [];
     return { course, previous: matches.length === 1 ? matches[0] : undefined, conflict: matches.length > 1 };
   });
+}
+
+export function planCurriculumPdf<T extends ImportCourse>(courses: CurriculumRecord[], rows: T[]) {
+  const exact = planCurriculumImport(courses, rows);
+  const used = new Set(exact.flatMap(({ previous }) => previous ? [previous.id] : []));
+  return exact.map((entry) => {
+    if (entry.previous || entry.conflict) return entry;
+    const matches = courses.filter((item) => item.sigla.trim().toUpperCase() === entry.course.sigla && !used.has(item.id));
+    if (matches.length !== 1) return { ...entry, conflict: matches.length > 1 };
+    used.add(matches[0].id);
+    return { ...entry, previous: matches[0] };
+  });
+}
+
+export function mergeCurriculumPdf(courses: CurriculumRecord[], rows: (ImportCourse & { id: string })[]): CurriculumRecord[] {
+  const plan = planCurriculumPdf(courses, rows);
+  if (plan.some(({ conflict }) => conflict)) return courses;
+  const matched = new Set(plan.flatMap(({ previous }) => previous ? [previous.id] : []));
+  return [
+    ...plan.map(({ course, previous }): CurriculumRecord => ({
+      ...previous, ...course, id: previous?.id ?? course.id, block: course.block ?? 'common', outsidePlan: false,
+      status: course.status === 'Cursado' || previous?.status === 'Cursado' ? 'Cursado' : previous?.status ?? course.status,
+      note: previous?.note ?? '',
+      prerequisites: course.prerequisites ?? previous?.prerequisites,
+    })),
+    ...courses.filter(({ id }) => !matched.has(id)).map((course) => ({ ...course, outsidePlan: true })),
+  ];
 }
 
 export function mergeCurriculumImport(courses: CurriculumRecord[], rows: (ImportCourse & { id: string })[]): CurriculumRecord[] {

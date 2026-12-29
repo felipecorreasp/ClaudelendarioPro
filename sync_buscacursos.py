@@ -1,4 +1,4 @@
-"""Generate the local UC TAV catalog, optionally audit or publish it in Supabase."""
+"""Generate a local presencial UC catalog from one or more saved HTML files."""
 import argparse
 from collections import Counter
 import json
@@ -14,34 +14,36 @@ from api.buscacursos import (
 
 load_dotenv(".env.local", override=False)
 
-PERIOD = "2026-3"
-DATASET = Path(__file__).resolve().parent / "src/data/buscacursos/2026-3.json"
+TAV_PERIOD = "2026-3"
+DATASETS = Path(__file__).resolve().parent / "src/data/buscacursos"
 
 
-def parse_catalog(path):
-    soup = BeautifulSoup(path.read_text(encoding="utf-8-sig"), "html.parser")
+def parse_catalog(path, period):
+    html = path.read_text(encoding="utf-8-sig")
+    if "\ufffd" in html:
+        raise ValueError(f"{path.name} contiene caracteres de reemplazo Unicode.")
+    soup = BeautifulSoup(html, "html.parser")
     term = soup.select_one('select[name="cxml_semestre"] option[selected]')
-    if not term or term.get("value") != PERIOD:
-        raise ValueError(f"El HTML debe corresponder a {PERIOD}.")
+    if not term or term.get("value") != period:
+        raise ValueError(f"{path.name} debe corresponder a {period}.")
     rows = soup.select(ROW_SELECTOR)
-    catalog = {}
+    if not rows:
+        raise ValueError(f"{path.name} no contiene filas de resultados.")
+    limit = re.search(r"primeros\s+(\d+)\s+resultados", soup.get_text(" ", strip=True), re.IGNORECASE)
+    if limit:
+        print(f"Aviso: {path.name} está limitado a los primeros {limit[1]} resultados de origen.")
+    sections = []
     for index, row in enumerate(rows, start=1):
         cells = direct_cells(row)
         get = lambda field: cell_text(cells, CURRENT_COLUMNS[field])
         sigla, nombre, nrc = get("sigla"), get("nombre"), get("nrc")
         if (len(cells) != 18 or not re.fullmatch(r"[0-9]+", nrc)
                 or not sigla or not nombre or label(cell_text(cells, 7)) != "presencial"
-                or f"semestre={PERIOD}&" not in cells[1].get("rel", "")):
-            raise ValueError(f"Fila {index} incompatible con la oferta presencial de {PERIOD}.")
+                or f"semestre={period}&" not in cells[1].get("rel", "")):
+            raise ValueError(f"{path.name}: fila {index} incompatible con la oferta presencial de {period}.")
         section = read_section(cells, CURRENT_COLUMNS)
-        record = {"sigla": sigla, "nombre": nombre, **section}
-        if nrc in catalog and catalog[nrc] != record:
-            raise ValueError(f"El NRC {nrc} aparece con datos contradictorios.")
-        catalog[nrc] = record
-    campuses = Counter(section["campus"] for section in catalog.values())
-    if not campuses["Villarrica"] or not rows or get("campus") != "Villarrica":
-        raise ValueError("El HTML debe incluir la última sección de Villarrica.")
-    return list(catalog.values()), len(rows), campuses
+        sections.append({"sigla": sigla, "nombre": nombre, **section})
+    return sections
 
 
 def sync_cloud(sections, publish, stale_nrcs):
@@ -58,7 +60,7 @@ def sync_cloud(sections, publish, stale_nrcs):
         ids = set()
         page_size = 500
         for start in range(0, 1_000_000, page_size):
-            page = (client.table("course_sections").select("nrc").eq("period", PERIOD)
+            page = (client.table("course_sections").select("nrc").eq("period", TAV_PERIOD)
                     .order("nrc").range(start, start + page_size - 1).execute().data)
             ids.update(str(row["nrc"]) for row in page)
             if len(page) < page_size:
@@ -67,7 +69,7 @@ def sync_cloud(sections, publish, stale_nrcs):
 
     remote = remote_nrcs()
     stale = remote - catalog_nrcs
-    print(f"Supabase: {len(remote)} NRC en {PERIOD}. Fuera del HTML: {', '.join(sorted(stale)) or 'ninguno'}.")
+    print(f"Supabase: {len(remote)} NRC en {TAV_PERIOD}. Fuera del HTML: {', '.join(sorted(stale)) or 'ninguno'}.")
     if not publish:
         return
     if stale_nrcs != stale:
@@ -89,7 +91,8 @@ def redact_secret_values(message):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("html", type=Path)
+    parser.add_argument("html", type=Path, nargs="+")
+    parser.add_argument("--period", choices=("2026-2", TAV_PERIOD), default=TAV_PERIOD)
     parser.add_argument("--check", action="store_true", help="Verifica el dataset sin reescribirlo.")
     cloud = parser.add_mutually_exclusive_group()
     cloud.add_argument("--audit-cloud", action="store_true")
@@ -98,16 +101,36 @@ def main():
     args = parser.parse_args()
     if args.remove_stale_nrc and not args.publish:
         parser.error("--remove-stale-nrc requiere --publish")
+    if args.period != TAV_PERIOD and (args.audit_cloud or args.publish):
+        parser.error("2026-2 solo se importa localmente.")
     try:
-        sections, count, campuses = parse_catalog(args.html)
-        serialized = json.dumps({"semestre": PERIOD, "secciones": sections}, ensure_ascii=False, separators=(",", ":")) + "\n"
+        unique = {}
+        count = 0
+        for path in args.html:
+            records = parse_catalog(path, args.period)
+            count += len(records)
+            for record in records:
+                nrc = record["nrc"]
+                if nrc in unique and unique[nrc] != record:
+                    raise ValueError(f"{path.name}: el NRC {nrc} aparece con datos contradictorios.")
+                unique[nrc] = record
+            print(f"{path.name}: {len(records)} filas.")
+        sections = list(unique.values())
+        campuses = Counter(section["campus"] for section in sections)
+        if args.period == TAV_PERIOD and sections[-1]["campus"] != "Villarrica":
+            raise ValueError("El catálogo TAV debe incluir la última sección de Villarrica.")
+        dataset = DATASETS / f"{args.period}.json"
+        serialized = json.dumps({"semestre": args.period, "secciones": sections}, ensure_ascii=False, separators=(",", ":")) + "\n"
         if args.check:
-            if DATASET.read_text(encoding="utf-8") != serialized:
+            if dataset.read_text(encoding="utf-8") != serialized:
                 raise ValueError("El dataset no coincide con el HTML.")
         else:
-            DATASET.parent.mkdir(parents=True, exist_ok=True)
-            DATASET.write_text(serialized, encoding="utf-8", newline="\n")
-        print(f"{PERIOD} Presencial · UTF-8 · {count} filas · {len(sections)} NRC únicos · {count - len(sections)} duplicados")
+            dataset.parent.mkdir(parents=True, exist_ok=True)
+            dataset.write_text(serialized, encoding="utf-8", newline="\n")
+        codes = len({section["sigla"] for section in sections})
+        incomplete = sum(section["horarioIncompleto"] for section in sections)
+        print(f"{args.period} Presencial · UTF-8 · {count} filas · {len(sections)} secciones · "
+              f"{codes} siglas · {count - len(sections)} NRC duplicados · {incomplete} horarios incompletos")
         for campus, total in sorted(campuses.items()):
             print(f"  {campus or 'Campus sin informar'}: {total}")
         if args.audit_cloud or args.publish:

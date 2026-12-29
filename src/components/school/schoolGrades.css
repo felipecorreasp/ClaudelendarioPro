@@ -84,3 +84,6 @@
   background: var(--school-average-background);
   font-weight: 700;
 }
+
+.school-recorded-help > summary { cursor: pointer; }
+.school-recorded-help > p { margin: 8px 0 0; color: var(--muted); font-size: 11px; }

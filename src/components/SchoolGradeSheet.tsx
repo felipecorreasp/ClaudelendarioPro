@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { GradeSheetCell } from '@/components/GradeSheetCell';
-import { editInformativeNotes, formatGrade, informativeLabel, informativeNotes, mean, periodAverage, schoolAreaKey, semesters } from '@/lib/schoolGrades';
+import { editInformativeNotes, formatGrade, formatSemesterGrade, informativeLabel, informativeNotes, mean, periodAverage, schoolAreaKey, semesterGrade, semesters } from '@/lib/schoolGrades';
 import type { Period, SchoolYear, Subject } from '@/lib/schoolGrades';
 import { normalizeUniversityGrade } from '@/lib/universityGrades';
 
@@ -34,7 +34,7 @@ function AnnualGradeCell({ grade, recorded, annual = false }: {
   annual?: boolean;
 }) {
   return <td className={annual ? 'grade-sheet-result' : undefined}>
-    {formatGrade(grade)}
+    {annual ? formatGrade(grade) : formatSemesterGrade(grade)}
     {recorded !== undefined && (grade === null || formatGrade(grade) !== formatGrade(recorded)) && (
       <small className="school-sheet-recorded">Registrado {formatGrade(recorded)}</small>
     )}
@@ -60,17 +60,22 @@ export function SchoolGradeSheet({ year, period, onChange, onSettings }: {
     return <div className="grade-sheet-scroll school-sheet-scroll"><table className="grade-sheet school-grade-sheet">
       <thead><tr><th scope="col">Asignatura</th><th scope="col">Primer semestre</th><th scope="col">Segundo semestre</th><th scope="col">Anual</th></tr></thead>
       {sections.map(({ area, rows }) => {
-        const grades = semesters.map((term) => mean(rows.flatMap(({ subject }) => subject[term])));
+        const grades = semesters.map((term) => semesterGrade(rows.flatMap(({ subject }) => subject[term])));
         return <tbody key={rows[0].index}>
           {area && <tr className="grade-area-row">
-            <th scope="row">{area}</th>{grades.map((grade, index) => <td key={index}>{formatGrade(grade)}</td>)}
+            <th scope="row">{area}</th>{grades.map((grade, index) => <td key={index}>{formatSemesterGrade(grade)}</td>)}
             <td>{formatGrade(mean(grades.filter((grade): grade is number => grade !== null)))}</td>
           </tr>}
           {rows.map(({ subject, index }) => {
-            const first = mean(subject.firstSemester);
-            const second = mean(subject.secondSemester);
+            const first = semesterGrade(subject.firstSemester);
+            const second = semesterGrade(subject.secondSemester);
             return <tr key={index}>
-              <th scope="row" className={area ? 'grade-area-child' : undefined}>{subject.name}</th>
+              <th scope="row" className={area ? 'grade-area-child' : undefined}>
+                <strong>{subject.name}</strong>
+                <div className="grade-sheet-row-actions"><button className="school-text-button" type="button" onClick={() => onSettings(index)}>
+                  {area ? 'Cambiar área' : 'Peso o área'}
+                </button></div>
+              </th>
               <AnnualGradeCell grade={first} recorded={subject.reportCard?.firstSemester} />
               <AnnualGradeCell grade={second} recorded={subject.reportCard?.secondSemester} />
               <AnnualGradeCell grade={mean([first, second].filter((grade): grade is number => grade !== null))} recorded={subject.reportCard?.annual} annual />
@@ -78,7 +83,7 @@ export function SchoolGradeSheet({ year, period, onChange, onSettings }: {
           })}
         </tbody>;
       })}
-      <tfoot><tr><td colSpan={4}>Cuando falta un semestre, se muestra la tendencia del semestre con notas.</td></tr></tfoot>
+      <tfoot><tr><td colSpan={4}>El anual promedia los semestres redondeados a un decimal. Si falta un semestre, se muestra la tendencia del que tiene notas.</td></tr></tfoot>
       {!sections.length && <tbody><tr><td colSpan={4}>Todavía no hay asignaturas en este nivel.</td></tr></tbody>}
     </table></div>;
   }
@@ -181,7 +186,7 @@ export function SchoolGradeSheet({ year, period, onChange, onSettings }: {
               {area && <tr className="grade-area-row">
                 <th scope="row">{area}</th>
                 {resultCells(members)}
-                <td className="grade-sheet-result">{formatGrade(mean(members.flatMap((subject) => subject[semester])))}</td>
+                <td className="grade-sheet-result">{formatSemesterGrade(semesterGrade(members.flatMap((subject) => subject[semester])))}</td>
               </tr>}
               {rows.map(({ subject, index }) => {
                 const row = visualPositions.get(index) ?? 0;
@@ -212,7 +217,7 @@ export function SchoolGradeSheet({ year, period, onChange, onSettings }: {
                       <td className="grade-sheet-result school-informative-end">{formatGrade(mean(notes.map(({ grade }) => grade)))}</td>
                     </Fragment>;
                   })}
-                  <td className="grade-sheet-result">{formatGrade(mean(subject[semester]))}</td>
+                  <td className="grade-sheet-result">{formatSemesterGrade(semesterGrade(subject[semester]))}</td>
                 </tr>;
               })}
             </tbody>;

@@ -1,13 +1,16 @@
 import { createContext } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
-import type { SyncStatus } from './useCloudSync';
+import type { SyncReview, SyncStatus } from './useCloudSync';
+import type { SyncChoice } from './syncDecision';
+import type { GoogleCalendarConnection } from './useGoogleCalendarConnection';
 
 export interface AuthContextValue {
   user: User | null;
   session: Session | null;
+  googleCalendar: GoogleCalendarConnection;
   loading: boolean;
   authError: string;
-  syncConflict: boolean;
+  syncReview: SyncReview | null;
   resolvingSync: boolean;
   syncInitializing: boolean;
   syncStatus: SyncStatus;
@@ -15,7 +18,9 @@ export interface AuthContextValue {
   retrySync: () => void;
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
-  resolveSyncConflict: (choice: 'cloud' | 'local') => Promise<void>;
+  requestSyncReview: (choice: SyncChoice) => void;
+  cancelSyncReview: () => void;
+  resolveSyncReview: (choice: SyncChoice) => Promise<void>;
   clearAuthError: () => void;
 }
 

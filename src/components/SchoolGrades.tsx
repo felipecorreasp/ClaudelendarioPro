@@ -8,7 +8,7 @@ import { courseTimetablesKey, initialSchoolSchedule, loadCourseTimetables, loadP
 import type { CourseTimetables } from '@/components/calendar/schoolTimetable';
 import { importedSchoolYears, legacySchoolSemesterTotals } from '@/data/mockData';
 import {
-  formatGrade, getNem, levels, mean, nemLevels, parseGrade, periodAverage, periodLabels,
+  formatGrade, formatSemesterGrade, getNem, levels, mean, nemLevels, parseGrade, periodAverage, periodLabels,
   recommendGradeRemovals, recordedOrCalculatedAverage, removableCount, semesterBreakdown, semesters,
   schoolAreaKey,
 } from '@/lib/schoolGrades';
@@ -321,6 +321,15 @@ export function SchoolGrades({ view, onViewChange }: {
               areas={subjects.flatMap((item) => item.area ? [item.area] : [])} onSave={(weight, area) => {
                 updateSubject(settings, (current) => ({ ...current, weight, area }));
                 setSettings(null);
+              }} onDelete={() => {
+                const subject = subjects[settings];
+                if (!window.confirm(`¿Eliminar «${subject.name}»? Se borrarán sus notas de ambos semestres y su historial de notas eliminadas.`)) return;
+                changeYear((current) => ({
+                  ...current,
+                  subjects: current.subjects.filter((_, index) => index !== settings),
+                  removedGrades: current.removedGrades?.filter((item) => schoolAreaKey(item.subject) !== schoolAreaKey(subject.name)),
+                }));
+                setSettings(null);
               }} onClose={() => setSettings(null)} />}
             {removals.length > 0 && (
               <details className="school-calculation">
@@ -334,16 +343,20 @@ export function SchoolGrades({ view, onViewChange }: {
             <details className="school-calculation">
               <summary><Calculator size={15} /> Ver cálculo</summary>
               <p>Las asignaturas independientes aportan según su peso. Todas las notas de un área se promedian juntas y el área cuenta una vez, con peso 1.</p>
-              {period === 'annual' && <p>El promedio anual calculado da el mismo peso a los dos semestres.</p>}
+              <p>El promedio semestral de cada asignatura o área se redondea a un decimal a partir de sus notas.</p>
+              {period === 'annual' && <p>El promedio anual de una asignatura o área usa los dos semestres ya redondeados.</p>}
               {activeSemesters.map((semester) => {
                 const breakdown = semesterBreakdown(subjects, semester);
                 return <div key={semester}>
                   <strong>{periodLabels[semester]} · {formatGrade(periodAverage(subjects, semester))}</strong>
-                  {breakdown.length > 0 && <ul>{breakdown.map((unit, index) => <li key={index}>{unit.name} · {formatGrade(unit.average)} · peso {unit.weight.toLocaleString('es-CL')}</li>)}</ul>}
+                  {breakdown.length > 0 && <ul>{breakdown.map((unit, index) => <li key={index}>{unit.name} · {formatSemesterGrade(unit.average)} · peso {unit.weight.toLocaleString('es-CL')}</li>)}</ul>}
                 </div>;
               })}
             </details>
-            <div className="weight-note"><CircleHelp size={15} /> Usa «Peso o área» para agrupar asignaturas. Cada área aporta un único promedio semestral.</div>
+            <details className="school-recorded-help">
+              <summary className="weight-note"><CircleHelp size={15} aria-hidden="true" /> ¿Qué significa «Registrado»?</summary>
+              <p>Es el promedio oficial que ingresaste o importaste de tu boletín. El valor principal se calcula con las notas de la planilla. Para el NEM se usa el promedio anual registrado del curso cuando está disponible.</p>
+            </details>
           </div>
           </> : <p role="status">Todavía no hay cursos. Agrega uno para registrar tus notas.</p>}
         </>
@@ -400,13 +413,13 @@ function AddSubjectForm({ subjects, onSave }: { subjects: Subject[]; onSave: (na
   );
 }
 
-function SubjectSettings({ subject, areas, onSave, onClose }: {
-  subject: Subject; areas: string[]; onSave: (weight: number, area?: string) => void; onClose: () => void;
+function SubjectSettings({ subject, areas, onSave, onDelete, onClose }: {
+  subject: Subject; areas: string[]; onSave: (weight: number, area?: string) => void; onDelete: () => void; onClose: () => void;
 }) {
   const [area, setArea] = useState(subject.area ?? '');
   const [weight, setWeight] = useState(String(subject.weight));
   return (
-    <form className="school-inline-form" onSubmit={(event) => {
+    <form className="school-inline-form" aria-label={`Ajustes de ${subject.name}`} onSubmit={(event) => {
       event.preventDefault();
       onSave(area.trim() ? subject.weight : Number(weight), area.trim() || undefined);
     }}>
@@ -414,6 +427,8 @@ function SubjectSettings({ subject, areas, onSave, onClose }: {
       <label>Área agrupada<input list="school-area-options" autoFocus value={area} onChange={(event) => setArea(event.target.value)} placeholder="Sin área" /></label>
       <datalist id="school-area-options">{[...new Set(areas)].map((name) => <option key={name} value={name} />)}</datalist>
       <button className="primary-button" type="submit">Guardar</button>
+      {subject.area && <button className="ghost-button" type="button" onClick={() => onSave(subject.weight)}>Quitar del área</button>}
+      <button className="delete-button" type="button" onClick={onDelete}>Eliminar asignatura</button>
       <button className="ghost-button" type="button" onClick={onClose}>Cancelar</button>
     </form>
   );

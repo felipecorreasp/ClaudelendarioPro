@@ -78,6 +78,21 @@
 .curriculum-import-preview th { position: sticky; top: 0; background: var(--panel); }
 .curriculum-import-preview td:last-child { white-space: nowrap; }
 
+.curriculum-editable-preview { display: grid; gap: 12px; }
+.curriculum-editable-preview fieldset { min-width: 0; margin: 0; padding: 9px; border: 1px solid var(--line); border-radius: 7px; }
+.curriculum-editable-preview legend { padding-inline: 5px; font-weight: 650; }
+.curriculum-editable-preview label { display: grid; min-width: 0; gap: 3px; color: var(--muted); font-size: 11px; }
+.curriculum-editable-preview input { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 5px; padding: 5px; background: var(--surface); color: var(--text); }
+.curriculum-preview-semester { max-width: 155px; margin-bottom: 7px; }
+.curriculum-preview-row { display: grid; grid-template-columns: 75px minmax(120px, 1fr) 68px auto; align-items: end; gap: 7px; padding: 7px 0; border-top: 1px solid var(--line); }
+.curriculum-preview-row strong { align-self: center; }
+
+@media (max-width: 550px) {
+  .curriculum-preview-row { grid-template-columns: 1fr 72px; }
+  .curriculum-preview-row label:first-of-type { grid-column: 1 / -1; order: 1; }
+  .curriculum-preview-row button { justify-self: end; }
+}
+
 @media (max-width: 760px) {
   .curriculum-content .curriculum-topbar { flex-wrap: wrap; gap: 10px; }
   .curriculum-import-actions { justify-content: flex-start; }

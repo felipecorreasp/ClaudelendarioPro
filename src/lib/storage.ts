@@ -17,6 +17,7 @@ interface SyncMetadata {
   ownerId: string | null;
   linkedUsers: string[];
   linking: boolean;
+  lastSyncedAt?: string | null;
 }
 
 const emptyMetadata: SyncMetadata = { updated_at: null, ownerId: null, linkedUsers: [], linking: false };
@@ -135,8 +136,14 @@ export function sameAppState(first: AppSnapshot['state'], second: AppSnapshot['s
 }
 
 export function applyCloudSnapshot(snapshot: AppSnapshot) {
-  replaceAppValues(snapshot.state);
-  stampLocalSnapshot(snapshot.updated_at);
+  const previous = getLocalSnapshot();
+  try {
+    replaceAppValues(snapshot.state);
+    stampLocalSnapshot(snapshot.updated_at);
+  } catch (error) {
+    replaceAppValues(previous.state);
+    throw error;
+  }
 }
 
 export function setLinking(linking: boolean) {
@@ -155,9 +162,10 @@ export function clearAppStorage() {
   absentDefaults.clear();
 }
 
-export function markAccountLinked(userId: string) {
+export function markAccountLinked(userId: string, lastSyncedAt: string) {
   const { linkedUsers } = readSyncMetadata();
-  updateSyncMetadata({ ownerId: userId, linkedUsers: [...new Set([...linkedUsers, userId])], linking: false });
+  updateSyncMetadata({ ownerId: userId, linkedUsers: [...new Set([...linkedUsers, userId])], linking: false,
+    lastSyncedAt: new Date(lastSyncedAt).toISOString() });
 }
 
 export function selectLocalAccount(userId: string) {
@@ -170,7 +178,7 @@ export function selectLocalAccount(userId: string) {
       const key = localStorage.key(index);
       if (key?.startsWith(syncPrefix + 'account:')) localStorage.removeItem(key);
     }
-    updateSyncMetadata({ ownerId: userId, updated_at: null });
+    updateSyncMetadata({ ownerId: userId, updated_at: null, lastSyncedAt: null });
     return true;
   }
 

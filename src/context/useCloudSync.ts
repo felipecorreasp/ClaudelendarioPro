@@ -5,25 +5,35 @@ import {
   nextUpdatedAt, parseAppState, readSyncMetadata, sameAppState, selectLocalAccount, stampLocalSnapshot, updatedAtTime,
 } from '@/lib/storage';
 import type { AppSnapshot } from '@/lib/storage';
+import { chooseSyncDirection, sameSnapshot } from './syncDecision';
+import type { CloudSnapshot, SyncChoice } from './syncDecision';
 
 export type SyncStatus =
   | { kind: 'local' | 'saving' }
   | { kind: 'synced'; updatedAt: string }
   | { kind: 'error'; message: string };
 
-type ConflictChoice = 'cloud' | 'local';
-type CloudSnapshot = AppSnapshot & { updated_at: string };
+export interface SyncReview {
+  kind: 'conflict' | 'manual';
+  preferred?: SyncChoice;
+  localUpdatedAt: string | null;
+  cloudUpdatedAt: string | null;
+  version: number;
+}
+
+interface ReviewCopies { local: AppSnapshot; cloud: CloudSnapshot | null; view: SyncReview }
+type SyncOperation = { type: 'review' | 'confirm'; choice: SyncChoice };
 
 interface SyncView {
   userId: string | null;
   status: SyncStatus;
   initializing: boolean;
-  conflict: boolean;
+  review: SyncReview | null;
   resolving: boolean;
 }
 
 const initialView = (userId: string | null): SyncView => ({
-  userId, status: { kind: userId ? 'saving' : 'local' }, initializing: Boolean(userId), conflict: false, resolving: false,
+  userId, status: { kind: userId ? 'saving' : 'local' }, initializing: Boolean(userId), review: null, resolving: false,
 });
 const debounceMs = 1500;
 
@@ -41,7 +51,9 @@ export function useCloudSync(userId: string | null) {
   const actions = useRef<{
     retry: () => void;
     flush: () => Promise<boolean>;
-    resolve: (choice: ConflictChoice) => Promise<boolean>;
+    requestReview: (choice: SyncChoice) => void;
+    cancelReview: () => void;
+    resolve: (choice: SyncChoice) => Promise<boolean>;
   }>();
 
   useEffect(() => {
@@ -52,7 +64,9 @@ export function useCloudSync(userId: string | null) {
     const abort = new AbortController();
     let timer: ReturnType<typeof setTimeout> | undefined;
     let activeReconcile: Promise<boolean> | undefined;
-    let conflict = false;
+    let review: ReviewCopies | null = null;
+    let reviewVersion = 0;
+    let firstSync = true;
     let changed = false;
     let lastChange = 0;
 
@@ -88,20 +102,21 @@ export function useCloudSync(userId: string | null) {
       return Boolean(data?.length);
     }
 
-    function finish(snapshot: CloudSnapshot, fromCloud: boolean) {
+    function finish(snapshot: CloudSnapshot, fromCloud: boolean, previousLocal: AppSnapshot) {
       const local = getLocalSnapshot();
       if (fromCloud && !sameAppState(local.state, snapshot.state)) {
         applyCloudSnapshot(snapshot);
         setWorkspaceVersion((version) => version + 1);
-      } else if (fromCloud || (local.updated_at === snapshot.updated_at && sameAppState(local.state, snapshot.state))) {
+      } else if (fromCloud || sameSnapshot(local, previousLocal)) {
         stampLocalSnapshot(snapshot.updated_at);
       }
-      markAccountLinked(accountId);
-      conflict = false;
+      markAccountLinked(accountId, snapshot.updated_at);
+      firstSync = false;
+      review = null;
       const current = getLocalSnapshot();
       changed = current.updated_at !== new Date(snapshot.updated_at).toISOString() || !sameAppState(current.state, snapshot.state);
       publish({
-        initializing: false, conflict: false, resolving: false,
+        initializing: false, review: null, resolving: false,
         status: changed ? { kind: 'saving' } : { kind: 'synced', updatedAt: snapshot.updated_at },
       });
     }
@@ -111,11 +126,18 @@ export function useCloudSync(userId: string | null) {
       timer = setTimeout(() => { timer = undefined; void reconcile(); }, delay);
     }
 
-    async function runReconcile(choice?: ConflictChoice): Promise<boolean> {
-      if (abort.signal.aborted || (conflict && !choice)) return false;
+    function showReview(local: AppSnapshot, cloud: CloudSnapshot | null, kind: SyncReview['kind'], preferred?: SyncChoice) {
+      const view = { kind, preferred, localUpdatedAt: local.updated_at, cloudUpdatedAt: cloud?.updated_at ?? null, version: ++reviewVersion };
+      review = { local, cloud, view };
+      publish({ initializing: false, review: view, resolving: false });
+    }
+
+    async function runReconcile(operation?: SyncOperation): Promise<boolean> {
+      if (abort.signal.aborted || (review && operation?.type !== 'confirm') ||
+          (operation?.type === 'confirm' && !review)) return false;
       clearTimeout(timer);
       timer = undefined;
-      publish({ status: { kind: 'saving' }, resolving: Boolean(choice) });
+      publish({ status: { kind: 'saving' }, resolving: operation?.type === 'confirm' });
       let succeeded = false;
       try {
         if (selectLocalAccount(accountId)) setWorkspaceVersion((version) => version + 1);
@@ -123,31 +145,33 @@ export function useCloudSync(userId: string | null) {
           const cloud = await readCloud();
           if (abort.signal.aborted) return false;
           const local = getLocalSnapshot();
-          const { linkedUsers, linking } = readSyncMetadata();
-          const cloudHasData = cloud !== null && Object.keys(cloud.state).length > 0;
-          if (!choice && linking && !linkedUsers.includes(accountId) && cloudHasData &&
-              Object.keys(local.state).length > 0 && !sameAppState(local.state, cloud.state)) {
-            conflict = true;
-            publish({ initializing: false, conflict: true });
+          if (operation?.type === 'review') {
+            showReview(local, cloud, 'manual', operation.choice);
+            return false;
+          }
+          if (operation?.type === 'confirm' && review &&
+              (!sameSnapshot(local, review.local) || !sameSnapshot(cloud, review.cloud))) {
+            showReview(local, cloud, review.view.kind);
+            publish({ status: { kind: 'error', message: 'Una copia cambió. Revisa las versiones y confirma nuevamente.' } });
             return false;
           }
 
-          if (!choice && cloud && updatedAtTime(cloud.updated_at) >= updatedAtTime(local.updated_at) &&
-              (cloudHasData || local.updated_at !== null || Object.keys(local.state).length === 0)) {
-            finish(cloud, true);
-            succeeded = true;
-            return true;
+          const direction = operation?.choice ?? chooseSyncDirection(local, cloud, readSyncMetadata().lastSyncedAt);
+          const replacesExistingCopy = cloud && !sameAppState(local.state, cloud.state)
+            && Object.keys(direction === 'cloud' ? local.state : cloud.state).length > 0;
+          if (direction === 'review' || (!operation && firstSync && replacesExistingCopy)) {
+            showReview(local, cloud, 'conflict');
+            return false;
           }
-
-          if (choice === 'cloud' && !cloud) throw new Error('El respaldo en la nube ya no está disponible.');
-          const fromCloud = choice === 'cloud';
-          const updated_at = choice || local.updated_at === null
-            ? nextUpdatedAt(local.updated_at, cloud?.updated_at ?? null) : local.updated_at;
-          const snapshot = { state: fromCloud ? cloud?.state ?? {} : local.state, updated_at };
-          if (!fromCloud && updated_at !== local.updated_at) stampLocalSnapshot(updated_at);
-          if (!await saveCloud(snapshot, cloud)) continue;
-          if (abort.signal.aborted) return false;
-          finish(snapshot, fromCloud);
+          if (direction === 'cloud') {
+            if (!cloud) throw new Error('El respaldo en la nube ya no está disponible.');
+            finish(cloud, true, local);
+          } else {
+            const snapshot = { state: local.state, updated_at: nextUpdatedAt(local.updated_at, cloud?.updated_at ?? null) };
+            if (!await saveCloud(snapshot, cloud)) continue;
+            if (abort.signal.aborted) return false;
+            finish(snapshot, false, local);
+          }
           succeeded = true;
           return true;
         }
@@ -163,9 +187,9 @@ export function useCloudSync(userId: string | null) {
       }
     }
 
-    function reconcile(choice?: ConflictChoice): Promise<boolean> {
+    function reconcile(operation?: SyncOperation): Promise<boolean> {
       if (activeReconcile) return activeReconcile;
-      const pending = runReconcile(choice);
+      const pending = runReconcile(operation);
       activeReconcile = pending;
       const clearActive = () => {
         if (activeReconcile === pending) activeReconcile = undefined;
@@ -192,13 +216,25 @@ export function useCloudSync(userId: string | null) {
     const change = () => {
       changed = true;
       lastChange = Date.now();
-      if (conflict) return;
+      if (review) return;
       publish({ status: { kind: 'saving' } });
       schedule(debounceMs);
     };
     const onStorage = ({ key }: StorageEvent) => { if (isAppStorageKey(key)) change(); };
     const retry = () => { void reconcile(); };
-    actions.current = { retry, flush, resolve: reconcile };
+    const requestReview = (choice: SyncChoice) => {
+      const pending = activeReconcile;
+      if (pending) void pending.then(() => reconcile({ type: 'review', choice }));
+      else void reconcile({ type: 'review', choice });
+    };
+    const cancelReview = () => {
+      if (review?.view.kind !== 'manual' || activeReconcile) return;
+      const { local, cloud } = review;
+      review = null;
+      publish({ review: null, status: cloud && sameAppState(local.state, cloud.state)
+        ? { kind: 'synced', updatedAt: cloud.updated_at } : { kind: 'local' } });
+    };
+    actions.current = { retry, flush, requestReview, cancelReview, resolve: (choice) => reconcile({ type: 'confirm', choice }) };
     window.addEventListener(appStorageChange, change);
     window.addEventListener('storage', onStorage);
     window.addEventListener('online', retry);
@@ -218,6 +254,8 @@ export function useCloudSync(userId: string | null) {
     workspaceVersion,
     retry: () => actions.current?.retry(),
     flush: () => actions.current?.flush() ?? Promise.resolve(false),
-    resolve: async (choice: ConflictChoice) => { await actions.current?.resolve(choice); },
+    requestReview: (choice: SyncChoice) => actions.current?.requestReview(choice),
+    cancelReview: () => actions.current?.cancelReview(),
+    resolve: async (choice: SyncChoice) => { await actions.current?.resolve(choice); },
   };
 }

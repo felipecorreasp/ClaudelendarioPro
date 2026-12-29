@@ -143,6 +143,11 @@
 .calendar-task-list button { border: 0; background: transparent; color: var(--text); text-align: left; }
 .calendar-task-list small { color: var(--muted); }
 
+.calendar-google-controls { display: grid; justify-items: start; gap: 6px; margin-block: 8px; }
+.calendar-google-controls p, .calendar-google-controls small { margin: 0; font-size: 0.8rem; }
+.calendar-google-controls [role="alert"] { color: var(--danger, #b42318); }
+.calendar-google-dot { background: #8c58bf; }
+
 @media (max-width: 760px) {
   .calendar-page .calendar-heading { flex-wrap: wrap; gap: 10px; }
   .calendar-all-day-week { grid-template-columns: 38px repeat(7, minmax(0, 1fr)); min-width: 570px; }

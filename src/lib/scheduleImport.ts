@@ -13,11 +13,19 @@ function object(value: unknown): RecordData {
 const field = (entry: RecordData, ...names: string[]) => names.map((name) => entry[name]).find((value) => value != null && value !== '');
 const string = (value: unknown) => typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '';
 
-function flattenJson(value: unknown) {
-  const source = Array.isArray(value) ? value : field(object(value), 'ramos', 'courses');
+function requireSemester(entry: RecordData, expected: string) {
+  const declared = text(entry, 'semestre', 'semester', 'periodo', 'period');
+  if (declared && declared !== expected) throw new Error(`El archivo indica ${declared}. El horario abierto es de ${expected}.`);
+}
+
+function flattenJson(value: unknown, semester: string) {
+  const root = Array.isArray(value) ? null : object(value);
+  if (root) requireSemester(root, semester);
+  const source = root ? field(root, 'ramos', 'courses') : value;
   if (!Array.isArray(source)) throw new Error('El JSON debe contener una lista de ramos o filas en «ramos».');
   return source.flatMap((item) => {
     const course = object(item);
+    requireSemester(course, semester);
     const sections = field(course, 'secciones', 'sections');
     if (sections === undefined) return [course];
     if (!Array.isArray(sections) || !sections.length) throw new Error('Cada ramo importado debe tener al menos una sección.');
@@ -44,7 +52,7 @@ function optionalMetadata(existing: string, next: string, label: string, code: s
   return existing || next;
 }
 
-export async function readScheduleFile(file: File): Promise<ScheduleCourse[]> {
+export async function readScheduleFile(file: File, semester: string): Promise<ScheduleCourse[]> {
   if (!/\.(json|csv)$/i.test(file.name)) throw new Error('Elige un archivo JSON o CSV.');
   if (!file.size || file.size > 12 * 1024 * 1024) throw new Error('El archivo debe tener contenido y pesar hasta 12 MB.');
   let records: RecordData[];
@@ -52,7 +60,7 @@ export async function readScheduleFile(file: File): Promise<ScheduleCourse[]> {
     let parsed: unknown;
     try { parsed = JSON.parse(await file.text()); }
     catch { throw new Error('El archivo no contiene un JSON válido.'); }
-    records = flattenJson(parsed);
+    records = flattenJson(parsed, semester);
   } else {
     const [sheet] = await readGradeWorkbook(file);
     const rows = sheet?.rows.filter((row) => row.some((cell) => cellText(cell))) ?? [];
@@ -66,6 +74,7 @@ export async function readScheduleFile(file: File): Promise<ScheduleCourse[]> {
   const creditsBySection = new Map<ScheduleSection, string>();
   for (const [index, entry] of records.entries()) {
     try {
+      requireSemester(entry, semester);
       const code = normalizeCourseCode(text(entry, 'sigla', 'codigo', 'code'));
       const nrc = text(entry, 'nrc');
       if (!/^[A-Z][A-Z0-9-]*$/.test(code) || !/^\d+$/.test(nrc)) throw new Error('Completa una sigla y un NRC numérico.');

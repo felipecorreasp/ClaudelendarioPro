@@ -1,0 +1,33 @@
+.uc-course-autocomplete { display: grid; position: relative; min-width: 0; gap: 4px; }
+.uc-add-course .uc-course-autocomplete { flex: 1 1 140px; }
+.uc-add-course .uc-course-autocomplete label { min-width: 0; }
+.uc-schedule .uc-course-autocomplete input { width: 100%; min-width: 0; }
+.uc-suggestion-popup {
+  position: absolute;
+  z-index: 5;
+  inset: calc(100% + 4px) auto auto 0;
+  width: max(100%, min(320px, calc(100vw - 100px)));
+  max-height: 245px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
+}
+.uc-suggestion-popup ul { margin: 0; padding: 0; list-style: none; }
+.uc-suggestion-popup li {
+  display: grid;
+  grid-template-columns: minmax(0, 5.5em) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 9px;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.uc-suggestion-popup li:hover, .uc-suggestion-popup li[aria-selected='true'] { background: var(--soft); }
+.uc-suggestion-popup small, .uc-suggestion-popup p { color: var(--muted); font-size: 11px; }
+.uc-suggestion-popup small { display: block; margin-top: 2px; }
+.uc-suggestion-popup p { margin: 0; padding: 9px; }

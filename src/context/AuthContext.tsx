@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { AuthContext } from '@/context/auth';
 import { useCloudSync } from '@/context/useCloudSync';
+import { useGoogleCalendarConnection } from '@/context/useGoogleCalendarConnection';
 import { supabase } from '@/lib/supabase';
 import { clearAppStorage, setLinking } from '@/lib/storage';
 
@@ -21,6 +22,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(Boolean(supabase));
   const [authError, setAuthError] = useState('');
   const sync = useCloudSync(session?.user.id ?? null);
+  const googleCalendar = useGoogleCalendarConnection(session);
 
   useEffect(() => {
     if (!supabase) return;
@@ -71,10 +73,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (supabase && session) {
       try {
         if (!await sync.flush()) {
-          reportError('Supabase sign-out sync flush', new Error('No se pudieron sincronizar los cambios pendientes antes de cerrar sesión.'));
+          setAuthError('Hay datos pendientes de sincronizar. La sesión sigue abierta para conservarlos en este navegador.');
+          return;
         }
       } catch (error: unknown) {
-        reportError('Supabase sign-out sync flush', error);
+        setAuthError(reportError('Supabase sign-out sync flush', error));
+        return;
       }
     }
     try {
@@ -83,22 +87,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (error) throw error;
       }
     } catch (error: unknown) {
-      reportError('Supabase sign-out', error);
-    } finally {
-      setSession(null);
-      setAuthError('');
-      clearAppStorage();
-      window.location.reload();
+      setAuthError(reportError('Supabase sign-out', error));
+      return;
     }
+    setSession(null);
+    setAuthError('');
+    clearAppStorage();
+    window.location.reload();
   };
 
   return (
     <AuthContext.Provider value={{
       user: session?.user ?? null,
       session,
+      googleCalendar,
       loading,
       authError,
-      syncConflict: sync.conflict,
+      syncReview: sync.review,
       resolvingSync: sync.resolving,
       syncInitializing: sync.initializing,
       syncStatus: sync.status,
@@ -106,7 +111,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       retrySync: sync.retry,
       signInWithGoogle,
       signOut,
-      resolveSyncConflict: sync.resolve,
+      requestSyncReview: sync.requestReview,
+      cancelSyncReview: sync.cancelReview,
+      resolveSyncReview: sync.resolve,
       clearAuthError: () => setAuthError(''),
     }}>
       {children}

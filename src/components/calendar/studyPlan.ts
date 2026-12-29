@@ -56,9 +56,37 @@ export interface StudyState {
   sessions: StudySession[];
   tiredDays: string[];
   timer: StudyTimer | null;
+  studyBlockOverrides?: Record<string, PlannedEvent | null>;
 }
 
 export type PlannedEvent = CalendarEvent & { kind: 'study' | 'fixed' };
+const automaticStudyId = /^study:\d{4}-\d{2}-\d{2}:\d{2}:\d{2}$/;
+
+export function removeAutomaticStudyEvents(events: CalendarEvent[]) {
+  return events.filter(({ id }) => !automaticStudyId.test(id));
+}
+
+export function cleanAutomaticStudyBlocks(state: StudyState): StudyState {
+  if (!state.studyBlockOverrides) return state;
+  const stored = Object.entries(state.studyBlockOverrides);
+  const manual = stored.filter(([id, block]) => block && !automaticStudyId.test(id) && !automaticStudyId.test(block.id));
+  return manual.length === stored.length ? state : { ...state, studyBlockOverrides: Object.fromEntries(manual) };
+}
+
+export function studyBlocksInRange(state: StudyState, firstDay: string, lastDay: string): PlannedEvent[] {
+  return Object.values(state.studyBlockOverrides ?? {})
+    .filter((block): block is PlannedEvent => Boolean(block && block.date >= firstDay && block.date <= lastDay))
+    .sort((first, second) => first.date.localeCompare(second.date) || first.start.localeCompare(second.start));
+}
+
+export function newStudyBlock(date: string, settings: StudySettings): PlannedEvent {
+  const start = minutes(settings.start);
+  const end = Math.min(start + 25, minutes(settings.end));
+  return {
+    id: 'study:manual:' + crypto.randomUUID(), date, title: '',
+    start: settings.start, end: timeAt(end), kind: 'study', category: 'Personal', color: 'mint',
+  };
+}
 
 export const initialStudyState: StudyState = {
   settings: {
@@ -99,6 +127,10 @@ export function upcomingAssessments(events: CalendarEvent[], today: string) {
     .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
 }
 
+export function studyPriorities(value: string) {
+  return [...new Set(value.split(',').map((title) => title.trim()).filter(Boolean))];
+}
+
 export function fixedEvents(day: Date, blocks: FixedBlock[]): PlannedEvent[] {
   const date = dateKey(day);
   const weekday = (day.getDay() + 6) % 7;
@@ -108,55 +140,9 @@ export function fixedEvents(day: Date, blocks: FixedBlock[]): PlannedEvent[] {
   }));
 }
 
-export function planWeek(date: Date, today: string, state: StudyState, existing: CalendarEvent[]): PlannedEvent[] {
-  const { settings, fixedBlocks, tasks, tiredDays } = state;
+export function planWeek(date: Date, state: StudyState): PlannedEvent[] {
   const monday = weekStart(date);
-  const start = minutes(settings.start);
-  const end = minutes(settings.end);
-  const pending = tasks.filter((task) => !task.done)
-    .sort((a, b) => a.due.localeCompare(b.due)).map((task) => ({ ...task, remaining: task.minutes }));
-  const assessments = upcomingAssessments(existing, dateKey(monday));
-  const priorities = settings.priorities.split(',').map((title) => title.trim()).filter(Boolean);
-  const output: PlannedEvent[] = [];
-  let taskIndex = 0;
-  let priorityIndex = 0;
-
-  for (let weekday = 0; weekday < 7; weekday++) {
-    const day = addDays(monday, weekday);
-    const key = dateKey(day);
-    const fixed = fixedEvents(day, fixedBlocks);
-    if (settings.freeDays.includes(weekday)) continue;
-    const blocks = [...existing.filter((event) => event.date === key), ...fixed]
-      .map((event) => ({ start: minutes(event.start), end: Math.max(minutes(event.start) + 1, minutes(event.end)) }))
-      .filter((event) => event.start < end && event.end > start).sort((a, b) => a.start - b.start);
-    let remaining = dailyMinutes[settings.intensity];
-    if (tiredDays.includes(key)) remaining = Math.ceil(remaining / 10) * 5;
-    const nextAssessment = assessments.find((item) => item.date >= key);
-    let cursor = start;
-
-    for (const busy of [...blocks, { start: end, end }]) {
-      const boundary = Math.min(busy.start, end);
-      while (remaining > 0 && boundary - cursor >= 5) {
-        const task = key >= today ? pending[taskIndex] : undefined;
-        const duration = Math.min(25, remaining, boundary - cursor, task?.remaining ?? Infinity);
-        const topic = task?.title ?? (priorities.length ? priorities[priorityIndex++ % priorities.length] : nextAssessment?.title);
-        const begins = timeAt(cursor);
-        output.push({
-          id: 'study:' + key + ':' + begins, date: key, title: topic ? 'Estudio · ' + topic : 'Bloque de estudio',
-          start: begins, end: timeAt(cursor + duration), kind: 'study', category: 'Personal', color: 'mint',
-        });
-        if (task) {
-          task.remaining -= duration;
-          if (task.remaining === 0) taskIndex++;
-        }
-        remaining -= duration;
-        cursor += duration + 5;
-      }
-      cursor = Math.max(cursor, busy.end);
-      if (!remaining || cursor >= end) break;
-    }
-  }
-  return output;
+  return studyBlocksInRange(state, dateKey(monday), dateKey(addDays(monday, 6)));
 }
 
 export function studyProgress(sessions: StudySession[], now: Date, plannedMinutes: number) {

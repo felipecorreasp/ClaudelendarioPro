@@ -435,8 +435,10 @@ button { cursor: pointer; }
 .uc-file-button { position: relative; flex: none; cursor: pointer; }
 .uc-file-button input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
 .uc-file-button:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
-.uc-schedule-layout { display: grid; grid-template-columns: minmax(245px, .84fr) minmax(0, 1.65fr); align-items: start; gap: 12px; }
-.uc-schedule-config { display: grid; gap: 12px; }
+.uc-schedule-layout { display: grid; gap: 12px; }
+.uc-schedule-config { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 12px; }
+.uc-schedule-config > * { min-width: 0; }
+.uc-added-courses { max-height: 350px; overflow: auto; }
 .uc-card { padding: 14px; }
 .uc-card h3 { margin: 0; font: 650 14px 'Space Grotesk', sans-serif; }
 .uc-add-course, .uc-form-buttons, .uc-export, .uc-result-header, .uc-option-nav {
@@ -446,8 +448,11 @@ button { cursor: pointer; }
 .uc-add-course label { flex: 1; min-width: 100px; }
 .uc-add-course button, .uc-form-buttons button, .uc-export button { flex: none; }
 .uc-lookup-form { display: grid; grid-template-columns: minmax(80px, .8fr) minmax(0, 1.2fr); gap: 6px 8px; margin-top: 9px; }
-.uc-lookup-form button { grid-column: 1 / -1; justify-self: start; }
+.uc-lookup form.uc-lookup-form { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+.uc-lookup-form > button { justify-self: start; }
 .uc-lookup-form button:disabled { opacity: .55; cursor: default; }
+.uc-term-picker { grid-column: 1 / -1; min-width: 0; }
+.uc-term-picker legend { color: var(--muted); font-size: 11px; margin-bottom: 4px; }
 .uc-lookup-results { max-height: 350px; overflow: auto; }
 .uc-lookup-results .uc-section-row { align-items: start; }
 .uc-schedule label:not(.uc-file-button):not(.uc-check) { display: grid; gap: 3px; color: var(--muted); font-size: 11px; }
@@ -473,6 +478,8 @@ button { cursor: pointer; }
 .uc-import-example pre { margin: 5px 0; max-height: 180px; overflow: auto; padding: 6px; background: var(--panel); font-size: 10px; }
 .uc-filters .uc-check { display: flex; gap: 7px; align-items: center; margin-top: 9px; font-size: 11px; }
 .uc-filters fieldset { margin-top: 10px; }
+.uc-restriction-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 16px; align-items: start; }
+.uc-restriction-grid .uc-check { grid-column: 1 / -1; }
 .uc-filters legend { color: var(--muted); font-size: 11px; margin-bottom: 4px; }
 .uc-toggles { display: flex; flex-wrap: wrap; gap: 4px; }
 .uc-toggles button { padding: 4px 6px; border: 1px solid var(--line); border-radius: 5px; font-size: 10px; }
@@ -496,6 +503,8 @@ button { cursor: pointer; }
 .uc-week-event + .uc-week-event { margin-top: 3px; }
 .uc-week-event small { display: block; font-size: 9px; }
 .uc-week-details { overflow-wrap: anywhere; margin-top: 2px; }
+.uc-week .uc-week-overlap { outline: 1px dashed var(--accent); outline-offset: -2px; }
+.uc-overlap-label { display: inline-block; margin: 1px 0 3px; color: var(--accent); font-weight: 650; }
 .uc-section-row > .uc-section-toggles { flex: 0 1 auto; min-width: min-content; }
 .uc-save-schedule, .uc-saved-schedules { margin-top: 12px; }
 .uc-saved-schedules h4 { margin: 10px 0 5px; }
@@ -516,8 +525,8 @@ button { cursor: pointer; }
 .semester-course-item { display: grid; gap: 4px; }
 .semester-course-item > a { justify-self: end; }
 
-@media (max-width: 1050px) {
-  .uc-schedule-layout { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 860px) {
+  .uc-schedule-config, .uc-restriction-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 760px) {

@@ -144,8 +144,9 @@
 .study-friend-code { justify-content: space-between; padding: 11px 0; }
 .study-friend-code > strong { font: 600 22px 'Space Grotesk', sans-serif; letter-spacing: .12em; overflow-wrap: anywhere; }
 .study-add-friend { display: grid; gap: 7px; margin-top: 8px; }
+.study-add-friend > div { flex-wrap: wrap; }
 .study-add-friend > label { font-weight: 600; }
-.study-add-friend input { flex: 1; width: 100%; text-transform: uppercase; }
+.study-add-friend input { flex: 1 1 140px; width: 100%; text-transform: uppercase; }
 .study-error { color: #b33e34; }
 .study-friend-avatar { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%; object-fit: cover; }
 .study-friend-avatar-fallback { display: grid; place-items: center; background: var(--soft); color: var(--muted); font-weight: 700; }
@@ -166,6 +167,7 @@
 }
 .study-dialog::backdrop { background: #15141680; }
 .study-dialog > small { display: block; margin-top: 13px; }
+.study-dialog > label { display: grid; gap: 4px; margin-top: 12px; }
 .study-countdown { margin: 16px 0; font: 600 clamp(33px, 10vw, 56px) 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 620px) {

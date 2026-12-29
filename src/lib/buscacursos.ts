@@ -28,20 +28,49 @@ export interface OfficialCourse {
   secciones: OfficialSection[];
 }
 
+type LocalCatalog = { secciones: (OfficialSection & Pick<OfficialCourse, 'sigla' | 'nombre'>)[] };
+const localCatalogs = import.meta.glob<LocalCatalog>('../data/buscacursos/*.json', { import: 'default' });
+const catalogPath = (semester: string) => `../data/buscacursos/${semester}.json`;
+
+export function hasLocalBuscaCursos(semester: string) {
+  return Object.prototype.hasOwnProperty.call(localCatalogs, catalogPath(semester));
+}
+
 export const normalizeLookup = (text: string) =>
   text.normalize('NFD').replace(/\p{Diacritic}/gu, '').trim().toLowerCase();
 
-export async function searchLocalCourses(query: string, signal: AbortSignal): Promise<OfficialCourse[]> {
-  const { default: catalog } = await import('@/data/buscacursos/2026-3.json');
-  signal.throwIfAborted();
-  const words = normalizeLookup(query).split(/\s+/).filter(Boolean);
+const loadedCatalogs = new Map<string, Promise<OfficialCourse[]>>();
+
+async function readLocalCourses(semester: string): Promise<OfficialCourse[]> {
+  const load = localCatalogs[catalogPath(semester)];
+  if (!load) throw new Error('Este semestre no tiene catálogo local.');
+  const catalog = await load();
   const courses = new Map<string, OfficialCourse>();
   for (const { sigla, nombre, ...section } of catalog.secciones) {
-    const course = courses.get(sigla) ?? { semestre: localBuscaCursosTerm, sigla, nombre, secciones: [] };
+    const course = courses.get(sigla) ?? { semestre: semester, sigla, nombre, secciones: [] };
     course.secciones.push(section);
     courses.set(sigla, course);
   }
-  return [...courses.values()].filter(({ sigla, nombre, secciones }) => {
+  return [...courses.values()];
+}
+
+export function loadLocalCourses(semester: string): Promise<OfficialCourse[]> {
+  let courses = loadedCatalogs.get(semester);
+  if (!courses) {
+    courses = readLocalCourses(semester).catch((error: unknown) => {
+      loadedCatalogs.delete(semester);
+      throw error;
+    });
+    loadedCatalogs.set(semester, courses);
+  }
+  return courses;
+}
+
+export async function searchLocalCourses(semester: string, query: string, signal: AbortSignal): Promise<OfficialCourse[]> {
+  const courses = await loadLocalCourses(semester);
+  signal.throwIfAborted();
+  const words = normalizeLookup(query).split(/\s+/).filter(Boolean);
+  return courses.filter(({ sigla, nombre, secciones }) => {
     const text = normalizeLookup([sigla, nombre].join(' '));
     return secciones.some(({ nrc }) => words.every((word) => text.includes(word) || nrc === word));
   });

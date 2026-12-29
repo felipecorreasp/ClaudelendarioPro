@@ -1,9 +1,9 @@
 import { Bell, Clock3, Play, Volume2, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import type { CalendarEvent } from '@/types';
-import { dailyMinutes, daysUntil, minutes, upcomingAssessments } from './studyPlan';
+import { dailyMinutes, daysUntil, minutes, studyPriorities, upcomingAssessments } from './studyPlan';
 import type { Intensity, PlannedEvent } from './studyPlan';
-import { secondsLeft } from './useStudy';
+import { freeStudyLabel, secondsLeft } from './useStudy';
 import type { StudyController } from './useStudy';
 
 export type CalendarTab = 'agenda' | 'priorities' | 'tasks';
@@ -18,6 +18,7 @@ export function StudyToolbar({ study, tab, onTab }: {
   study: StudyController; tab: CalendarTab; onTab: (tab: CalendarTab) => void;
 }) {
   const { settings, timer } = study.state;
+  const priorityCount = studyPriorities(settings.priorities).length;
   return (
     <div className="study-workspace">
       <div className="study-top">
@@ -50,7 +51,9 @@ export function StudyToolbar({ study, tab, onTab }: {
         <button className="icon-button" type="button" aria-label="Cerrar aviso" onClick={() => study.setNotice('')}><X size={15} /></button>
       </div>}
       <nav className="study-tabs" aria-label="Secciones de Calendario">
-        {tabs.map(({ key, label }) => <button type="button" key={key} aria-pressed={tab === key} onClick={() => onTab(key)}>{label}</button>)}
+        {tabs.map(({ key, label }) => <button type="button" key={key} aria-pressed={tab === key} onClick={() => onTab(key)}>
+          {key === 'priorities' && priorityCount ? label + ' (' + priorityCount + ')' : label}
+        </button>)}
       </nav>
     </div>
   );
@@ -86,7 +89,7 @@ export function StudyOverview({ study, plan, events, onSelect }: {
   );
 }
 
-export function StudyTimerDialog({ study }: { study: StudyController }) {
+export function StudyTimerDialog({ study, topics = [] }: { study: StudyController; topics?: string[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const node = dialog.current;
@@ -115,6 +118,11 @@ export function StudyTimerDialog({ study }: { study: StudyController }) {
           <button type="button" className="ghost-button" onClick={() => study.confirmSession(false)}>No, omitir</button>
         </div>
       </> : <>
+        {!isBreak && timer.startedAt === null && <label>¿Qué vas a estudiar?
+          <select value={timer.label} onChange={(event) => study.changeTimerTopic(event.target.value)}>
+            {[...new Set([freeStudyLabel, ...topics, timer.label])].map((topic) => <option key={topic}>{topic}</option>)}
+          </select>
+        </label>}
         <div className="study-countdown" role="timer" aria-label={isBreak ? 'Temporizador de descanso' : 'Temporizador de estudio'}>{display}</div>
         <div className="study-actions">
           <button type="button" className="primary-button" onClick={study.toggleTimer}>

@@ -1,6 +1,6 @@
 import { AlignLeft, Bell, CalendarDays, Clock3, MapPin, Repeat2, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
-import type { FormEvent } from 'react';
+import type { FormEvent, ReactNode } from 'react';
 import { calendarCategories, categoryColors, editEntry, eventColors, saveEntry, shiftDate } from './calendarEntries';
 import type { CalendarEntry, EntryDraft, Repeat } from './calendarEntries';
 import { daysUntil } from './studyPlan';
@@ -14,10 +14,13 @@ const reminders = [
   ['30', '30 minutos antes'], ['60', '1 hora antes'], ['1440', '1 día antes'],
 ];
 
-export function EventComposer({ entry, editing, readOnly, allDayDefault, onClose, onSave, onDelete }: {
+export function EventComposer({ entry, editing, readOnly, fromGoogle, busy, externalActions, allDayDefault, onClose, onSave, onDelete }: {
   entry: CalendarEntry;
   editing: boolean;
   readOnly: boolean;
+  fromGoogle?: boolean;
+  busy?: boolean;
+  externalActions?: ReactNode;
   allDayDefault: boolean;
   onClose: () => void;
   onSave: (entry: CalendarEntry) => void;
@@ -58,15 +61,20 @@ export function EventComposer({ entry, editing, readOnly, allDayDefault, onClose
   }
 
   return (
-    <dialog className="calendar-composer" ref={dialogRef} aria-labelledby={id + '-heading'} onCancel={onClose}>
+    <dialog className="calendar-composer" ref={dialogRef} aria-labelledby={id + '-heading'} onCancel={(event) => {
+      event.preventDefault();
+      if (!busy) onClose();
+    }}>
       <div className="calendar-composer-heading">
         <h2 id={id + '-heading'}>{readOnly ? entry.title : editing ? 'Editar en el calendario' : 'Crear en el calendario'}</h2>
-        <button className="icon-button" type="button" aria-label="Cerrar" onClick={onClose}><X size={18} /></button>
+        <button className="icon-button" type="button" aria-label="Cerrar" disabled={busy} onClick={onClose}><X size={18} /></button>
       </div>
       {readOnly ? <div className="calendar-composer-body">
-        <p>{new Intl.DateTimeFormat('es-CL', { dateStyle: 'long' }).format(new Date(entry.date + 'T12:00:00'))} · {entry.start}–{entry.end}</p>
+        <p>{new Intl.DateTimeFormat('es-CL', { dateStyle: 'long' }).format(new Date(entry.date + 'T12:00:00'))} · {
+          entry.start === '00:00' && entry.end === '24:00' ? 'Todo el día' : entry.start + '–' + entry.end
+        }</p>
         {entry.location && <p>{entry.location}</p>}
-        <p>Horario del curso actual · Académico → Escolar → Horario escolar</p>
+        <p>{fromGoogle ? 'Google Calendar · Solo lectura' : 'Horario del curso actual · Académico → Escolar → Horario escolar'}</p>
       </div> : <form onSubmit={submit}>
         <div className="calendar-composer-body">
           <label className="calendar-composer-title">Título
@@ -166,14 +174,16 @@ export function EventComposer({ entry, editing, readOnly, allDayDefault, onClose
             </fieldset>
           </div>
           {error && <p className="calendar-form-error" role="alert">{error}</p>}
+          {externalActions}
         </div>
         <div className="calendar-composer-footer">
-          {editing && <button className="delete-button" type="button" onClick={() => {
+          {editing && <button className="delete-button" type="button" disabled={busy} onClick={() => {
             const label = entry.task ? 'la tarea' : entry.details?.recurrence.length ? 'toda la serie' : 'el evento';
-            if (window.confirm('¿Eliminar ' + label + '?')) onDelete();
+            const copy = entry.googleEventId ? ' También se eliminará su copia vinculada de Google Calendar.' : '';
+            if (window.confirm('¿Eliminar ' + label + '?' + copy)) onDelete();
           }}>Eliminar</button>}
-          <button className="ghost-button" type="button" onClick={onClose}>Cancelar</button>
-          <button className="primary-button" type="submit">{editing && !isTask && draft.repeat !== 'none' ? 'Guardar serie' : 'Guardar'}</button>
+          <button className="ghost-button" type="button" disabled={busy} onClick={onClose}>Cancelar</button>
+          <button className="primary-button" type="submit" disabled={busy}>{editing && !isTask && draft.repeat !== 'none' ? 'Guardar serie' : 'Guardar'}</button>
         </div>
       </form>}
     </dialog>

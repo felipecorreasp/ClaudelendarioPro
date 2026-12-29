@@ -12,6 +12,8 @@ export interface CalendarEvent {
   start: string;
   end: string;
   location?: string;
+  googleEventId?: string;
+  googleCalendarOwnerId?: string;
   category: 'Clases' | 'Evaluaciones' | 'Personal';
   color: 'blue' | 'coral' | 'yellow' | 'mint' | 'lavender';
 }
@@ -74,6 +76,7 @@ export interface CurriculumCourse {
   note: string;
   semester: string;
   block: CurriculumBlock;
+  outsidePlan?: boolean;
 }
 
 export interface UserPreferences {
@@ -81,4 +84,5 @@ export interface UserPreferences {
   palette: Palette;
   customAccent: string;
   celebration: boolean;
+  calendarColors?: Partial<Record<CalendarEvent['color'], string>>;
 }

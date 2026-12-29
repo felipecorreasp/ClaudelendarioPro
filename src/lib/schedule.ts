@@ -20,8 +20,10 @@ export const ucModules = [
 
 export type ScheduleDay = (typeof ucDays)[number]['code'];
 export type ScheduleModule = (typeof ucModules)[number]['code'];
-export const activityTypes = ['Cátedra', 'Ayudantía', 'Laboratorio', 'Taller', 'Otro'] as const;
+export const overlapActivities = ['Cátedra', 'Ayudantía', 'Laboratorio', 'Taller'] as const;
+export const activityTypes = [...overlapActivities, 'Otro'] as const;
 export type ScheduleActivity = (typeof activityTypes)[number];
+export type OverlapActivity = (typeof overlapActivities)[number];
 
 export interface ScheduleBlock {
   day: ScheduleDay;
@@ -54,19 +56,27 @@ export interface ScheduleCourse {
 }
 
 export interface ScheduleFilters {
-  noOverlap: boolean;
+  allowedOverlaps: OverlapActivity[];
   freeDays: ScheduleDay[];
   avoidedModules: ScheduleModule[];
   freeLunch: boolean;
   campus: string;
   professor: string;
   professorCourse: string;
-  availableOnly?: boolean;
 }
 
 export const defaultScheduleFilters: ScheduleFilters = {
-  noOverlap: true, freeDays: [], avoidedModules: [], freeLunch: true, campus: '', professor: '', professorCourse: '',
+  allowedOverlaps: [], freeDays: [], avoidedModules: [], freeLunch: true, campus: '', professor: '', professorCourse: '',
 };
+
+export function restoreScheduleFilters(saved: Partial<ScheduleFilters> & { noOverlap?: boolean }): ScheduleFilters {
+  const { campus, professor, professorCourse, freeDays, avoidedModules, freeLunch, allowedOverlaps, noOverlap } =
+    { ...defaultScheduleFilters, ...saved };
+  return {
+    campus, professor, professorCourse, freeDays, avoidedModules, freeLunch,
+    allowedOverlaps: saved.allowedOverlaps ?? (noOverlap === false ? [...overlapActivities] : allowedOverlaps),
+  };
+}
 
 const colors: CalendarEvent['color'][] = ['blue', 'mint', 'lavender', 'coral', 'yellow'];
 export const normalizeCourseCode = (code: string) => code.trim().toUpperCase();
@@ -116,6 +126,7 @@ export interface ScheduleOptions {
 }
 
 export async function scheduleCombinations(courses: ScheduleCourse[], filters: ScheduleFilters, signal: AbortSignal): Promise<ScheduleOptions> {
+  const allowedOverlaps = new Set<ScheduleActivity>(filters.allowedOverlaps);
   const unavailable: ScheduleOptions['unavailable'] = [];
   const selections: SelectedSection[][] = [];
   const choices = courses.map((course, index) => {
@@ -124,13 +135,14 @@ export async function scheduleCombinations(courses: ScheduleCourse[], filters: S
     const active = course.sections.filter((section) => !section.excluded && (!course.fixedNrc || section.nrc === course.fixedNrc));
     const allowed = active.flatMap((section) => {
       if (section.needsScheduleReview) return reject('horario incompleto');
-      if (filters.availableOnly && (section.source?.available ?? 0) <= 0) return reject('sin vacantes confirmadas');
       if (filters.campus && comparable(section.campus) !== comparable(filters.campus)) return reject('filtro de campus');
       if (filters.professor.trim() && (!filters.professorCourse || filters.professorCourse === course.code) &&
           !comparable(section.professor).includes(comparable(filters.professor))) return reject('filtro de profesor');
       let mask = 0n;
+      let requiredMask = 0n;
       const blocks: SelectedSection['blocks'] = [];
       for (const meeting of section.meetings) {
+        const required = !allowedOverlaps.has(meeting.type);
         const slots = parseUcModules(meeting.modules);
         if (!slots) return reject('horario incompleto');
         for (const slot of slots) {
@@ -138,14 +150,15 @@ export async function scheduleCombinations(courses: ScheduleCourse[], filters: S
           if (filters.avoidedModules.includes(slot.module)) return reject('módulos evitados');
           if (filters.freeLunch && slot.module === 'ALM') return reject('almuerzo libre');
           const bit = slotBit(slot);
-          if (filters.noOverlap && (mask & bit) !== 0n) return reject('tope dentro de la sección');
+          if (((required ? mask : requiredMask) & bit) !== 0n) return reject('tope no permitido dentro de la sección');
           mask |= bit;
+          if (required) requiredMask |= bit;
           blocks.push({ ...slot, type: meeting.type, room: meeting.room });
         }
       }
       if (!blocks.length) return reject('horario incompleto');
       const choice: SelectedSection = { course, section, color: colors[index % colors.length], blocks };
-      return [{ choice, index, mask: filters.noOverlap ? mask : 0n }];
+      return [{ choice, index, mask, requiredMask }];
     });
     if (!allowed.length) unavailable.push({
       code: course.code,
@@ -159,6 +172,7 @@ export async function scheduleCombinations(courses: ScheduleCourse[], filters: S
   choices.sort((left, right) => left.length - right.length);
   const path: typeof choices[number][number][] = [];
   const occupied = [0n];
+  const requiredOccupied = [0n];
   const positions = [0];
   let depth = 0;
   for (let step = 1; depth >= 0; step++) {
@@ -169,13 +183,14 @@ export async function scheduleCombinations(courses: ScheduleCourse[], filters: S
     }
     const candidate = choices[depth][positions[depth]++];
     if (!candidate) { depth--; continue; }
-    if ((occupied[depth] & candidate.mask) !== 0n) continue;
+    if (((occupied[depth] & candidate.requiredMask) | (requiredOccupied[depth] & candidate.mask)) !== 0n) continue;
     path[depth] = candidate;
     if (depth === choices.length - 1) {
       if (selections.length === scheduleOptionLimit) return { selections, unavailable, limit: 'options' };
       selections.push([...path].sort((left, right) => left.index - right.index).map(({ choice }) => choice));
     } else {
       occupied[depth + 1] = occupied[depth] | candidate.mask;
+      requiredOccupied[depth + 1] = requiredOccupied[depth] | candidate.requiredMask;
       positions[++depth] = 0;
     }
   }

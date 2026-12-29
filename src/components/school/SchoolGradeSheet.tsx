@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { GradeSheetCell } from '@/components/GradeSheetCell';
 import { SchoolGradeSheet as AnnualGradeSheet } from '@/components/SchoolGradeSheet';
-import { editInformativeNotes, formatGrade, informativeLabel, informativeNotes, mean, periodAverage, schoolAreaKey } from '@/lib/schoolGrades';
+import { editInformativeNotes, formatGrade, formatSemesterGrade, informativeLabel, informativeNotes, mean, periodAverage, schoolAreaKey, semesterGrade } from '@/lib/schoolGrades';
 import type { Period, SchoolYear, Subject } from '@/lib/schoolGrades';
 import { normalizeUniversityGrade } from '@/lib/universityGrades';
 import {
@@ -158,10 +158,12 @@ export function SchoolGradeSheet({ year, period, onChange, onSettings }: {
               {area && <tr className="grade-area-row">
                 <th scope="row">{area}</th>
                 {resultCells(members)}
-                <td className="grade-sheet-result">{formatGrade(mean(members.flatMap((subject) => subject[semester])))}</td>
+                <td className="grade-sheet-result">{formatSemesterGrade(semesterGrade(members.flatMap((subject) => subject[semester])))}</td>
               </tr>}
               {rows.map(({ subject, index }) => {
                 const row = visualPositions.get(index) ?? 0;
+                const calculated = semesterGrade(subject[semester]);
+                const recorded = subject.reportCard?.[semester];
                 return <tr key={index}>
                   <th scope="row" className={area ? 'grade-area-child' : undefined}>
                     <strong>{subject.name}</strong>
@@ -191,7 +193,10 @@ export function SchoolGradeSheet({ year, period, onChange, onSettings }: {
                         : formatInformative(informativeAverage(notes.map(({ grade }) => grade)))}</td>
                     </Fragment>;
                   })}
-                  <td className="grade-sheet-result">{formatGrade(mean(subject[semester]))}</td>
+                  <td className="grade-sheet-result">
+                    {formatSemesterGrade(calculated)}
+                    {recorded !== undefined && recorded !== calculated && <small className="school-sheet-recorded">Registrado {formatGrade(recorded)}</small>}
+                  </td>
                 </tr>;
               })}
             </tbody>;

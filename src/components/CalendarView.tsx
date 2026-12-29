@@ -1,11 +1,12 @@
 import { Bell, ChevronLeft, ChevronRight, CircleCheck, Download, MapPin, Plus, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, Dispatch, SetStateAction } from 'react';
 import { readStoredValue, writeStoredValue } from '@/lib/storage';
 import type { CalendarEvent, CalendarViewMode } from '@/types';
 import { HelpButton } from './help/HelpButton';
 import { StudyOverview, StudyTimerDialog, StudyToolbar } from './calendar/StudyControls';
 import type { CalendarTab } from './calendar/StudyControls';
+import { StudyBlockDialog } from './calendar/StudyBlockDialog';
 import { StudyPriorities, StudyTasks } from './calendar/StudyPanels';
 import { courseTimetablesKey, currentSchoolSchedule, schoolEvents } from './calendar/schoolTimetable';
 import { addDays, dateKey, fixedEvents, minutes, planWeek, weekStart } from './calendar/studyPlan';
@@ -16,12 +17,15 @@ import { calendarCategories as categories, categoryColors, displayEntries, entry
 import type { CalendarEntry, DisplayEntry } from './calendar/calendarEntries';
 import { buildCalendarFile, downloadCalendarFile } from './calendar/calendarExport';
 import { studyEntries } from './calendar/studyCalendar';
+import { GoogleCalendarConnectionControl } from './calendar/GoogleCalendarControls';
+import { googleDisplayEntries } from './calendar/googleCalendarDisplay';
+import { useGoogleCalendar } from './calendar/useGoogleCalendar';
 import './calendar/study.css';
 import './calendar/calendarEntries.css';
 
 interface CalendarViewProps {
   events: CalendarEvent[];
-  onEventsChange: (events: CalendarEvent[]) => void;
+  onEventsChange: Dispatch<SetStateAction<CalendarEvent[]>>;
   initialEvent?: Pick<CalendarEvent, 'date' | 'start'>;
 }
 
@@ -62,6 +66,7 @@ function occurrenceKey(event: DisplayEntry) {
 }
 
 function eventColorStyle(event: CalendarEntry): CSSProperties | undefined {
+  if (event.id.startsWith('google:')) return { '--calendar-entry-color': '#8c58bf' } as CSSProperties;
   return event.details || event.task ? { '--calendar-entry-color': entryColor(event).hex } as CSSProperties : undefined;
 }
 
@@ -95,6 +100,7 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
   const [date, setDate] = useState(() => initialEvent ? new Date(initialEvent.date + 'T12:00:00') : new Date());
   const [school, setSchool] = useState(currentSchoolSchedule);
   const [draft, setDraft] = useState<{ entry: CalendarEntry; allDayDefault: boolean } | null>(null);
+  const [studyBlock, setStudyBlock] = useState<PlannedEvent | null>(null);
   const [exportNotice, setExportNotice] = useState('');
   const [search, setSearch] = useState('');
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -124,6 +130,9 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
     return [...studyEntries(entries, weekDays), ...schoolEvents(school, weekDays)];
   }, [currentWeekKey, entries, school]);
   const study = useStudy(studyCalendarEvents);
+  const studyTopics = [...new Set([...entries.filter((entry) => !entry.task), ...studyCalendarEvents]
+    .filter((entry) => entry.category === 'Clases' || entry.category === 'Evaluaciones')
+    .map((entry) => entry.title.trim()).filter(Boolean))].sort((first, second) => first.localeCompare(second, 'es-CL'));
 
   const today = study.today;
   const selectedDate = dateKey(date);
@@ -137,6 +146,11 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
   const query = search.trim().toLocaleLowerCase('es-CL');
   const eventsByDate = new Map<string, DisplayEntry[]>();
   const displayedDays = view === 'month' ? monthDays(date) : view === 'day' ? [date] : days;
+  const firstDay = new Date(displayedDays[0]);
+  const afterLastDay = addDays(displayedDays[displayedDays.length - 1], 1);
+  firstDay.setHours(0, 0, 0, 0);
+  afterLastDay.setHours(0, 0, 0, 0);
+  const google = useGoogleCalendar(firstDay.toISOString(), afterLastDay.toISOString());
   const displayedKeys = new Set(displayedDays.map(dateKey));
   const addToDate = (event: DisplayEntry) => {
     if (![event.title, event.location, event.details?.description].some((text) => text?.toLocaleLowerCase('es-CL').includes(query))) return;
@@ -156,6 +170,11 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
     planned.set(event.id, event);
     addToDate(event);
   }
+  const linkedIds = new Set([...entries, ...Object.values(study.state.studyBlockOverrides ?? {})]
+    .flatMap((entry) => entry?.googleCalendarOwnerId === google.ownerId && entry?.googleEventId ? [entry.googleEventId] : []));
+  for (const event of googleDisplayEntries(google.listed.filter((event) => !linkedIds.has(event.recurringEventId ?? event.id)), displayedDays)) {
+    addToDate(event);
+  }
   for (const dayEvents of eventsByDate.values()) {
     dayEvents.sort((first, second) => Number(Boolean(second.allDay)) - Number(Boolean(first.allDay)) || first.start.localeCompare(second.start));
   }
@@ -167,13 +186,15 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
   });
 
   const selectEvent = (event: CalendarEvent) => {
+    google.clearMessage();
     const block = planned.get(event.id);
     if (block?.kind === 'fixed') setTab('priorities');
-    else if (block?.kind === 'study') study.openTimer(block.title, minutes(block.end) - minutes(block.start));
+    else if (block?.kind === 'study') setStudyBlock(block);
     else setDraft({ entry: entries.find((item) => item.id === event.id) ?? event, allDayDefault: false });
   };
 
   const openNewEvent: OpenSlot = (day, slotHour) => {
+    google.clearMessage();
     const hour = slotHour ?? 10;
     const category = categories.find((option) => !hiddenCategories.includes(option)) ?? 'Clases';
     setDraft({ allDayDefault: slotHour === undefined, entry: {
@@ -195,13 +216,27 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
   };
 
   const saveEvent = (event: CalendarEntry) => {
-    onEventsChange(existingEvent
-      ? events.map((item) => item.id === event.id ? event : item)
-      : [...events, event]);
+    onEventsChange((current) => existingEvent
+      ? current.map((item) => item.id === event.id
+        ? { ...event, googleEventId: item.googleEventId, googleCalendarOwnerId: item.googleCalendarOwnerId } : item)
+      : [...current, event]);
     setDate(new Date(event.date + 'T12:00:00'));
     setTab('agenda');
     setDraft(null);
   };
+
+  function googleActions(entry: CalendarEntry, onLink: Parameters<typeof google.exportEntry>[1]) {
+    return <div className="calendar-google-controls">
+      <button type="button" className="ghost-button" disabled={!google.connected || google.busy}
+        onClick={() => void google.exportEntry(entry, onLink)}>Exportar a Google Calendar</button>
+      <small>{entry.googleEventId
+        ? 'Vinculado. Exporta de nuevo para actualizar la copia con los cambios guardados.'
+        : 'Se exporta la versión guardada.'}</small>
+      {!google.connected && <GoogleCalendarConnectionControl />}
+      {google.busy && <p role="status">Procesando en Google Calendar…</p>}
+      {google.message && <p role={google.message.error ? 'alert' : 'status'}>{google.message.text}</p>}
+    </div>;
+  }
 
   return (
     <section className="page-section calendar-page">
@@ -283,7 +318,16 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
                   <span aria-hidden="true" className="filter-count">{events.filter((event) => event.category === category).length}</span>
                 </label>
               ))}
+              <label className={google.visible && google.connected ? 'filter-active' : ''}>
+                <input type="checkbox" checked={google.visible && google.connected} disabled={!google.connected}
+                  onChange={(event) => google.setVisible(event.target.checked)} />
+                <span aria-hidden="true" className="filter-dot calendar-google-dot" />
+                Mostrar mis eventos de Google Calendar
+              </label>
             </div>
+            {!google.connected && <GoogleCalendarConnectionControl />}
+            {google.loading && <p role="status">Cargando eventos de Google Calendar…</p>}
+            {google.listError && <p role="alert">{google.listError}</p>}
           </aside>
 
           <div className="calendar-board">
@@ -295,20 +339,50 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
         </div>
       </>}
 
-      {study.timerOpen && <StudyTimerDialog study={study} />}
+      {study.timerOpen && <StudyTimerDialog study={study} topics={studyTopics} />}
+      {studyBlock && <StudyBlockDialog key={studyBlock.id} block={studyBlock} busy={google.busy}
+        externalActions={googleActions(studyBlock, (link) => {
+          const linked = { ...studyBlock, ...link };
+          study.setState((current) => ({ ...current, studyBlockOverrides: { ...current.studyBlockOverrides, [linked.id]: linked } }));
+          setStudyBlock(linked);
+        })}
+        onClose={() => setStudyBlock(null)}
+        onStart={() => {
+          setStudyBlock(null);
+          study.openTimer(studyBlock.title, minutes(studyBlock.end) - minutes(studyBlock.start));
+        }}
+        onSave={(block) => {
+          study.setState((current) => ({ ...current, studyBlockOverrides: { ...current.studyBlockOverrides, [studyBlock.id]: {
+            ...block, googleEventId: studyBlock.googleEventId, googleCalendarOwnerId: studyBlock.googleCalendarOwnerId,
+          } } }));
+          setDate(new Date(block.date + 'T12:00:00'));
+          setStudyBlock(null);
+          study.setNotice('Bloque de estudio actualizado.');
+        }}
+        onDelete={() => void google.removeEntry(studyBlock, () => {
+          study.setState((current) => ({ ...current, studyBlockOverrides: { ...current.studyBlockOverrides, [studyBlock.id]: null } }));
+          setStudyBlock(null);
+          study.setNotice('Bloque de estudio eliminado.');
+        })} />}
       {draft && (
         <EventComposer
           key={draft.entry.id}
           entry={draft.entry}
-          readOnly={draft.entry.id.startsWith('school:')}
+          readOnly={draft.entry.id.startsWith('school:') || draft.entry.id.startsWith('google:')}
+          fromGoogle={draft.entry.id.startsWith('google:')}
+          busy={google.busy}
+          externalActions={existingEvent && googleActions(draft.entry, (link) => {
+            onEventsChange((current) => current.map((event) => event.id === draft.entry.id ? { ...event, ...link } : event));
+            setDraft((current) => current?.entry.id === draft.entry.id ? { ...current, entry: { ...current.entry, ...link } } : current);
+          })}
           editing={existingEvent}
           allDayDefault={draft.allDayDefault}
           onClose={() => setDraft(null)}
           onSave={saveEvent}
-          onDelete={() => {
-            onEventsChange(events.filter((event) => event.id !== draft.entry.id));
+          onDelete={() => void google.removeEntry(draft.entry, () => {
+            onEventsChange((current) => current.filter((event) => event.id !== draft.entry.id));
             setDraft(null);
-          }}
+          })}
         />
       )}
     </section>
@@ -505,6 +579,7 @@ function EventContent({ event, showTime }: { event: DisplayEntry; showTime?: boo
   return (
     <>
       <strong>{event.title}</strong>
+      {event.id.startsWith('google:') && <small>Google Calendar</small>}
       {showTime && <span>{event.start} – {event.end === '24:00' ? '00:00' : event.end}</span>}
       {event.location && <small><MapPin size={11} aria-hidden="true" /><span>{event.location}</span></small>}
     </>
