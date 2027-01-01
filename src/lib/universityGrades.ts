@@ -10,6 +10,15 @@ export function currentUniversitySemester(date = new Date()) {
   return `${date.getFullYear()}-${date.getMonth() < 6 ? '1' : '2'}`;
 }
 
+export function universitySemesterRange(admissionYear: number, projectionYear: number | undefined, savedTerms: string[], currentYear = new Date().getFullYear()) {
+  const savedYears = savedTerms.filter((term) => /^\d{4}-[12]$/.test(term)).map((term) => Number(term.slice(0, 4)));
+  const first = Math.min(admissionYear, ...savedYears);
+  const last = Math.min(9999, Math.max(admissionYear + 4, currentYear + 2, projectionYear ?? 0, ...savedYears));
+  const terms = Array.from({ length: last - first + 1 }, (_, index) => first + index)
+    .flatMap((year) => [`${year}-1`, `${year}-2`]);
+  return [...new Set([...terms, ...savedTerms])].sort();
+}
+
 export interface TrackedCourse extends UniversityCourse {
   id: string;
   semester: string;
@@ -122,10 +131,11 @@ export function courseProgress(course: UniversityCourseRow) {
   };
 }
 
-export function universityCourseRows(curriculum: CurriculumCourse[], tracked: TrackedCourse[]): UniversityCourseRow[] {
+export function universityCourseRows(curriculum: CurriculumCourse[], tracked: TrackedCourse[], excludedIds: readonly string[] = []): UniversityCourseRow[] {
   const trackedByRow = new Map(tracked.map((course) => [course.curriculumId, course]));
   const curriculumIds = new Set(curriculum.map((course) => course.id));
-  const linked = curriculum.map((row): UniversityCourseRow => {
+  const excluded = new Set(excludedIds);
+  const linked = curriculum.filter((row) => !excluded.has(row.id)).map((row): UniversityCourseRow => {
     const course = trackedByRow.get(row.id);
     return {
       ...course,

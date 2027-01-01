@@ -1,0 +1,177 @@
+/* Constrain panels inside tablets with the desktop navigation open. */
+@media (width < 1024px) {
+  .page-section :is(.grade-sheet-scroll, .curriculum-table-wrap, .semester-board, .cutoff-scroll) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+
+  .page-section :is(.grades-card, .paes-card, .uni-courses, .course-card, .settings-grid > *) {
+    min-inline-size: 0;
+  }
+
+  .page-section :is(input, select, textarea) { max-inline-size: 100%; }
+}
+
+@media (768px <= width < 1024px) {
+  .curriculum-content .curriculum-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .curriculum-content .curriculum-summary > div { min-inline-size: 0; overflow-wrap: anywhere; }
+  .app-shell:has(.sidebar-desktop:not(.sidebar-collapsed)) :is(.uc-schedule-config, .calendar-page .calendar-layout) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-shell:has(.sidebar-desktop:not(.sidebar-collapsed)) .calendar-page .calendar-filter-toggle { display: inline-flex; }
+  .app-shell:has(.sidebar-desktop:not(.sidebar-collapsed)) .calendar-page .calendar-mini-panel:not(.calendar-panel-open) { display: none; }
+  .app-shell:has(.sidebar-desktop:not(.sidebar-collapsed)) .calendar-page :is(.calendar-mini-panel, .calendar-board) {
+    border-right: 1px solid var(--line);
+    border-radius: var(--radius-card, 10px);
+  }
+  .calendar-page .calendar-week-timeline { overflow: auto; overscroll-behavior-inline: contain; }
+  .calendar-week-timeline :is(.week-header, .week-grid, .calendar-all-day-week) {
+    grid-template-columns: 58px repeat(7, minmax(84px, 1fr));
+    min-width: 646px;
+  }
+}
+
+@media (width < 768px) {
+  .app-main > .page-section { padding: 16px 12px 36px; }
+  .app-main > .page-section > .page-heading { gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .app-main .page-heading h1 { font-size: clamp(23px, 6vw, 28px); line-height: 1.15; }
+  .app-main .view-title { min-inline-size: 0; gap: 5px; }
+  .app-main .view-title > button { flex: none; }
+  .academic-content .academic-tabs { flex-wrap: wrap; gap: 7px 14px; margin-bottom: 12px; }
+  .academic-content .academic-tabs > button { padding-block: 7px; }
+  .academic-content .card-title-row { gap: 6px; flex-wrap: wrap; }
+  .academic-content .school-inline-form :is(label, input, select) { min-inline-size: 0; max-inline-size: 100%; }
+
+  /* Keep full-size cells in their own scroll region. */
+  .page-section .grade-sheet-scroll:focus-visible,
+  .page-section .curriculum-table-wrap:focus-visible,
+  .page-section .semester-board:focus-visible,
+  .page-section .cutoff-scroll:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+
+  .calendar-page .calendar-layout { grid-template-columns: minmax(0, 1fr); }
+  .calendar-page .month-view { padding: 8px; }
+  .calendar-page :is(.month-week-labels, .month-cells) { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .calendar-page .month-week-labels span { padding: 3px 1px; text-align: center; font-size: 11px; }
+  .calendar-page .month-cell { padding: 3px; min-height: 68px; }
+  .calendar-page .month-cell .month-event { display: grid; max-inline-size: 100%; padding-inline: 2px; }
+  .calendar-page .month-cell .month-event > small { display: none; }
+  .calendar-page .calendar-reminder { min-inline-size: 0; overflow-wrap: anywhere; }
+  .calendar-page .calendar-week-timeline { overscroll-behavior-inline: contain; }
+
+  .uni-academic-content .grade-import-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .uni-academic-content .grade-import-actions > small { grid-column: 1 / -1; }
+  .uni-academic-content .grade-import-actions > button {
+    justify-content: center;
+    min-inline-size: 0;
+    min-block-size: 36px;
+    padding: 5px 6px;
+    gap: 4px;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .uni-academic-content .grade-import-actions svg { flex: none; }
+  .uni-academic-content .uni-controls { flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .uni-academic-content .semester-tabs { width: 100%; overscroll-behavior-inline: contain; }
+  .uni-academic-content .semester-tabs > button { min-height: 36px; padding: 4px 6px; }
+  .uni-academic-content .uni-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 10px; }
+  .uni-academic-content .uni-summary > div { min-inline-size: 0; min-height: 0; padding: 10px; overflow-wrap: anywhere; }
+  .uni-academic-content .uni-summary .pga-highlight { grid-column: 1 / -1; }
+  .uni-course-card .course-header { flex-wrap: wrap; gap: 6px; }
+  .uni-course-card .course-title { flex: 1 1 11rem; min-inline-size: 0; overflow-wrap: anywhere; }
+  .uni-course-card .course-meta { flex-wrap: wrap; min-inline-size: 0; }
+
+  .curriculum-content :is(.curriculum-summary, .curriculum-category-progress) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .curriculum-content :is(.curriculum-summary > div, .category-progress-card) { min-inline-size: 0; overflow-wrap: anywhere; }
+  .curriculum-content :is(.curriculum-summary span, .category-progress-card > span) { font-size: 13px; line-height: 1.35; }
+  .curriculum-content .curriculum-summary > div > :is(span, small),
+  .curriculum-content .category-progress-card small { font-size: 12px; }
+  .curriculum-content .curriculum-table { min-width: 660px; }
+  .curriculum-content .course-editor {
+    inset: auto 10px calc(8px + var(--bottom-nav-space, 0px));
+    width: min(420px, calc(100% - 20px));
+    max-height: calc(100dvh - 65px);
+    margin-inline: auto;
+  }
+  .curriculum-content .add-course-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .curriculum-content .add-course-grid > label:nth-child(2) { grid-column: 1 / -1; }
+
+  .uc-schedule .uc-schedule-heading { gap: 7px; margin-bottom: 9px; flex-wrap: wrap; }
+  .uc-schedule .uc-card { padding: 10px; }
+  .uc-schedule .uc-lookup form.uc-lookup-form { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+  .uc-schedule .uc-lookup form.uc-lookup-form > .uc-course-autocomplete,
+  .uc-schedule .uc-lookup-form .uc-course-autocomplete input {
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+  .uc-schedule .uc-lookup-form .uc-course-autocomplete input { min-height: 42px; font-size: 16px; }
+  .uc-schedule .uc-course-autocomplete .uc-suggestion-popup { inline-size: 100%; }
+  .uc-schedule .uc-course-autocomplete :is(label, .uc-suggestion-popup li, .uc-suggestion-popup small) { font-size: 13px; line-height: 1.35; }
+  .uc-schedule .uc-lookup-form > button { min-height: 36px; }
+  .uc-schedule .uc-add-course > .uc-course-autocomplete { flex: 1 1 9rem; min-width: 0; }
+  .uc-schedule .uc-course > header, .uc-schedule .uc-section-row { flex-wrap: wrap; }
+  .uc-schedule .uc-course > header > div, .uc-schedule .uc-section-row > div { flex: 1 1 9rem; }
+  .uc-schedule .uc-course > header strong, .uc-schedule .uc-section-row strong { overflow-wrap: anywhere; }
+  .uc-schedule .uc-schedule-heading p,
+  .uc-schedule label:not(.uc-file-button):not(.uc-check) { font-size: 13px; line-height: 1.4; }
+  .uc-schedule :is(.uc-course > header small, .uc-section-row small, .uc-toggles small, .uc-selected-sections > span) {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .uc-schedule :is(.uc-week tbody th small, .uc-week-event small) { font-size: 11px; }
+  .uc-schedule .uc-export { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .uc-schedule .uc-export > :not(label) { grid-column: 1 / -1; justify-self: start; }
+
+  .paes-content .paes-grid { grid-template-columns: minmax(0, 1fr); }
+  .paes-content .cutoff-table { min-width: 470px; }
+  .paes-content .cutoff-row { grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); }
+  .paes-content .cutoff-row > :last-child { overflow-wrap: anywhere; }
+  .paes-content .cutoff-header span:last-of-type { display: block; }
+  .paes-content .paes-attempt-test { grid-template-columns: minmax(0, 1fr) minmax(65px, .65fr) minmax(65px, .65fr); gap: 5px; }
+
+  .study-progress .study-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .study-progress .study-metric { padding: 10px; overflow-wrap: anywhere; }
+  .study-progress .study-metric:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .study-friends .study-card { padding: 10px; }
+  .study-friends .study-panel-heading, .study-friends .study-friend-code { flex-wrap: wrap; }
+  .study-friends .study-items > li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 5px 7px; }
+  .study-friends .study-items > li > div { min-width: 0; }
+  .study-friends .study-items > li:not(:has(.study-friend-rank)) > div { grid-column: 2 / -1; }
+  .study-friends .study-items > li > button:first-of-type { grid-column: 2; justify-self: start; }
+  .study-friends .study-friend-hours { grid-column: 3; justify-self: start; text-align: left; }
+  .study-friends .study-friend-hours > small { display: inline; margin-inline-start: 4px; }
+  .study-friends .study-add-friend > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .study-friends .study-add-friend input { grid-column: 1 / -1; }
+  .study-friends .study-add-friend button { justify-content: center; }
+
+  .settings-page .settings-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .settings-page .settings-card { padding: 12px; }
+  .settings-page .profile-fields { grid-template-columns: minmax(0, 1fr); min-inline-size: 0; }
+  .settings-page .readonly-input { min-inline-size: 0; overflow-wrap: anywhere; }
+
+  .app-shell dialog:not(.mobile-nav-drawer), .sync-review-dialog {
+    max-inline-size: calc(100% - 16px);
+    max-block-size: calc(100dvh - 16px);
+  }
+  .app-shell dialog :is(fieldset, label, input, select, textarea) { min-inline-size: 0; max-inline-size: 100%; }
+  .app-shell :is(.calendar-composer-heading, .calendar-composer-footer, .tutorial-footer) { gap: 5px; }
+  .app-shell :is(.study-dialog, .composer-panel) { padding: 12px; }
+
+  .page-section :is(.grade-sheet-help, .course-meta, .settings-detail-panel p, .study-quiet, .calendar-filters label) {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+}

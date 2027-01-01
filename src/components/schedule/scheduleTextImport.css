@@ -9,17 +9,17 @@
   background: var(--panel);
   padding: 8px 10px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-detail);
 }
 .uc-text-import form label { display: grid; gap: 4px; font-size: 12px; }
 .uc-text-import textarea {
   width: 100%;
   min-width: 0;
   resize: vertical;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 8px 10px;
-  background: var(--panel);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-control);
+  padding: var(--control-padding);
+  background-color: var(--field-bg);
   color: var(--text);
   font: inherit;
 }

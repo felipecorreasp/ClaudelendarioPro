@@ -341,6 +341,33 @@
       "limiteOrigen": null
     },
     {
+      "archivo": "ICS.html",
+      "escuela": "Ingeniería",
+      "filas": 74,
+      "modalidades": {
+        "Presencial": 74
+      },
+      "limiteOrigen": null
+    },
+    {
+      "archivo": "ICT.html",
+      "escuela": "Ingeniería",
+      "filas": 24,
+      "modalidades": {
+        "Presencial": 24
+      },
+      "limiteOrigen": null
+    },
+    {
+      "archivo": "IEE.html",
+      "escuela": "Ingeniería",
+      "filas": 50,
+      "modalidades": {
+        "Presencial": 50
+      },
+      "limiteOrigen": null
+    },
+    {
       "archivo": "ing.html",
       "escuela": "Ingeniería",
       "filas": 500,
@@ -442,13 +469,13 @@
       "limiteOrigen": null
     }
   ],
-  "filasHTML": 6585,
-  "nrcUnicosHTML": 6585,
-  "duplicadosEntreHTML": 0,
+  "filasHTML": 6733,
+  "nrcUnicosHTML": 6613,
+  "duplicadosEntreHTML": 120,
   "nrcYaPresentesEnCatalogo": 0,
-  "nrcUnicosConsolidados": 6585,
-  "siglasUnicas": 3831,
-  "horariosIncompletos": 2118,
+  "nrcUnicosConsolidados": 6613,
+  "siglasUnicas": 3848,
+  "horariosIncompletos": 2123,
   "camposDistintosEntreCapturas": {},
   "origenPorNrc": {
     "33718": {
@@ -48037,6 +48064,1754 @@
         "Presencial"
       ]
     },
+    "22422": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14598": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14608": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "17539": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "20276": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "33187": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "17059": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "29484": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14618": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14622": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "29482": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "34939": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "35496": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14630": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "35079": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "22721": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "17058": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "34358": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "19170": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "29486": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "34709": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "16515": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "30537": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14634": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "32671": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "34357": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14639": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14638": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14637": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "22666": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "27453": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "30942": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14086": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14083": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "15142": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14666": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "16615": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "17365": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "35329": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "20538": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "22420": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "20545": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "21113": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "22421": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "28771": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "33240": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "33243": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "34367": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14142": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14138": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "28237": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14151": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14156": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14161": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "15218": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "34318": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14168": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14687": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "25983": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "29814": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14176": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "20046": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14185": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "32723": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "30941": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "30944": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "31142": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "32026": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "32033": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "32949": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "33133": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "32041": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "32042": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "32043": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICS.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "25241": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "33009": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14211": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14219": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14224": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14232": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "25242": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "25244": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "25245": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "25247": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "25248": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14241": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14704": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "30924": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "31148": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "31175": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "24128": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14252": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14256": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "34598": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "28195": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "33067": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "16558": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "20230": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "ICT.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "22376": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "31361": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14281": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "15143": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "18769": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "34464": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14311": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14314": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14317": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14327": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "32948": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14339": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "15875": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "15876": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14350": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14356": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "20822": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "33026": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14361": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14712": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14369": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "34866": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "20877": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "22090": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "20878": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "22377": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "22427": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "32830": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "30925": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "34475": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "21897": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "34478": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "33712": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "34487": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14394": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "32957": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "34488": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "33402": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "30914": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "33713": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14409": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "34490": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "34492": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "33401": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14715": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "31482": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "34919": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "34493": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "14719": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
+    "27336": {
+      "escuelas": [
+        "Ingeniería"
+      ],
+      "archivos": [
+        "IEE.html",
+        "ing.html"
+      ],
+      "modalidades": [
+        "Presencial"
+      ]
+    },
     "27401": {
       "escuelas": [
         "Ingeniería"
@@ -49467,809 +51242,6 @@
         "Presencial"
       ]
     },
-    "22422": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14598": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14608": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "17539": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "33187": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "17059": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "29484": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14618": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14622": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "29482": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "34939": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "35496": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "22721": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "34358": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "19170": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "29486": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "34709": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "16515": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "30537": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14634": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "32671": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "34357": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14639": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14638": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14637": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "22666": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "30942": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14083": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14666": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "16615": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "17365": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "35329": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "20538": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "22420": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "20545": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "21113": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "22421": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "33240": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "33243": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14142": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14138": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14151": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14156": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14161": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "15218": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "34318": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14687": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14176": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14185": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "32723": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "30941": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "31142": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "32033": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "32949": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "33133": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "32041": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "32042": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "32043": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "33009": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14219": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14224": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14232": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "25247": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14241": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14704": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "30924": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "31148": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "31175": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14252": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14256": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "33067": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "16558": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "20230": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
     "22447": {
       "escuelas": [
         "Ingeniería"
@@ -50568,523 +51540,6 @@
       ]
     },
     "27771": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "22376": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "31361": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14281": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "15143": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "18769": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "34464": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14311": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14314": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14317": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14327": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "32948": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14339": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "15875": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "15876": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14350": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14356": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "20822": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14361": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14712": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14369": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "34866": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "20877": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "22090": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "20878": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "22377": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "22427": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "32830": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "34475": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "21897": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "34478": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "33712": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "34487": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14394": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "32957": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "34488": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "33402": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "30914": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "33713": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14409": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "34490": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "34492": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14715": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "31482": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "34919": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "34493": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "14719": {
-      "escuelas": [
-        "Ingeniería"
-      ],
-      "archivos": [
-        "ing.html"
-      ],
-      "modalidades": [
-        "Presencial"
-      ]
-    },
-    "27336": {
       "escuelas": [
         "Ingeniería"
       ],

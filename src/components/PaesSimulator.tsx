@@ -421,7 +421,7 @@ export function PaesSimulator({ annualAverages }: { annualAverages: (number | nu
         </div>
         {scenarioLabel && <p className="paes-active-scenario">Escenario aplicado · {scenarioLabel}</p>}
         {filtered.length ? (
-          <div className="cutoff-table">
+          <div className="cutoff-scroll" role="region" aria-label="Puntajes de corte" tabIndex={0}><div className="cutoff-table">
             <div className="cutoff-row cutoff-header"><span>Universidad / carrera</span><span>Corte {year}</span><span>Tu puntaje</span><span>Diferencia</span></div>
             {filtered.map((item) => {
               const id = year === 2027 ? `${programId(item)}|2027` : programId(item);
@@ -523,7 +523,7 @@ export function PaesSimulator({ annualAverages }: { annualAverages: (number | nu
                         Total {formatGrade(total)} % {!complete ? '· Faltan porcentajes' : !validTotal && '· Debe sumar 100 %'}
                       </strong>
                       {customWeights[id]
-                        ? <button type="button" className="school-text-button" onClick={() => {
+                        ? <button type="button" className="school-text-button danger-button" onClick={() => {
                           setCustomWeights((current) => {
                             const next = { ...current };
                             delete next[id];
@@ -540,7 +540,7 @@ export function PaesSimulator({ annualAverages }: { annualAverages: (number | nu
                 </div>
               );
             })}
-          </div>
+          </div></div>
         ) : <div className="paes-career-empty" role="status">
           <Search size={20} aria-hidden="true" />
           <strong>{hasCareerFilters ? 'Sin resultados' : 'Busca una carrera'}</strong>

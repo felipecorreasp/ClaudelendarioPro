@@ -5,20 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Política de Privacidad de Claudelendario: cómo usamos y protegemos tus datos."
+      content="Política de Privacidad de Minerva: cómo usamos y protegemos tus datos."
     />
-    <meta name="theme-color" content="#f3f3f1" />
-    <title>Política de Privacidad · Claudelendario</title>
+    <meta name="theme-color" content="#3413b7" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-minerva.png" />
+    <title>Política de Privacidad · Minerva</title>
     <style>
       :root {
         color-scheme: light;
         font-family: "DM Sans", "Segoe UI", sans-serif;
         color: #242321;
-        background: #f3f3f1;
+        background: #f5f4fa;
         font-synthesis: none;
         text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased;
-        --accent: #e14a3b;
+        --accent: #3413b7;
         --muted: #777772;
         --line: #e5e5e1;
         --surface: #fff;
@@ -64,15 +65,9 @@
       }
 
       .brand-mark {
-        display: grid;
         width: 30px;
         height: 30px;
-        place-items: center;
-        border-radius: 10px;
-        background: var(--accent);
-        color: white;
-        font-size: 16px;
-        font-weight: 700;
+        object-fit: contain;
       }
 
       .back-link {
@@ -167,15 +162,15 @@
   <body>
     <div class="page">
       <header class="topbar">
-        <a class="brand" href="/" aria-label="Claudelendario, página principal">
-          <span class="brand-mark" aria-hidden="true">C</span>
-          Claudelendario
+        <a class="brand" href="/" aria-label="Minerva, página principal">
+          <img class="brand-mark" src="/icons/minerva-blue.png" width="30" height="30" alt="" />
+          Minerva
         </a>
         <a class="back-link" href="/">Volver al inicio</a>
       </header>
 
       <main>
-        <p class="eyebrow">Claudelendario</p>
+        <p class="eyebrow">Minerva</p>
         <h1>Política de Privacidad</h1>
         <p class="intro">
           Cuidamos tus datos y los usamos solo para que puedas organizar y respaldar tu vida académica.
@@ -184,29 +179,50 @@
         <section>
           <h2>Datos que recopilamos</h2>
           <p>
-            Cuando inicias sesión con Google, Supabase Auth nos proporciona tu nombre, correo electrónico e ID de usuario
-            para crear y mantener tu sesión.
+            Cuando inicias sesión con Google, usamos Supabase Auth para crear y mantener tu sesión. La app puede recibir
+            tu nombre, correo electrónico, foto de perfil e identificador de cuenta.
           </p>
         </section>
 
         <section>
-          <h2>Cómo los usamos</h2>
+          <h2>Dónde se guardan tus datos</h2>
           <p>
-            Usamos estos datos únicamente para autenticarte y para respaldar y sincronizar en Supabase tus propios datos
-            académicos, como calendario, notas, ensayos PAES y malla.
+            En modo Solo local, tus datos académicos se guardan en este navegador. Si usas el respaldo de cuenta, Minerva
+            guarda y sincroniza los datos de tu espacio en la tabla privada <code>user_app_state</code> de Supabase. El respaldo
+            puede incluir tu calendario, notas, ensayos PAES, malla y actividad de estudio.
           </p>
         </section>
 
         <section>
-          <h2>Aislamiento y seguridad</h2>
+          <h2>Google Calendar</h2>
           <p>
-            Cada usuario solo puede ver y editar sus propios datos. Supabase Row Level Security (RLS) aplica este
-            aislamiento en la base de datos. No vendemos ni compartimos tus datos con terceros.
+            Si conectas Google Calendar y autorizas el acceso a eventos, Minerva puede leer los eventos de tu calendario principal
+            para mostrarlos en la app. Cuando exportas un evento, se envían a Google los datos necesarios, como el título,
+            el horario y la ubicación si existe. Minerva puede guardar el identificador del evento exportado para actualizar o
+            eliminar su copia vinculada cuando corresponda. Puedes retirar este permiso desde tu cuenta de Google.
+          </p>
+        </section>
+
+        <section>
+          <h2>Progreso compartido y seguridad</h2>
+          <p>
+            Los respaldos de tu cuenta están protegidos por reglas de acceso de Supabase. Amigos usa tu nombre y foto de perfil
+            para identificarte ante tus amistades y las personas a quienes envías solicitudes. Si eliges compartir con amigos
+            y seguidores, también pueden verlos tus seguidores. El código de amigo permite buscar tu perfil mediante una
+            coincidencia exacta. La racha actual, la mejor racha y los minutos de estudio forman parte de
+            tu progreso personal. En Amigos, el progreso es privado por defecto. Puedes guardar una preferencia de audiencia
+            para amigos o para amigos y seguidores. La comparación de rachas y minutos está pausada mientras no haya una forma
+            de verificar esas cifras. Minerva no vende tus datos ni usa los datos de Google para publicidad.
           </p>
         </section>
 
         <section>
           <h2>Eliminar tus datos o pedir ayuda</h2>
+          <p>
+            En Ajustes → Privacidad y datos puedes borrar los datos de este navegador o eliminar tu cuenta de Minerva y su respaldo
+            en la nube. Para conservar una copia, puedes descargar el respaldo JSON antes. Tu cuenta de Google, los eventos
+            exportados a Google Calendar y los archivos que ya descargaste permanecen en sus respectivos servicios o dispositivos.
+          </p>
           <p>
             Para solicitar la eliminación de tus datos o recibir ayuda, escríbenos a
             <a class="contact-link" href="mailto:felipecorreaspillaga@gmail.com">felipecorreaspillaga@gmail.com</a>.
@@ -215,7 +231,7 @@
       </main>
 
       <footer>
-        <a class="back-link" href="/">Volver a Claudelendario</a>
+        <a class="back-link" href="/">Volver a Minerva</a>
       </footer>
     </div>
   </body>

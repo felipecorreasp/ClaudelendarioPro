@@ -1,3 +1,5 @@
+-- Bootstrap for a fresh project. Apply supabase/migrations afterward.
+-- Do not rerun this bootstrap over an existing production database.
 create table if not exists public.user_app_state (
   user_id uuid primary key references auth.users (id) on delete cascade,
   state_json jsonb not null default '{}'::jsonb,
@@ -105,30 +107,9 @@ create policy "Users can manage their own profile"
   with check (auth.uid() = id);
 
 drop policy if exists "Users can view friends' profiles" on public.profiles;
-create policy "Users can view friends' profiles"
-  on public.profiles
-  for select
-  to authenticated
-  using (
-    exists (
-      select 1
-      from public.friendships f
-      where f.status = 'accepted'
-        and (
-          (f.requester_id = auth.uid() and f.addressee_id = profiles.id)
-          or (f.addressee_id = auth.uid() and f.requester_id = profiles.id)
-        )
-    )
-    or exists (
-      select 1
-      from public.friendships f
-      where f.status = 'pending'
-        and f.requester_id = profiles.id
-        and f.addressee_id = auth.uid()
-    )
-  );
-
-grant select, insert, update on public.profiles to authenticated;
+revoke all on public.profiles from public, anon, authenticated;
+grant select on public.profiles to authenticated;
+grant insert (id, display_name, avatar_url), update (id, display_name, avatar_url) on public.profiles to authenticated;
 
 alter table public.friendships enable row level security;
 
@@ -166,34 +147,6 @@ $$;
 
 revoke all on function public.find_profile_by_friend_code(text) from public, anon;
 grant execute on function public.find_profile_by_friend_code(text) to authenticated;
-
-create or replace function public.sync_study_activity(
-  p_current_streak integer,
-  p_best_streak integer,
-  p_weekly_study_minutes integer,
-  p_last_active_date date
-)
-returns void
-language plpgsql
-security invoker
-set search_path = public, pg_temp
-as $$
-begin
-  update public.profiles
-  set current_streak = greatest(0, p_current_streak),
-      best_streak = greatest(best_streak, greatest(0, p_best_streak)),
-      weekly_study_minutes = greatest(0, p_weekly_study_minutes),
-      last_active_date = p_last_active_date
-  where id = auth.uid();
-
-  if not found then
-    raise exception 'No se encontró el perfil autenticado.';
-  end if;
-end;
-$$;
-
-revoke all on function public.sync_study_activity(integer, integer, integer, date) from public, anon;
-grant execute on function public.sync_study_activity(integer, integer, integer, date) to authenticated;
 
 create or replace function public.respond_to_friend_request(request_id uuid, accept boolean)
 returns boolean

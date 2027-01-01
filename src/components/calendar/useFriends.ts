@@ -9,12 +9,6 @@ interface FriendIdentity {
   avatar_url: string | null;
 }
 
-interface SharedFriendProgress extends FriendIdentity {
-  current_streak: number;
-  best_streak: number;
-  weekly_study_minutes: number;
-}
-
 interface FriendshipRow {
   id: string;
   requester_id: string;
@@ -30,18 +24,13 @@ interface FriendRelationship {
 export const progressAudiences = ['private', 'friends', 'followers'] as const;
 export type ProgressAudience = (typeof progressAudiences)[number];
 
-function errorMessage(error: unknown) {
-  if (typeof error === 'object' && error !== null && 'message' in error && typeof error.message === 'string') {
-    return error.message;
-  }
-  return 'No se pudo completar la operación. Inténtalo nuevamente.';
-}
+class FriendActionError extends Error {}
 
 export function useFriends(user: User) {
   const [friendCode, setFriendCode] = useState('');
   const [requests, setRequests] = useState<FriendRelationship[]>([]);
   const [friends, setFriends] = useState<FriendRelationship[]>([]);
-  const [progress, setProgress] = useState<SharedFriendProgress[]>([]);
+  const [progress, setProgress] = useState<FriendIdentity[]>([]);
   const [audience, setAudience] = useState<ProgressAudience | null>(null);
   const [loading, setLoading] = useState(true);
   const [working, setWorking] = useState(false);
@@ -53,7 +42,7 @@ export function useFriends(user: User) {
   const refresh = useCallback(async () => {
     const current = lifecycle.current;
     const requestId = ++current.requestNumber;
-    if (!supabase) { setLoading(false); return; }
+    if (!supabase) { setError('Amigos no está disponible en este momento.'); setLoading(false); return; }
     const client = supabase;
     setLoading(true);
     setProgress([]);
@@ -88,13 +77,12 @@ export function useFriends(user: User) {
       setFriendCode(profile?.friend_code ?? '');
       setRequests(incoming);
       setFriends(accepted);
-      setProgress(((shared.data ?? []) as SharedFriendProgress[]).sort((first, second) =>
-        second.weekly_study_minutes - first.weekly_study_minutes ||
-        second.current_streak - first.current_streak ||
+      setProgress(((shared.data ?? []) as FriendIdentity[]).sort((first, second) =>
         (first.display_name ?? '').localeCompare(second.display_name ?? '', 'es')));
       setAudience(currentAudience === 'friends' || currentAudience === 'followers' ? currentAudience : 'private');
     } catch (loadError: unknown) {
-      if (current.active && requestId === current.requestNumber) setError(errorMessage(loadError));
+      console.error('Load friends', loadError);
+      if (current.active && requestId === current.requestNumber) setError('No se pudo cargar Amigos. Intenta actualizar en unos instantes.');
     } finally {
       if (current.active && requestId === current.requestNumber) setLoading(false);
     }
@@ -127,7 +115,9 @@ export function useFriends(user: User) {
       }
       return true;
     } catch (operationError: unknown) {
-      if (lifecycle.current.active) setError(errorMessage(operationError));
+      if (!(operationError instanceof FriendActionError)) console.error('Friend action', operationError);
+      if (lifecycle.current.active) setError(operationError instanceof FriendActionError ? operationError.message
+        : 'No se pudo completar la acción en Amigos. Inténtalo nuevamente.');
       return false;
     } finally {
       workingRef.current = false;
@@ -138,13 +128,13 @@ export function useFriends(user: User) {
   function addFriend(code: string) {
     return run(async (client) => {
       const target_code = code.trim().toUpperCase();
-      if (!target_code) throw new Error('Ingresa un código de amigo.');
+      if (!target_code) throw new FriendActionError('Ingresa un código de amigo.');
       const { data, error: lookupError } = await client.rpc('find_profile_by_friend_code', { target_code });
       if (lookupError) throw lookupError;
       const match = (data as Pick<FriendIdentity, 'id' | 'display_name'>[] | null)?.[0];
-      if (!match) throw new Error('No encontramos otra cuenta con ese código.');
+      if (!match) throw new FriendActionError('No encontramos otra cuenta con ese código.');
       const { error: insertError } = await client.from('friendships').insert({ requester_id: user.id, addressee_id: match.id });
-      if (insertError?.code === '23505') throw new Error('Ya existe un registro de amistad o solicitud con esta persona.');
+      if (insertError?.code === '23505') throw new FriendActionError('Ya existe un registro de amistad o solicitud con esta persona.');
       if (insertError) throw insertError;
       return 'Solicitud enviada' + (match.display_name ? ' a ' + match.display_name : '') + '.';
     });
@@ -153,11 +143,11 @@ export function useFriends(user: User) {
   function followByCode(code: string) {
     return run(async (client) => {
       const target_code = code.trim().toUpperCase();
-      if (!target_code) throw new Error('Ingresa el código de la persona que quieres seguir.');
+      if (!target_code) throw new FriendActionError('Ingresa el código de la persona que quieres seguir.');
       const { data, error } = await client.rpc('follow_by_friend_code', { target_code });
       if (error) throw error;
-      if (data !== true) throw new Error('No encontramos otra cuenta con ese código.');
-      return 'Sigues a esta persona. Su progreso aparecerá si lo comparte con seguidores.';
+      if (data !== true) throw new FriendActionError('No encontramos otra cuenta con ese código.');
+      return 'Ahora sigues a esta persona.';
     });
   }
 
@@ -165,7 +155,7 @@ export function useFriends(user: User) {
     return run(async (client) => {
       const { data, error } = await client.rpc('respond_to_friend_request', { request_id: id, accept });
       if (error) throw error;
-      if (data !== true) throw new Error('Esta solicitud ya no está pendiente.');
+      if (data !== true) throw new FriendActionError('Esta solicitud ya no está pendiente.');
       return accept ? 'Solicitud aceptada.' : 'Solicitud rechazada.';
     });
   }
@@ -174,7 +164,7 @@ export function useFriends(user: User) {
     return run(async (client) => {
       const { data, error } = await client.rpc('end_friendship', { friendship_id: id });
       if (error) throw error;
-      if (data !== true) throw new Error('Esta amistad ya no está activa.');
+      if (data !== true) throw new FriendActionError('Esta amistad ya no está activa.');
       return 'Amistad eliminada.';
     });
   }

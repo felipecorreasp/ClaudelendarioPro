@@ -1,6 +1,6 @@
 .sync-review-dialog { position: fixed; inset: 0; margin: auto; max-width: calc(100% - 32px); max-height: calc(100% - 32px); overflow: auto; }
-.sync-review-dialog::backdrop { background: #15141680; }
+.sync-review-dialog::backdrop { background: var(--backdrop); }
 .sync-review-versions { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 12px; }
-.sync-review-versions div { border: 1px solid var(--line); border-radius: 7px; padding: 8px; }
+.sync-review-versions div { border: 1px solid var(--line); border-radius: var(--radius-detail); padding: 8px; }
 .sync-review-versions dt { font-weight: 600; }
 .sync-review-versions dd { margin: 3px 0 0; color: var(--muted); }

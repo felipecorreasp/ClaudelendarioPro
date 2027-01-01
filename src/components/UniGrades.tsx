@@ -1,8 +1,11 @@
-import { Check, Clock3, MapPin, Plus, RefreshCw } from 'lucide-react';
+import { Check, Clock3, MapPin, Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { SetStateAction } from 'react';
 import { CurriculumMap } from '@/components/CurriculumMap';
+import { defaultCategories } from '@/components/curriculum/curriculumCategories';
 import { GradeImportActions } from '@/components/GradeImportDialog';
+import { GradeExportMenu } from '@/components/export/GradeExportMenu';
+import { universityGradeRows } from '@/lib/gradeExport';
 import { UniversityAssessmentSheet } from '@/components/UniversityAssessmentSheet';
 import { CourseGoal } from '@/components/university/CourseGoal';
 import { ScheduleBuilder } from '@/components/ScheduleBuilder';
@@ -13,10 +16,11 @@ import { mergeUniversityImport } from '@/lib/mergeGradeImport';
 import type { UniversityGradeState } from '@/lib/mergeGradeImport';
 import {
   assessmentWeight, courseProgress, currentUniversitySemester, normalizeUniversityGrade, semesterSummary,
-  universityCourseRows, universitySemesters, validAssessmentWeight,
+  universityCourseRows, universitySemesterRange, validAssessmentWeight,
 } from '@/lib/universityGrades';
 import type { TrackedCourse, UniversityCourseRow } from '@/lib/universityGrades';
 import type { CurriculumCourse, UniversityAssessment } from '@/types';
+import './university/universityGrades.css';
 
 const curriculumKey = 'claudelendario-curriculum-excel-v1';
 const gradesKey = 'claudelendario-university-grades-excel-v1';
@@ -38,7 +42,7 @@ export type UniversityView = 'grades' | 'curriculum' | 'schedule';
 export function UniGrades({ onSendSchedule, view }: { onSendSchedule: SendSchedule; view?: UniversityView }) {
   const [selectedTab, setTab] = useState<UniversityView>('grades');
   const tab = view ?? selectedTab;
-  const [semester, setSemester] = useState(currentUniversitySemester);
+  const [selectedSemester, setSemester] = useState(currentUniversitySemester);
   const [showAdd, setShowAdd] = useState(false);
   const [university, setUniversity] = useState(() => readStoredValue<UniversityGradeState | null>(universityStateKey, null) ?? {
     curriculum: initialCurriculum(), tracked: initialCourses(), showWorkbook: false,
@@ -49,12 +53,14 @@ export function UniGrades({ onSendSchedule, view }: { onSendSchedule: SendSchedu
   const setCurriculum = (update: SetStateAction<CurriculumCourse[]>) => setUniversity((current) => ({
     ...current, curriculum: typeof update === 'function' ? update(current.curriculum) : update,
   }));
-  const setTracked = (update: SetStateAction<TrackedCourse[]>) => setUniversity((current) => ({
-    ...current, tracked: typeof update === 'function' ? update(current.tracked) : update,
-  }));
-
-  const rows = universityCourseRows(curriculum, tracked);
-  const semesters = [...new Set([...universitySemesters, semester, ...rows.map((row) => row.semester)])].sort();
+  const rows = universityCourseRows(curriculum, tracked, university.excludedCurriculumIds);
+  const savedTerms = [...curriculum, ...tracked].map(({ semester }) => semester);
+  const currentYear = new Date().getFullYear();
+  const admissionYear = university.admissionYear ?? Math.min(currentYear, ...savedTerms
+    .filter((term) => /^\d{4}-[12]$/.test(term)).map((term) => Number(term.slice(0, 4))));
+  const semesters = universitySemesterRange(admissionYear, university.projectionYear, savedTerms, currentYear);
+  const semester = semesters.includes(selectedSemester) ? selectedSemester : semesters[0];
+  const lastYear = Math.max(...semesters.filter((term) => /^\d{4}-[12]$/.test(term)).map((term) => Number(term.slice(0, 4))));
   const courses = rows.filter((course) => course.semester === semester);
   const academicCourseIds = new Set(rows.flatMap((row) => row.curriculum ? [row.curriculum.id] : []));
   const summary = semesterSummary(rows, semester);
@@ -82,9 +88,38 @@ export function UniGrades({ onSendSchedule, view }: { onSendSchedule: SendSchedu
       planned: row.planned,
       hadAssessments: row.hadAssessments || row.assessments.length > 0,
     };
-    setTracked((current) => current.some((item) => item.id === course.id)
-      ? current.map((item) => item.id === course.id ? course : item)
-      : [...current, course]);
+    setUniversity((current) => ({
+      ...current,
+      tracked: upsertCourse(current.tracked, course),
+      excludedCurriculumIds: current.excludedCurriculumIds?.filter((id) => id !== target?.id),
+    }));
+  };
+
+  const editCourse = ({ curriculum: linked, ...course }: UniversityCourseRow, fields: CourseFields) => {
+    setUniversity((current) => {
+      const stored = current.tracked.find(({ id }) => id === course.id);
+      const updated: TrackedCourse = { ...(stored ?? course), ...fields };
+      return {
+        ...current,
+        tracked: upsertCourse(current.tracked, updated),
+        curriculum: linked ? current.curriculum.map((row) => row.id === linked.id ? {
+          ...row, sigla: fields.code, name: fields.name, credits: fields.credits, semester: fields.semester,
+        } : row) : current.curriculum,
+      };
+    });
+    setSemester(fields.semester);
+    setShowAdd(false);
+  };
+
+  const deleteCourse = (course: UniversityCourseRow) => {
+    const linked = course.curriculum;
+    const notice = linked ? ' El ramo seguirá en la malla y quedará fuera del PGA.' : '';
+    if (!window.confirm(`¿Eliminar «${course.name}» de Notas Universitarias? Se borrarán sus evaluaciones.${notice}`)) return;
+    setUniversity((current) => ({
+      ...current,
+      tracked: current.tracked.filter(({ id, curriculumId }) => id !== course.id && (!linked || curriculumId !== linked.id)),
+      excludedCurriculumIds: linked ? [...new Set([...(current.excludedCurriculumIds ?? []), linked.id])] : current.excludedCurriculumIds,
+    }));
   };
 
   const syncGrade = (row: CurriculumCourse, grade: number) => {
@@ -100,10 +135,14 @@ export function UniGrades({ onSendSchedule, view }: { onSendSchedule: SendSchedu
         <button aria-pressed={tab === 'curriculum'} className={tab === 'curriculum' ? 'academic-tab-active' : ''} onClick={() => { setTab('curriculum'); setShowAdd(false); }}>Malla & horarios</button>
         <button aria-pressed={tab === 'schedule'} className={tab === 'schedule' ? 'academic-tab-active' : ''} onClick={() => { setTab('schedule'); setShowAdd(false); }}>Generador de horarios</button>
       </div>}
-      {tab === 'curriculum' ? <CurriculumMap courses={curriculum} academicCourseIds={academicCourseIds} onCoursesChange={setCurriculum} />
+      {tab === 'curriculum' ? <CurriculumMap courses={curriculum} categories={university.curriculumCategories ?? defaultCategories}
+        academicCourseIds={academicCourseIds} onCoursesChange={setCurriculum}
+        onPlanChange={(update) => setUniversity((current) => ({
+          ...current, ...update(current.curriculum, current.curriculumCategories ?? defaultCategories),
+        }))} />
         : tab === 'schedule' ? <ScheduleBuilder curriculum={curriculum} onSend={onSendSchedule} /> : (
         <>
-          <GradeImportActions kind="university" defaults={{ level: 'I° Medio', schoolPeriod: 'firstSemester', universityPeriod: semester }}
+          <GradeImportActions kind="university" defaults={{ level: 'I° Medio', schoolPeriod: 'firstSemester', universityPeriod: semester, admissionYear: university.admissionYear }}
             onImport={(rows, mode) => {
               const imported = rows.filter((row) => row.kind === 'university');
               if (!imported.length) return;
@@ -112,17 +151,23 @@ export function UniGrades({ onSendSchedule, view }: { onSendSchedule: SendSchedu
               setUniversity(next);
               setSemester(imported[0].period);
               setShowAdd(false);
-            }} />
-          <div className="academic-controls uni-controls">
-            <div className="semester-tabs" role="group" aria-label="Semestres">
-              {semesters.map((term, index) => (
-                <button key={term} aria-pressed={semester === term} className={semester === term ? 'semester-active' : ''}
-                  onClick={() => { setSemester(term); setShowAdd(false); }}>
-                  {index + 1} Sem <small>{term}</small>
-                </button>
-              ))}
-            </div>
-            <button className="ghost-button" aria-expanded={showAdd} onClick={() => setShowAdd(!showAdd)}><Plus size={15} />Agregar ramo</button>
+            }}>
+            <GradeExportMenu filename="notas-universitarias" periodSlug={semester} currentLabel={`Semestre ${semester}`}
+              sheetName="Notas universitarias" rows={(all) => universityGradeRows(all ? rows : courses)} />
+          </GradeImportActions>
+          <div className="academic-controls uni-controls uni-period-controls">
+            <AdmissionYearForm key={admissionYear} year={admissionYear}
+              onSave={(year) => setUniversity((current) => ({ ...current, admissionYear: year }))} />
+            <label>Semestre <select className="compact-select" value={semester} onChange={(event) => {
+              setSemester(event.target.value);
+              setShowAdd(false);
+            }}>{semesters.map((term) => <option key={term}>{term}</option>)}</select></label>
+            <button type="button" className="ghost-button" disabled={lastYear >= 9999} onClick={() => {
+              setUniversity((current) => ({ ...current, projectionYear: lastYear + 1 }));
+              setSemester(`${lastYear + 1}-1`);
+              setShowAdd(false);
+            }}><Plus size={15} aria-hidden="true" />Proyectar otro año</button>
+            <button type="button" className="primary-button" aria-expanded={showAdd} onClick={() => setShowAdd(!showAdd)}><Plus size={15} aria-hidden="true" />Agregar ramo</button>
           </div>
 
           <div className="uni-summary" aria-live="polite">
@@ -134,14 +179,17 @@ export function UniGrades({ onSendSchedule, view }: { onSendSchedule: SendSchedu
           </div>
           <p className="grade-sheet-help">Edita en las celdas o pega desde Excel. Usa «Detalle» para los controles e informes de una evaluación.</p>
 
-          {showAdd && <NewCourseForm semester={semester} onSave={(course) => {
-            setTracked((current) => [...current, course]);
+          {showAdd && <CourseForm semester={semester} semesters={semesters} onSave={(fields) => {
+            const course = { ...fields, id: crypto.randomUUID(), color: '#b7d7f5', assessments: [] };
+            setUniversity((current) => ({ ...current, tracked: [...current.tracked, course] }));
+            setSemester(fields.semester);
             setShowAdd(false);
           }} onClose={() => setShowAdd(false)} />}
           <div className="uni-courses">
             {!courses.length && <p className="uni-empty">Aún no hay ramos cargados en este semestre.</p>}
             {courses.map((course) => (
               <CourseCard key={course.id} course={course} candidates={course.curriculum ? [] : unlinkedRows}
+                semesters={semesters} onEdit={(fields) => editCourse(course, fields)} onDelete={() => deleteCourse(course)}
                 onAssessmentsChange={(assessments) => saveTrackedCourse(course, assessments)}
                 onSync={(grade) => { if (course.curriculum) syncGrade(course.curriculum, grade); }}
                 onLink={(target) => { saveTrackedCourse(course, course.assessments, target); setSemester(target.semester); }}
@@ -154,14 +202,18 @@ export function UniGrades({ onSendSchedule, view }: { onSendSchedule: SendSchedu
   );
 }
 
-function CourseCard({ course, candidates, onAssessmentsChange, onSync, onLink }: {
+function CourseCard({ course, candidates, semesters, onEdit, onDelete, onAssessmentsChange, onSync, onLink }: {
   course: UniversityCourseRow;
   candidates: CurriculumCourse[];
+  semesters: string[];
+  onEdit: (fields: CourseFields) => void;
+  onDelete: () => void;
   onAssessmentsChange: (assessments: UniversityAssessment[]) => void;
   onSync: (grade: number) => void;
   onLink: (row: CurriculumCourse) => void;
 }) {
   const [linkOpen, setLinkOpen] = useState(false);
+  const [editing, setEditing] = useState(false);
   const [linkId, setLinkId] = useState('');
   const total = assessmentWeight(course.assessments);
   const validWeight = validAssessmentWeight(total);
@@ -184,6 +236,19 @@ function CourseCard({ course, candidates, onAssessmentsChange, onSync, onLink }:
           <span>{final !== null ? 'Nota final' : tracking || saved === null ? 'Tendencia actual' : recorded !== null ? 'Nota en la malla' : 'Nota importada'}</span>
         </div>
       </header>
+
+      <div className="uni-course-actions uni-course-management">
+        <button type="button" className="ghost-button" aria-expanded={editing} onClick={() => setEditing(!editing)}>
+          <Pencil size={14} aria-hidden="true" />Editar ramo
+        </button>
+        <button type="button" className="ghost-button danger-button" onClick={onDelete}>
+          <Trash2 size={14} aria-hidden="true" />Eliminar ramo
+        </button>
+      </div>
+      {editing && <CourseForm course={course} semester={course.semester} semesters={semesters} onSave={(fields) => {
+        onEdit(fields);
+        setEditing(false);
+      }} onClose={() => setEditing(false)} />}
 
       <UniversityAssessmentSheet assessments={course.assessments} onChange={onAssessmentsChange} />
       {course.bonus !== undefined && <p className="uni-course-hint">Bonificación del Excel +{course.bonus.toLocaleString('es-CL', { maximumFractionDigits: 5 })} a la nota antes del redondeo final.</p>}
@@ -234,36 +299,62 @@ function CourseCard({ course, candidates, onAssessmentsChange, onSync, onLink }:
   );
 }
 
-function NewCourseForm({ semester, onSave, onClose }: {
+function upsertCourse(courses: TrackedCourse[], course: TrackedCourse) {
+  return courses.some(({ id }) => id === course.id)
+    ? courses.map((item) => item.id === course.id ? course : item)
+    : [...courses, course];
+}
+
+function AdmissionYearForm({ year, onSave }: { year: number; onSave: (year: number) => void }) {
+  const [draft, setDraft] = useState(String(year));
+  return <form className="uni-admission-year" onSubmit={(event) => {
+    event.preventDefault();
+    const value = Number(draft);
+    if (Number.isInteger(value) && value >= 1900 && value <= 9999) onSave(value);
+  }}>
+    <label>Año de ingreso <input type="number" min="1900" max="9999" required value={draft}
+      onChange={(event) => setDraft(event.target.value)} /></label>
+    <button type="submit" className="ghost-button" disabled={Number(draft) === year}>Guardar año</button>
+  </form>;
+}
+
+type CourseFields = Pick<TrackedCourse, 'name' | 'code' | 'credits' | 'room' | 'semester'>;
+
+function CourseForm({ course, semester, semesters, onSave, onClose }: {
+  course?: UniversityCourseRow;
   semester: string;
-  onSave: (course: TrackedCourse) => void;
+  semesters: string[];
+  onSave: (fields: CourseFields) => void;
   onClose: () => void;
 }) {
-  const [name, setName] = useState('');
-  const [code, setCode] = useState('');
-  const [credits, setCredits] = useState('10');
-  const [room, setRoom] = useState('');
+  const [name, setName] = useState(course?.name ?? '');
+  const [code, setCode] = useState(course?.code ?? '');
+  const [credits, setCredits] = useState(String(course?.credits ?? 10));
+  const [room, setRoom] = useState(course?.room ?? '');
+  const [term, setTerm] = useState(semester);
+  const requiresCode = !course || Boolean(course.code);
 
   return (
     <form className="school-inline-form uni-new-course" onSubmit={(event) => {
       event.preventDefault();
-      if (!name.trim() || !code.trim()) return;
+      if (!name.trim() || (requiresCode && !code.trim())) return;
       onSave({
-        id: crypto.randomUUID(),
         name: name.trim(),
         code: code.trim().toUpperCase(),
         credits: Number(credits),
         room: room.trim(),
-        semester,
-        color: '#b7d7f5',
-        assessments: [],
+        semester: term,
       });
     }}>
       <label>Ramo<input required value={name} onChange={(event) => setName(event.target.value)} /></label>
-      <label>Sigla<input required value={code} onChange={(event) => setCode(event.target.value)} /></label>
+      <label>Sigla<input required={requiresCode} value={code} onChange={(event) => setCode(event.target.value)} /></label>
       <label>Créditos<input type="number" min="0" step="1" required value={credits} onChange={(event) => setCredits(event.target.value)} /></label>
       <label>Sala<input value={room} onChange={(event) => setRoom(event.target.value)} /></label>
-      <button className="primary-button" type="submit">Agregar</button>
+      <label>Semestre<select value={term} onChange={(event) => setTerm(event.target.value)}>
+        {semesters.map((option) => <option key={option}>{option}</option>)}
+      </select></label>
+      {course?.curriculum && <small>Los datos del ramo vinculado también se actualizan en la malla.</small>}
+      <button className="primary-button" type="submit">{course ? 'Guardar cambios' : 'Agregar'}</button>
       <button className="ghost-button" type="button" onClick={onClose}>Cancelar</button>
     </form>
   );

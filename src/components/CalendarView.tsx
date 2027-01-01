@@ -1,7 +1,8 @@
-import { Bell, ChevronLeft, ChevronRight, CircleCheck, Download, MapPin, Plus, Search, SlidersHorizontal, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Bell, BookOpen, ChevronLeft, ChevronRight, CircleCheck, Download, ListTodo, MapPin, MoreHorizontal, Plus, Search, SlidersHorizontal, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { CSSProperties, Dispatch, SetStateAction } from 'react';
 import { readStoredValue, writeStoredValue } from '@/lib/storage';
+import { activityPalette, scheduleEventActivity } from '@/lib/schedule';
 import type { CalendarEvent, CalendarViewMode } from '@/types';
 import { HelpButton } from './help/HelpButton';
 import { StudyOverview, StudyTimerDialog, StudyToolbar } from './calendar/StudyControls';
@@ -22,11 +23,13 @@ import { googleDisplayEntries } from './calendar/googleCalendarDisplay';
 import { useGoogleCalendar } from './calendar/useGoogleCalendar';
 import './calendar/study.css';
 import './calendar/calendarEntries.css';
+import './calendar/calendarMobile.css';
 
 interface CalendarViewProps {
   events: CalendarEvent[];
   onEventsChange: Dispatch<SetStateAction<CalendarEvent[]>>;
   initialEvent?: Pick<CalendarEvent, 'date' | 'start'>;
+  createOnOpen?: boolean;
 }
 
 type Category = CalendarEvent['category'];
@@ -37,11 +40,21 @@ const views: CalendarViewMode[] = ['day', 'week', 'month'];
 const weekDays = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'];
 
 const monthFormatter = new Intl.DateTimeFormat('es-CL', { month: 'long' });
+const shortMonthFormatter = new Intl.DateTimeFormat('es-CL', { month: 'short' });
 const weekdayFormatter = new Intl.DateTimeFormat('es-CL', { weekday: 'long' });
 const dateFormatter = new Intl.DateTimeFormat('es-CL', { dateStyle: 'full' });
 const filterStorageKey = 'claudelendario-hidden-calendar-categories';
 const hourHeight = 64;
 const hours = Array.from({ length: 24 }, (_, hour) => hour);
+const compactCalendarQuery = '(max-width: 767.98px)';
+
+function observeCalendarWidth(listener: () => void) {
+  const query = window.matchMedia(compactCalendarQuery);
+  query.addEventListener('change', listener);
+  return () => query.removeEventListener('change', listener);
+}
+
+const isCompactCalendar = () => window.matchMedia(compactCalendarQuery).matches;
 
 function addMonths(date: Date, months: number) {
   const target = new Date(date.getFullYear(), date.getMonth() + months, 1);
@@ -61,13 +74,26 @@ function timeLabel(hour: number) {
   return String(hour).padStart(2, '0') + ':00';
 }
 
+function newEventDraft(day: string, category: Category, slotHour?: number) {
+  const hour = slotHour ?? 10;
+  return { allDayDefault: slotHour === undefined, entry: {
+    id: crypto.randomUUID(), title: '', date: day, start: timeLabel(hour),
+    end: hour === 23 ? '23:59' : timeLabel(hour + 1), category, color: categoryColors[category],
+  } };
+}
+
 function occurrenceKey(event: DisplayEntry) {
   return event.id + (event.occurrence ? ':' + event.occurrence : '');
 }
 
 function eventColorStyle(event: CalendarEntry): CSSProperties | undefined {
-  if (event.id.startsWith('google:')) return { '--calendar-entry-color': '#8c58bf' } as CSSProperties;
-  return event.details || event.task ? { '--calendar-entry-color': entryColor(event).hex } as CSSProperties : undefined;
+  if (event.id.startsWith('google:')) return { '--calendar-entry-color': 'var(--category-google)' } as CSSProperties;
+  if (event.details || event.task) return { '--calendar-entry-color': entryColor(event).hex } as CSSProperties;
+  const activity = scheduleEventActivity(event);
+  if (activity) return {
+    '--calendar-entry-color': activityPalette[activity].hex,
+    '--calendar-entry-fill': 'var(--uc-activity-fill)',
+  } as CSSProperties;
 }
 
 function getWeekBlocks(events: DisplayEntry[]) {
@@ -93,13 +119,17 @@ function getWeekBlocks(events: DisplayEntry[]) {
   return blocks;
 }
 
-export function CalendarView({ events, onEventsChange, initialEvent }: CalendarViewProps) {
+export function CalendarView({ events, onEventsChange, initialEvent, createOnOpen = false }: CalendarViewProps) {
   const entries: CalendarEntry[] = events;
   const [tab, setTab] = useState<CalendarTab>('agenda');
-  const [view, setView] = useState<CalendarViewMode>('week');
+  const [chosenView, setView] = useState<CalendarViewMode>();
+  const compact = useSyncExternalStore(observeCalendarWidth, isCompactCalendar, () => false);
+  const view = chosenView ?? (compact ? 'day' : 'week');
+  const [studyToolsOpen, setStudyToolsOpen] = useState(false);
   const [date, setDate] = useState(() => initialEvent ? new Date(initialEvent.date + 'T12:00:00') : new Date());
   const [school, setSchool] = useState(currentSchoolSchedule);
-  const [draft, setDraft] = useState<{ entry: CalendarEntry; allDayDefault: boolean } | null>(null);
+  const [draft, setDraft] = useState<{ entry: CalendarEntry; allDayDefault: boolean } | null>(() =>
+    createOnOpen ? newEventDraft(dateKey(date), 'Personal', 10) : null);
   const [studyBlock, setStudyBlock] = useState<PlannedEvent | null>(null);
   const [exportNotice, setExportNotice] = useState('');
   const [search, setSearch] = useState('');
@@ -197,12 +227,8 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
 
   const openNewEvent: OpenSlot = (day, slotHour) => {
     google.clearMessage();
-    const hour = slotHour ?? 10;
     const category = categories.find((option) => !hiddenCategories.includes(option)) ?? 'Clases';
-    setDraft({ allDayDefault: slotHour === undefined, entry: {
-      id: crypto.randomUUID(), title: '', date: day, start: timeLabel(hour),
-      end: hour === 23 ? '23:59' : timeLabel(hour + 1), category, color: categoryColors[category],
-    } });
+    setDraft(newEventDraft(day, category, slotHour));
   };
 
   const toggleCategory = (category: Category) => {
@@ -227,6 +253,18 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
     setDraft(null);
   };
 
+  const exportCalendar = () => {
+    const currentDate = dateKey(new Date());
+    const file = buildCalendarFile(entries, currentDate);
+    if (file.count) downloadCalendarFile(file.text, currentDate);
+    setExportNotice(file.count ? 'Se generó el archivo .ics.' : 'No hay eventos guardados desde hoy para exportar.');
+  };
+
+  const createStudyBlock = () => {
+    google.clearMessage();
+    setStudyBlock(newStudyBlock(selectedDate, study.state.settings));
+  };
+
   function googleActions(entry: CalendarEntry, onLink: Parameters<typeof google.exportEntry>[1]) {
     return <div className="calendar-google-controls">
       <button type="button" className="ghost-button" disabled={!google.connected || google.busy}
@@ -249,17 +287,28 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
           <p>Todo lo que necesitas saber, en un solo lugar.</p>
         </div>
         <div className="calendar-heading-actions">
-          <button className="ghost-button" type="button" onClick={() => {
-            const currentDate = dateKey(new Date());
-            const file = buildCalendarFile(entries, currentDate);
-            if (file.count) downloadCalendarFile(file.text, currentDate);
-            setExportNotice(file.count ? 'Se generó el archivo .ics.' : 'No hay eventos guardados desde hoy para exportar.');
-          }}><Download size={16} aria-hidden="true" /> Exportar .ics</button>
-          <button className="ghost-button" type="button" onClick={() => {
-            google.clearMessage();
-            setStudyBlock(newStudyBlock(selectedDate, study.state.settings));
-          }}><Plus size={16} aria-hidden="true" /> Bloque de estudio</button>
-          <button className="primary-button" type="button" onClick={() => openNewEvent(selectedDate, view === 'month' ? undefined : 10)}>
+          <button className="ghost-button calendar-secondary-action calendar-study-toggle" type="button" aria-label="Estudio y tareas"
+            title="Estudio y tareas" aria-expanded={studyToolsOpen} aria-controls="calendar-study-tools"
+            onClick={() => setStudyToolsOpen(!studyToolsOpen)}><ListTodo size={16} aria-hidden="true" /></button>
+          <button className="ghost-button calendar-secondary-action calendar-desktop-action" type="button" aria-label="Exportar .ics" title="Exportar .ics" onClick={exportCalendar}>
+            <Download size={16} aria-hidden="true" /> <span>Exportar .ics</span>
+          </button>
+          <button className="ghost-button calendar-secondary-action calendar-desktop-action" type="button" aria-label="Agregar bloque de estudio"
+            title="Reserva una fecha y hora para estudiar." aria-description="Reserva una fecha y hora para estudiar." onClick={createStudyBlock}>
+            <BookOpen size={16} aria-hidden="true" /> <span>Bloque de estudio</span>
+          </button>
+          <details className="calendar-mobile-actions">
+            <summary className="ghost-button" aria-label="Más acciones del calendario" title="Más acciones del calendario">
+              <MoreHorizontal size={17} aria-hidden="true" />
+            </summary>
+            <div>
+              <button type="button" className="ghost-button" onClick={exportCalendar}><Download size={16} aria-hidden="true" /> Exportar .ics</button>
+              <button type="button" className="ghost-button" onClick={createStudyBlock}><BookOpen size={16} aria-hidden="true" /> Bloque de estudio</button>
+            </div>
+          </details>
+          <button className="primary-button" type="button" data-tutorial="calendar-create" title="Agrega un evento puntual, una serie o una tarea a tu agenda."
+            aria-description="Agrega un evento puntual, una serie o una tarea a tu agenda."
+            onClick={() => openNewEvent(selectedDate, view === 'month' ? undefined : 10)}>
             <Plus size={17} aria-hidden="true" /> Crear
           </button>
         </div>
@@ -267,7 +316,9 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
 
       <div className="calendar-export-status" role="status">{exportNotice}</div>
       <CalendarReminders entries={entries} now={study.now} />
-      <StudyToolbar study={study} tab={tab} onTab={setTab} />
+      <div id="calendar-study-tools" className="calendar-study-tools" data-open={studyToolsOpen || undefined}>
+        <StudyToolbar study={study} tab={tab} onTab={(next) => { setTab(next); if (next === 'agenda') setStudyToolsOpen(false); }} />
+      </div>
       {tab === 'priorities' && <StudyPriorities study={study} />}
       {tab === 'tasks' && <>
         <CalendarTasks entries={entries} onSelect={selectEvent} onToggle={(entry) => onEventsChange(entries.map((item) =>
@@ -275,9 +326,11 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
         <StudyTasks study={study} />
       </>}
       {tab === 'agenda' && <>
-        <StudyOverview study={study} plan={study.currentPlan} events={overviewEvents} onSelect={selectEvent} />
+        <div className="calendar-study-overview">
+          <StudyOverview study={study} plan={study.currentPlan} events={overviewEvents} onSelect={selectEvent} />
+        </div>
         <div className="calendar-toolbar">
-          <div className="toolbar-group">
+          <div className="toolbar-group calendar-date-controls">
             <button className="today-button" onClick={() => setDate(new Date())}>Hoy</button>
             <button className="icon-button" aria-label="Período anterior" onClick={() => movePeriod(-1)}>
               <ChevronLeft size={17} />
@@ -285,9 +338,12 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
             <button className="icon-button" aria-label="Período siguiente" onClick={() => movePeriod(1)}>
               <ChevronRight size={17} />
             </button>
-            <span className="month-label">{monthFormatter.format(date)} <strong>{date.getFullYear()}</strong></span>
+            <span className="month-label">
+              <span className="calendar-month-long">{monthFormatter.format(date)}</span>
+              <span className="calendar-month-short">{shortMonthFormatter.format(date)}</span> <strong>{date.getFullYear()}</strong>
+            </span>
           </div>
-          <div className="toolbar-group">
+          <div className="toolbar-group calendar-view-controls">
             <div className="search-field">
               <Search size={15} />
               <input aria-label="Buscar eventos" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar" />
@@ -299,6 +355,10 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
                 </button>
               ))}
             </div>
+            <select className="calendar-mobile-view" aria-label="Vista del calendario" value={view}
+              onChange={(event) => setView(event.target.value as CalendarViewMode)}>
+              {views.map((option) => <option key={option} value={option}>{viewLabels[option]}</option>)}
+            </select>
             <button
               className="icon-button calendar-filter-toggle"
               aria-label="Filtros del calendario"
@@ -313,6 +373,10 @@ export function CalendarView({ events, onEventsChange, initialEvent }: CalendarV
 
         <div className="calendar-layout">
           <aside id="calendar-mini-panel" className={'calendar-mini-panel' + (filtersOpen ? ' calendar-panel-open' : '')}>
+            <div className="search-field calendar-mobile-search">
+              <Search size={15} aria-hidden="true" />
+              <input aria-label="Buscar eventos" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar eventos" />
+            </div>
             <MiniCalendar date={date} today={today} onChange={setDate} />
             <div className="filter-title"><span>Mis calendarios</span></div>
             <div className="calendar-filters">
@@ -408,8 +472,8 @@ function MiniCalendar({ date, today, onChange }: { date: Date; today: string; on
       <div className="mini-header">
         <strong>{monthFormatter.format(date)} {date.getFullYear()}</strong>
         <div>
-          <button type="button" aria-label="Mes anterior" onClick={() => onChange(addMonths(date, -1))}><ChevronLeft size={14} /></button>
-          <button type="button" aria-label="Mes siguiente" onClick={() => onChange(addMonths(date, 1))}><ChevronRight size={14} /></button>
+          <button type="button" className="icon-button icon-compact" aria-label="Mes anterior" onClick={() => onChange(addMonths(date, -1))}><ChevronLeft size={14} /></button>
+          <button type="button" className="icon-button icon-compact" aria-label="Mes siguiente" onClick={() => onChange(addMonths(date, 1))}><ChevronRight size={14} /></button>
         </div>
       </div>
       <div className="mini-week">{weekDays.map((day) => <span key={day}>{day[0]}</span>)}</div>
@@ -458,7 +522,7 @@ function WeekView({ days, today, eventsByDate, onOpen, onSelect, scrollHour }: C
   }, [scrollHour]);
 
   return (
-    <div className="calendar-timeline" ref={timelineRef}>
+    <div className="calendar-timeline calendar-week-timeline" ref={timelineRef} role="region" aria-label="Grilla semanal" tabIndex={0}>
       <div className="week-header">
         <div className="timezone">GMT{offset >= 0 ? '+' : '−'}{Math.abs(offset)}</div>
         {days.map((day, index) => (

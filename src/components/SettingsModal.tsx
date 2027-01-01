@@ -1,4 +1,4 @@
-import { Check, ChevronRight, Cloud, Contrast, Moon, Palette, ShieldCheck, Sparkles, Sun, UserRound } from 'lucide-react';
+import { Check, ChevronRight, Cloud, Contrast, FolderOpen, Moon, Palette, ShieldCheck, Sparkles, Sun, UserRound } from 'lucide-react';
 import { useId, useState } from 'react';
 import { useAuth } from '@/context/useAuth';
 import { HelpButton } from '@/components/help/HelpButton';
@@ -7,7 +7,13 @@ import { AppInstallationCard } from '@/components/settings/AppInstallationCard';
 import { CloudSyncCard } from '@/components/settings/CloudSyncCard';
 import { calendarColor, calendarColorOptions } from '@/components/settings/calendarColors';
 import { SettingsDataPanel } from '@/components/settings/SettingsDataPanel';
+import { BackupActions } from '@/components/settings/BackupActions';
+import { MyDataPanel } from '@/components/settings/MyDataPanel';
+import type { DataDestination } from '@/components/settings/MyDataPanel';
+import type { CurriculumDataAction } from '@/components/curriculum/curriculumDataRequest';
 import { SemesterCountdown } from '@/components/settings/SemesterCountdown';
+import { paletteAccents } from '@/lib/theme';
+import type { CSSProperties } from 'react';
 import type { AcademicTerm } from '@/components/settings/academicTerms';
 import type { CalendarEvent, UserPreferences } from '@/types';
 import '@/components/settings/settingsDetails.css';
@@ -17,25 +23,39 @@ interface SettingsProps {
   onPreferencesChange: (preferences: UserPreferences) => void;
   events: CalendarEvent[];
   onSaveTerm: (term: AcademicTerm) => void;
+  onOpenDataDestination: (destination: DataDestination, action?: CurriculumDataAction) => void;
+  onRestored: () => void;
+  restored: boolean;
 }
 
-export function SettingsModal({ preferences, onPreferencesChange, events, onSaveTerm }: SettingsProps) {
+export function SettingsModal({ preferences, onPreferencesChange, events, onSaveTerm, onOpenDataDestination, onRestored, restored }: SettingsProps) {
   const { user, loading, authError, signInWithGoogle, signOut } = useAuth();
-  const [detail, setDetail] = useState<'colors' | 'privacy' | null>(null);
+  const [detail, setDetail] = useState<'colors' | 'privacy' | 'data' | null>(restored ? 'data' : null);
   const colorsId = useId();
   const privacyId = useId();
+  const dataId = useId();
   const setPreference = <K extends keyof UserPreferences>(key: K, value: UserPreferences[K]) => onPreferencesChange({ ...preferences, [key]: value });
   const displayName = user?.user_metadata.full_name ?? user?.user_metadata.name ?? user?.email?.split('@')[0] ?? 'Estudiante';
   const avatarUrl = user?.user_metadata.avatar_url ?? user?.user_metadata.picture;
+
+  const backup = { preferences, events, onRestored };
 
   return (
     <section className="page-section settings-page">
       <div className="page-heading">
         <div><span className="eyebrow">PERSONALIZA TU ESPACIO</span><div className="view-title"><h1>Ajustes</h1><HelpButton sectionId="ajustes" /></div><p>Haz que Claudelendario se sienta como tuyo.</p></div>
-        <div className="saved-pill"><Cloud size={14} />{user ? 'Cuenta conectada' : 'Guardado localmente'}</div>
+        <div className="settings-data-heading-actions">
+          <button className="ghost-button" type="button" aria-expanded={detail === 'data'} aria-controls={detail === 'data' ? dataId : undefined}
+            onClick={() => setDetail((current) => current === 'data' ? null : 'data')}>
+            <FolderOpen size={16} aria-hidden="true" /> Mis datos
+          </button>
+          <div className="saved-pill"><Cloud size={14} />{user ? 'Cuenta conectada' : 'Guardado localmente'}</div>
+        </div>
       </div>
+      {restored && <p className="backup-restored" role="status">Respaldo restaurado en este navegador.</p>}
       <div className="settings-grid">
         <div className="settings-main">
+          {detail === 'data' && <MyDataPanel id={dataId} backup={backup} onNavigate={onOpenDataDestination} />}
           <div className="settings-card">
             <div className="settings-card-heading">
               <div className="settings-heading-icon"><UserRound size={17} /></div>
@@ -55,21 +75,23 @@ export function SettingsModal({ preferences, onPreferencesChange, events, onSave
               <p className="auth-local-note">Estás usando el modo local. Inicia sesión para respaldar y sincronizar tus datos.</p>
             )}
             {user
-              ? <button type="button" className="google-button" onClick={() => void signOut()}>Cerrar sesión <ChevronRight size={15} /></button>
+              ? <button type="button" className="danger-button" onClick={() => void signOut()}>Cerrar sesión <ChevronRight size={15} /></button>
               : <button type="button" className="google-button" disabled={loading} onClick={() => void signInWithGoogle()}>
                 <span className="google-g" aria-hidden="true">G</span>{loading ? 'Cargando…' : 'Iniciar sesión con Google'} <ChevronRight size={15} />
               </button>}
             {authError && <p className="auth-error" role="alert">{authError}</p>}
+            <p><a className="underline" href="/privacidad.html" target="_blank" rel="noopener noreferrer">Política de privacidad</a></p>
           </div>
           <div className="settings-card">
             <div className="settings-card-heading"><div className="settings-heading-icon"><Palette size={17} /></div><div><h3>Apariencia</h3><p>Elige la atmósfera que te ayude a concentrarte.</p></div></div>
             <div className="theme-row"><div><strong>Tema</strong><small>Se adapta a tu preferencia</small></div><div className="theme-toggle"><button className={preferences.theme === 'light' ? 'theme-active' : ''} onClick={() => setPreference('theme', 'light')}><Sun size={15} />Claro</button><button className={preferences.theme === 'dark' ? 'theme-active' : ''} onClick={() => setPreference('theme', 'dark')}><Moon size={15} />Oscuro</button></div></div>
-            <div className="palette-section"><strong>Paleta de color</strong><div className="palette-options"><PaletteOption name="Limpio" colors={['#ffffff', '#e14a3b']} selected={preferences.palette === 'clean'} onClick={() => setPreference('palette', 'clean')} /><PaletteOption name="Claudelendario Clásico" colors={['#f3eee8', '#b9744f']} selected={preferences.palette === 'classic'} onClick={() => setPreference('palette', 'classic')} /><PaletteOption name="Personalizado" colors={[preferences.customAccent, '#f7f7f5']} selected={preferences.palette === 'custom'} onClick={() => setPreference('palette', 'custom')} /></div>{preferences.palette === 'custom' && <label className="color-picker-row">Color de acento<input type="color" value={preferences.customAccent} onChange={(event) => setPreference('customAccent', event.target.value)} /><code>{preferences.customAccent}</code></label>}</div>
+            <div className="palette-section"><strong>Paleta de color</strong><div className="palette-options"><PaletteOption name="Limpio" accent={paletteAccents.clean} selected={preferences.palette === 'clean'} onClick={() => setPreference('palette', 'clean')} /><PaletteOption name="Claudelendario Clásico" accent={paletteAccents.classic} selected={preferences.palette === 'classic'} onClick={() => setPreference('palette', 'classic')} /><PaletteOption name="Personalizado" accent={preferences.customAccent} selected={preferences.palette === 'custom'} onClick={() => setPreference('palette', 'custom')} /></div>{preferences.palette === 'custom' && <label className="color-picker-row">Color de acento<input type="color" value={preferences.customAccent} onChange={(event) => setPreference('customAccent', event.target.value)} /><code>{preferences.customAccent}</code></label>}</div>
           </div>
-          <div className="settings-card celebration-card"><div className="settings-card-heading"><div className="settings-heading-icon celebration-icon"><Sparkles size={17} /></div><div><h3>Modo Celebración</h3><p>Pequeños detalles cuando alcances un logro.</p></div><button className={`toggle ${preferences.celebration ? 'toggle-on' : ''}`} onClick={() => setPreference('celebration', !preferences.celebration)}><span /></button></div></div>
+          <div className="settings-card celebration-card"><div className="settings-card-heading"><div className="settings-heading-icon celebration-icon"><Sparkles size={17} /></div><div><h3>Modo Celebración</h3><p>Pequeños detalles cuando alcances un logro.</p></div><button type="button" className={`toggle ${preferences.celebration ? 'toggle-on' : ''}`} role="switch" aria-label="Modo Celebración" aria-checked={preferences.celebration} onClick={() => setPreference('celebration', !preferences.celebration)}><span /></button></div></div>
         </div>
         <aside className="settings-side">
           <CloudSyncCard />
+          {detail !== 'data' && detail !== 'privacy' && <div className="settings-card"><BackupActions preferences={preferences} events={events} /></div>}
           <GoogleCalendarSettings />
           <SemesterCountdown events={events} onSave={onSaveTerm} />
           <AppInstallationCard />
@@ -88,16 +110,19 @@ export function SettingsModal({ preferences, onPreferencesChange, events, onSave
                   onChange={(event) => setPreference('calendarColors', { ...preferences.calendarColors, [key]: event.target.value })} />
               </label>)}
             </div>
-            {preferences.calendarColors && <button type="button" className="ghost-button"
+            {preferences.calendarColors && <button type="button" className="danger-button"
               onClick={() => setPreference('calendarColors', undefined)}>Restablecer colores</button>}
           </section>}
-          {detail === 'privacy' && <SettingsDataPanel id={privacyId} />}
+          {detail === 'privacy' && <SettingsDataPanel id={privacyId} backup={backup} />}
         </aside>
       </div>
     </section>
   );
 }
 
-function PaletteOption({ name, colors, selected, onClick }: { name: string; colors: string[]; selected: boolean; onClick: () => void }) {
-  return <button className={`palette-option ${selected ? 'palette-selected' : ''}`} onClick={onClick}><div className="palette-preview" style={{ background: colors[0] }}><span style={{ background: colors[1] }} /><i style={{ background: colors[1] }} /><b style={{ background: colors[1] }} /></div><span>{name}</span>{selected && <Check size={14} />}</button>;
+function PaletteOption({ name, accent, selected, onClick }: { name: string; accent: string; selected: boolean; onClick: () => void }) {
+  return <button type="button" className={`palette-option ${selected ? 'palette-selected' : ''}`} aria-pressed={selected} onClick={onClick}>
+    <div className="palette-preview" aria-hidden="true" style={{ '--preview-accent': accent } as CSSProperties}><span /><i /><b /></div>
+    <span>{name}</span>{selected && <Check size={14} aria-hidden="true" />}
+  </button>;
 }

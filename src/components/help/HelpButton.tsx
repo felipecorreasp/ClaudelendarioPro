@@ -1,17 +1,19 @@
 import { BookOpen, ChevronLeft, ChevronRight, CircleHelp, X } from 'lucide-react';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useContext, useEffect, useId, useRef, useState } from 'react';
+import type { Page } from '@/types';
+import { TutorialSession } from './tutorialSession';
+import './tutorial.css';
 
 type TutorialStep = {
   title: string;
   instruction: string;
-  // The first label is the control to find. A real capture can replace the illustration.
+  // Try these labels in order when there is no dedicated anchor for the step.
   controls: readonly [string, ...string[]];
-  screenshot?: { src: string; alt: string };
 };
 
 type TutorialTopic = { title: string; steps: readonly TutorialStep[] };
 
-// Update the instructions and their illustrations together here.
+// Keep the instructions and the labels of the real controls together.
 const tutorials = {
   general: {
     title: 'Primeros pasos',
@@ -142,167 +144,247 @@ const tutorials = {
       { title: 'Consulta el estado de tu cuenta', instruction: 'Pulsa Cuenta para abrir Ajustes. En Guardado y sincronización puedes ver si tus datos ya están en la nube y revisar la hora de la última sincronización.', controls: ['Cuenta', 'Guardado y sincronización', 'Local y nube al día'] },
     ],
   },
+  datos: {
+    title: 'Tus datos',
+    steps: [
+      { title: 'El guardado es automático', instruction: 'Al editar eventos, notas o ajustes, la app guarda los cambios en este navegador. Vuelve con el mismo navegador y perfil para encontrarlos.', controls: ['Solo en este navegador'] },
+      { title: 'Comprueba dónde está tu copia', instruction: '«Solo en este navegador» indica que tus cambios están guardados aquí. Con Google y la sincronización activa, «Local y nube al día» confirma que tu cuenta tiene la misma copia.', controls: ['Local y nube al día'] },
+      { title: 'Descarga un respaldo', instruction: 'En Ajustes, abre Mis datos y pulsa Descargar respaldo completo (.json). Guarda el archivo en un lugar seguro.', controls: ['Descargar respaldo completo (.json)', 'Mis datos'] },
+      { title: 'Restaura un respaldo', instruction: 'En Mis datos, pulsa Restaurar desde archivo y elige tu JSON. Revisa la vista previa antes de confirmar. Restaurar reemplaza los datos de este navegador y, si sincronizas, puede actualizar también tu copia en la nube.', controls: ['Restaurar desde archivo', 'Mis datos'] },
+      { title: 'Importa o exporta una sección', instruction: 'Mis datos reúne la importación y exportación de malla, notas y horarios. En Calendario, usa Exportar .ics para descargar tus eventos. Para recuperar todo el espacio, usa el respaldo completo.', controls: ['Importar malla', 'Mis datos'] },
+    ],
+  },
 } as const satisfies Record<string, TutorialTopic>;
 
 export type HelpSectionId = keyof typeof tutorials;
 const topics = Object.keys(tutorials) as HelpSectionId[];
 
+const topicPages: Partial<Record<HelpSectionId, Page>> = {
+  calendario: 'calendar', notas_escolares: 'school-grades', horario_escolar: 'school-schedule',
+  paes: 'paes', notas_universitarias: 'university-grades', malla: 'curriculum',
+  horarios: 'schedule', progreso: 'progress', amigos: 'friends', ajustes: 'settings', datos: 'settings',
+};
+
+const pageLabels: Record<Page, string> = {
+  calendar: 'Calendario', 'school-grades': 'Notas Escolares', 'school-schedule': 'Horario escolar',
+  paes: 'Simulador PAES', 'university-grades': 'Notas Universitarias', curriculum: 'Malla Curricular',
+  schedule: 'Horarios', progress: 'Progreso', friends: 'Amigos', settings: 'Ajustes',
+};
+
+const sharedAnchors = {
+  mode: '.app-topbar .academic-switch',
+  create: '[data-tutorial="calendar-create"]',
+  status: '.app-topbar .sync-status-badge',
+  help: '.view-title button[aria-haspopup="dialog"]',
+};
+
+function stepLocation(topic: HelpSectionId, step: number) {
+  if (topic === 'general') {
+    return [
+      { selector: sharedAnchors.mode }, { page: 'calendar', selector: sharedAnchors.create },
+      { page: 'progress' }, { selector: sharedAnchors.status }, { selector: sharedAnchors.help },
+    ][step] as { page?: Page; selector?: string };
+  }
+  if (topic === 'calendario' && step === 0) return { page: 'calendar' as const, selector: '.view-switcher' };
+  if (topic === 'calendario' && (step === 1 || step === 2)) return { page: 'calendar' as const, selector: sharedAnchors.create };
+  if (topic === 'datos') {
+    if (step < 2) return { selector: sharedAnchors.status };
+    return { page: 'settings' as const, selector: step === 2 ? '[data-tutorial="backup-download"]'
+      : step === 3 ? '[data-tutorial="backup-restore"]' : undefined };
+  }
+  return { page: topic === 'progreso' && step < 2 ? 'calendar' as const : topicPages[topic] };
+}
+
+function tutorialLabel(value: string) {
+  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/\s+/g, ' ').trim().replace(/^\+\s*/, '').toLowerCase();
+}
+
+function isVisible(element: HTMLElement) {
+  if (element.closest('.interactive-tutorial, [hidden], [aria-hidden="true"]')) return false;
+  const bounds = element.getBoundingClientRect();
+  return bounds.width > 0 && bounds.height > 0 && getComputedStyle(element).visibility === 'visible';
+}
+
+function findControl(selector: string | undefined, labels: readonly string[]) {
+  const scope = document.querySelector('.app-shell') ?? document;
+  if (selector) {
+    const anchor = Array.from(scope.querySelectorAll<HTMLElement>(selector)).find(isVisible);
+    if (anchor) return anchor;
+  }
+  const controls = Array.from(scope.querySelectorAll<HTMLElement>('button, a, label, summary, h1, h2, h3, h4, [data-tutorial]'));
+  for (const label of labels.flatMap((item) => item.split(/\s+(?:·|\/)\s+/))) {
+    const expected = tutorialLabel(label);
+    const match = controls.find((element) =>
+      [element.getAttribute('aria-label'), element.textContent, element.title].some((name) =>
+        name && tutorialLabel(name) === expected) && isVisible(element));
+    if (match) return match;
+  }
+}
+
+export function TutorialProvider({ children, page, onNavigate }: {
+  children: React.ReactNode;
+  page: Page;
+  onNavigate: (page: Page) => void;
+}) {
+  const [session, setSession] = useState<{ topic: HelpSectionId; opening: number } | null>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
+
+  return <TutorialSession.Provider value={{ topic: session?.topic ?? null, open: (next, button) => {
+    trigger.current = button;
+    setSession((current) => ({ topic: next, opening: (current?.opening ?? 0) + 1 }));
+  } }}>
+    {children}
+    {session && <Tutorial key={session.opening} initialTopic={session.topic} page={page} onNavigate={onNavigate} onClose={() => {
+      setSession(null);
+      trigger.current?.focus({ preventScroll: true });
+    }} />}
+  </TutorialSession.Provider>;
+}
+
 export function HelpButton({ sectionId }: { sectionId: HelpSectionId }) {
+  const session = useContext(TutorialSession);
   const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
   const label = 'Ayuda: ' + tutorials[sectionId].title;
   return <>
-    <button type="button" className="icon-button" aria-label={label} aria-haspopup="dialog"
-      aria-expanded={open} title={label} onClick={() => setOpen(true)}>
+    <button ref={trigger} type="button" className="icon-button" aria-label={label} aria-haspopup="dialog"
+      aria-expanded={session ? session.topic === sectionId : open} title={label}
+      onClick={(event) => session ? session.open(sectionId, event.currentTarget) : setOpen(true)}>
       <CircleHelp size={19} aria-hidden="true" />
     </button>
-    {open && <Tutorial key={sectionId} initialTopic={sectionId} onClose={() => setOpen(false)} />}
+    {!session && open && <Tutorial key={sectionId} initialTopic={sectionId} onClose={() => {
+      setOpen(false);
+      trigger.current?.focus({ preventScroll: true });
+    }} />}
   </>;
 }
 
-function Tutorial({ initialTopic, onClose }: { initialTopic: HelpSectionId; onClose: () => void }) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
+type Spotlight = { left: number; top: number; width: number; height: number; nearBottom: boolean; nearRight: boolean };
+
+function useSpotlight(page: Page | undefined, destination: Page | undefined, selector: string | undefined, controls: readonly string[]) {
+  const [spotlight, setSpotlight] = useState<Spotlight | null>(null);
+  useEffect(() => {
+    let frame = 0;
+    let previousElement: HTMLElement | undefined;
+    function update() {
+      frame = 0;
+      const target = (!destination || !page || page === destination) && !document.querySelector('dialog[open]')
+        ? findControl(selector, controls) : undefined;
+      if (!target) {
+        setSpotlight(null);
+        previousElement = undefined;
+        return;
+      }
+      const bounds = target.getBoundingClientRect();
+      const headerBottom = target.closest('.app-topbar') ? 0
+        : document.querySelector('.app-topbar')?.getBoundingClientRect().bottom ?? 0;
+      if (target !== previousElement && (bounds.top < headerBottom || bounds.bottom > window.innerHeight)) {
+        target.scrollIntoView({ block: 'center', inline: 'nearest' });
+      }
+      previousElement = target;
+      const rect = target.getBoundingClientRect();
+      const left = Math.max(3, rect.left - 4);
+      const top = Math.max(3, headerBottom, rect.top - 4);
+      const right = Math.min(window.innerWidth - 3, rect.right + 4);
+      const bottom = Math.min(window.innerHeight - 3, rect.bottom + 4);
+      if (right <= left || bottom <= top) {
+        setSpotlight(null);
+        return;
+      }
+      const next = { left, top, width: right - left, height: bottom - top,
+        nearBottom: (top + bottom) / 2 > window.innerHeight / 2, nearRight: (left + right) / 2 > window.innerWidth / 2 };
+      setSpotlight((current) => current && Object.keys(next).every((key) =>
+        next[key as keyof Spotlight] === current[key as keyof Spotlight]) ? current : next);
+    }
+    function schedule() { if (!frame) frame = window.requestAnimationFrame(update); }
+    const observer = new MutationObserver(schedule);
+    observer.observe(document.querySelector('.app-shell') ?? document.body, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'open', 'hidden', 'aria-expanded'],
+    });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('scroll', schedule, true);
+    update();
+    return () => {
+      window.removeEventListener('scroll', schedule, true);
+      window.removeEventListener('resize', schedule);
+      observer.disconnect();
+      window.cancelAnimationFrame(frame);
+    };
+  }, [page, destination, selector, controls]);
+  return spotlight;
+}
+
+function Tutorial({ initialTopic, page, onNavigate, onClose }: {
+  initialTopic: HelpSectionId;
+  page?: Page;
+  onNavigate?: (page: Page) => void;
+  onClose: () => void;
+}) {
+  const panel = useRef<HTMLElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const [position, setPosition] = useState({ topic: initialTopic, step: 0 });
   const { topic, step } = position;
   const content: TutorialTopic = tutorials[topic];
   const current = content.steps[step];
   const lastStep = step === content.steps.length - 1;
+  const { page: destination, selector } = stepLocation(topic, step);
+  const spotlight = useSpotlight(page, destination, selector, current.controls);
 
+  useEffect(() => { panel.current?.focus({ preventScroll: true }); }, []);
   useEffect(() => {
-    const dialog = dialogRef.current;
-    dialog?.showModal();
-    return () => dialog?.close();
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !event.defaultPrevented && !document.querySelector('dialog[open]')) {
+        event.preventDefault();
+        event.stopPropagation();
+        closeRef.current?.click();
+      }
+    };
+    window.addEventListener('keydown', handleEscape, true);
+    return () => window.removeEventListener('keydown', handleEscape, true);
   }, []);
 
   function goTo(next: number) {
     setPosition({ topic, step: Math.min(Math.max(next, 0), content.steps.length - 1) });
   }
 
-  function close() {
-    dialogRef.current?.close();
-    onClose();
-  }
-
-  return <dialog ref={dialogRef} className="interactive-tutorial" aria-labelledby={titleId} onCancel={(event) => {
-    event.preventDefault();
-    close();
-  }}>
-    <style>{tutorialStyles}</style>
-    <header className="tutorial-header">
-      <div><BookOpen size={18} aria-hidden="true" /><h2 id={titleId}>Tutorial interactivo</h2></div>
-      <button type="button" className="icon-button" aria-label="Cerrar tutorial" onClick={close}><X size={19} aria-hidden="true" /></button>
-    </header>
-    <div className="tutorial-body">
-      <nav className="tutorial-index" aria-label="Pasos de la guía">
-        <label>Tema<select value={topic} onChange={(event) => setPosition({ topic: event.target.value as HelpSectionId, step: 0 })}>
+  return <>
+    {spotlight && <div className="tutorial-spotlight" aria-hidden="true" style={{
+      left: spotlight.left, top: spotlight.top, width: spotlight.width, height: spotlight.height,
+    }} />}
+    <aside ref={panel} className="interactive-tutorial" role="dialog" aria-labelledby={titleId} tabIndex={-1}
+      data-top={spotlight?.nearBottom || undefined} data-left={spotlight?.nearRight || undefined}>
+      <header className="tutorial-header">
+        <div><BookOpen size={17} aria-hidden="true" /><h2 id={titleId}>Tutorial interactivo</h2></div>
+        <button ref={closeRef} type="button" className="icon-button" aria-label="Cerrar tutorial" onClick={onClose}><X size={18} aria-hidden="true" /></button>
+      </header>
+      <div className="tutorial-body">
+        <label className="tutorial-topic">Tema<select value={topic} onChange={(event) => setPosition({ topic: event.target.value as HelpSectionId, step: 0 })}>
           {topics.map((id) => <option key={id} value={id}>{tutorials[id].title}</option>)}
         </select></label>
-        <ol>{content.steps.map(({ title }, index) => <li key={title}>
-          <button type="button" aria-current={index === step ? 'step' : undefined} onClick={() => goTo(index)}>
-            <span aria-hidden="true">{index + 1}</span>{title}
-          </button>
-        </li>)}</ol>
-      </nav>
-      <section className="tutorial-step" aria-label="Paso actual">
-        <div aria-live="polite" aria-atomic="true">
+        <section className="tutorial-step" aria-label="Paso actual" aria-live="polite" aria-atomic="true">
           <p className="tutorial-step-count">Paso {step + 1} de {content.steps.length}</p>
           <h3>{current.title}</h3>
-          <p className="tutorial-instruction">{current.instruction}</p>
+          <p>{current.instruction}</p>
+        </section>
+        {destination && page !== destination && onNavigate && <button type="button" className="ghost-button"
+          onClick={() => onNavigate(destination)}>Ir a {pageLabels[destination]}</button>}
+        {spotlight && <p className="tutorial-spotlight-caption"><span aria-hidden="true" /> El control está resaltado en la pantalla.</p>}
+      </div>
+      <footer className="tutorial-footer">
+        <nav className="tutorial-steps" aria-label="Pasos de la guía">
+          {content.steps.map(({ title }, index) => <button key={title} type="button" aria-label={title}
+            aria-current={index === step ? 'step' : undefined} title={title} onClick={() => goTo(index)}>{index + 1}</button>)}
+        </nav>
+        <div className="tutorial-actions">
+          <button type="button" className="ghost-button" disabled={step === 0} onClick={() => goTo(step - 1)}>
+            <ChevronLeft size={15} aria-hidden="true" /> Anterior
+          </button>
+          <button type="button" className="primary-button" onClick={lastStep ? onClose : () => goTo(step + 1)}>
+            {lastStep ? 'Finalizar' : 'Siguiente'}{!lastStep && <ChevronRight size={15} aria-hidden="true" />}
+          </button>
         </div>
-        <figure className="tutorial-figure">
-          {current.screenshot ? <img src={current.screenshot.src} alt={current.screenshot.alt} />
-            : <div className="tutorial-preview" role="img" aria-label={`En ${content.title}, busca ${current.controls[0]}.`}>
-              <div className="tutorial-preview-title">{content.title}</div>
-              <div className="tutorial-preview-controls">{current.controls.map((control, index) => (
-                <span key={control} className={index === 0 ? 'tutorial-highlight' : undefined}>{control}</span>
-              ))}</div>
-            </div>}
-          <figcaption>{current.screenshot ? 'Captura de la app' : 'Vista ilustrada del paso'}</figcaption>
-        </figure>
-      </section>
-    </div>
-    <footer className="tutorial-footer">
-      <progress value={step + 1} max={content.steps.length} aria-label="Avance de la guía" />
-      <button type="button" className="ghost-button" disabled={step === 0} onClick={() => goTo(step - 1)}>
-        <ChevronLeft size={16} aria-hidden="true" /> Anterior
-      </button>
-      <button type="button" className="primary-button" onClick={lastStep ? close : () => goTo(step + 1)}>
-        {lastStep ? 'Finalizar' : 'Siguiente'}{!lastStep && <ChevronRight size={16} aria-hidden="true" />}
-      </button>
-    </footer>
-  </dialog>;
+      </footer>
+    </aside>
+  </>;
 }
-
-const tutorialStyles = `
-.interactive-tutorial {
-  width: min(48rem, calc(100% - 1.5rem));
-  max-height: calc(100dvh - 1.5rem);
-  max-width: none;
-  margin: auto;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: 0 1rem 3rem #0003;
-}
-.interactive-tutorial[open] { display: flex; flex-direction: column; }
-.interactive-tutorial::backdrop { background: #0007; }
-.interactive-tutorial :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.tutorial-header, .tutorial-footer {
-  display: flex; align-items: center; gap: 0.6rem;
-  padding: 0.75rem 1.1rem; background: var(--panel);
-}
-.tutorial-header { justify-content: space-between; border-bottom: 1px solid var(--line); }
-.tutorial-header > div { display: flex; align-items: center; gap: 0.6rem; }
-.tutorial-header h2 { margin: 0; font: 700 1.05rem 'Space Grotesk', sans-serif; }
-.tutorial-body { display: grid; grid-template-columns: 13rem minmax(0, 1fr); overflow: auto; }
-.tutorial-index { min-width: 0; padding: 1rem 0.8rem; border-right: 1px solid var(--line); }
-.tutorial-index label { display: grid; gap: 0.3rem; font-size: 0.75rem; font-weight: 600; }
-.tutorial-index select {
-  width: 100%; min-height: 2.25rem; padding: 0.3rem; border: 1px solid var(--line);
-  border-radius: 6px; background: var(--surface); color: var(--text); font: inherit;
-}
-.tutorial-index ol { list-style: none; display: grid; gap: 0.3rem; margin: 0.8rem 0 0; padding: 0; }
-.tutorial-index li button {
-  width: 100%; min-height: 2.25rem; display: flex; align-items: center; gap: 0.45rem;
-  padding: 0.35rem; text-align: left; border: 1px solid transparent; border-radius: 6px;
-  background: transparent; color: var(--text); font-size: 0.75rem;
-}
-.tutorial-index button span {
-  flex: 0 0 1.15rem; display: grid; place-items: center; min-height: 1.15rem;
-  border: 1px solid var(--line); border-radius: 50%; font-size: 0.65rem;
-}
-.tutorial-index button:hover { background: var(--panel); }
-.tutorial-index button[aria-current='step'] { background: var(--soft); border-color: var(--line); font-weight: 700; }
-.tutorial-step { min-width: 0; padding: clamp(0.95rem, 3vw, 1.5rem); }
-.tutorial-step-count { color: var(--muted); margin: 0 0 0.25rem; font-size: 0.75rem; font-weight: 600; }
-.tutorial-step h3 { margin: 0; font: 700 clamp(1.2rem, 3vw, 1.55rem)/1.25 'Space Grotesk', sans-serif; }
-.tutorial-instruction { margin: 0.55rem 0 0; font-size: 0.9rem; line-height: 1.55; }
-.tutorial-figure { margin: 1rem 0 0; }
-.tutorial-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
-.tutorial-figure figcaption { padding-top: 0.35rem; color: var(--muted); font-size: 0.7rem; }
-.tutorial-preview { border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--panel); }
-.tutorial-preview-title {
-  padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--line); background: var(--surface);
-  font: 700 0.8rem 'Space Grotesk', sans-serif;
-}
-.tutorial-preview-controls { display: flex; flex-wrap: wrap; align-content: center; gap: 0.5rem; min-height: 6rem; padding: 0.8rem; }
-.tutorial-preview-controls span {
-  padding: 0.42rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font-size: 0.75rem;
-}
-.tutorial-preview-controls .tutorial-highlight {
-  border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); font-weight: 700;
-}
-.tutorial-footer { flex-wrap: wrap; justify-content: flex-end; border-top: 1px solid var(--line); }
-.tutorial-footer progress { flex: 1 1 4rem; max-width: 9rem; height: 0.45rem; margin-right: auto; accent-color: var(--accent); }
-.tutorial-footer button:disabled { opacity: 0.5; cursor: default; }
-@media (max-width: 560px) {
-  .tutorial-body { grid-template-columns: minmax(0, 1fr); }
-  .tutorial-index { border-right: 0; border-bottom: 1px solid var(--line); }
-  .tutorial-index ol { display: flex; overflow-x: auto; padding: 0.15rem; }
-  .tutorial-index li { flex: 1 0 7rem; }
-  .tutorial-index li button { height: 100%; }
-}
-`;

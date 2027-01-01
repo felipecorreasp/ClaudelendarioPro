@@ -1,0 +1,21 @@
+.uni-period-controls,
+.uni-admission-year {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.uni-period-controls { justify-content: flex-start; }
+.uni-period-controls label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+.uni-admission-year input {
+  width: 5.5rem;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.uni-course-management { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }

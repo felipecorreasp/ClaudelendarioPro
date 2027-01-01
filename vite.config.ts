@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 const pwaAssets = ['manifest.webmanifest', 'icons/app-192.png', 'icons/app-512.png',
-  'icons/apple-touch-icon.png', 'icons/app-maskable-512.png'];
+  'icons/apple-touch-icon.png', 'icons/app-maskable-512.png', 'icons/favicon-minerva.png', 'icons/minerva-blue.png'];
 
 // https://vitejs.dev/config/
 export default defineConfig({

@@ -57,7 +57,7 @@ export function SchoolGradeSheet({ year, period, onChange, onSettings }: {
   }, [organizing]);
   const sections = schoolSections(year.subjects);
   if (period === 'annual') {
-    return <div className="grade-sheet-scroll school-sheet-scroll"><table className="grade-sheet school-grade-sheet">
+    return <div className="grade-sheet-scroll school-sheet-scroll" role="region" aria-label="Tabla del resumen anual" tabIndex={0}><table className="grade-sheet school-grade-sheet">
       <thead><tr><th scope="col">Asignatura</th><th scope="col">Primer semestre</th><th scope="col">Segundo semestre</th><th scope="col">Anual</th></tr></thead>
       {sections.map(({ area, rows }) => {
         const grades = semesters.map((term) => semesterGrade(rows.flatMap(({ subject }) => subject[term])));
@@ -165,7 +165,7 @@ export function SchoolGradeSheet({ year, period, onChange, onSettings }: {
         {count > 1 && <button className="ghost-button" type="button" onClick={() => { changeCount(count - 1); setShowUnassigned(true); }} title="Sus notas pasan a Sin informativa">Quitar última</button>}
       </div>
       <p className="grade-sheet-help">Edita en la celda o pega un bloque desde Excel dentro de una informativa. Los promedios de cada bloque son de referencia.</p>
-      <div className="grade-sheet-scroll school-sheet-scroll">
+      <div className="grade-sheet-scroll school-sheet-scroll" role="region" aria-label="Tabla de notas" tabIndex={0}>
         <table className="grade-sheet school-grade-sheet" aria-label="Notas del semestre">
           <thead><tr>
             <th scope="col">Área o asignatura</th>

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import {
-  appStorageChange, applyCloudSnapshot, getLocalSnapshot, isAppStorageKey, markAccountLinked,
-  nextUpdatedAt, parseAppState, readSyncMetadata, sameAppState, selectLocalAccount, stampLocalSnapshot, updatedAtTime,
+  appStorageChange, applyCloudSnapshot, claimLocalAccount, getLocalSnapshot, isAppStorageKey, markAccountLinked,
+  nextUpdatedAt, parseAppState, readSyncMetadata, sameAppState, stampLocalSnapshot, updatedAtTime,
 } from '@/lib/storage';
 import type { AppSnapshot } from '@/lib/storage';
 import { chooseSyncDirection, sameSnapshot } from './syncDecision';
@@ -46,7 +46,7 @@ function syncError(error: unknown) {
   return String(error || 'No se pudo conectar con Supabase.');
 }
 
-export function useCloudSync(userId: string | null) {
+export function useCloudSync(userId: string | null, generation: number) {
   const [view, setView] = useState(() => initialView(userId));
   const [workspaceVersion, setWorkspaceVersion] = useState(0);
   const actions = useRef<{
@@ -55,6 +55,7 @@ export function useCloudSync(userId: string | null) {
     requestReview: (choice: SyncChoice) => void;
     cancelReview: () => void;
     resolve: (choice: SyncChoice) => Promise<boolean>;
+    stop: () => Promise<void>;
   }>();
 
   useEffect(() => {
@@ -86,6 +87,7 @@ export function useCloudSync(userId: string | null) {
     }
 
     async function saveCloud(snapshot: CloudSnapshot, previous: CloudSnapshot | null) {
+      if (abort.signal.aborted || readSyncMetadata().ownerId !== accountId) return false;
       if (!previous) {
         const { error } = await client.from('user_app_state').insert({
           user_id: accountId, state_json: snapshot.state, updated_at: snapshot.updated_at,
@@ -143,10 +145,10 @@ export function useCloudSync(userId: string | null) {
       publish({ status: { kind: 'saving' }, resolving: operation?.type === 'confirm' });
       let succeeded = false;
       try {
-        if (selectLocalAccount(accountId)) setWorkspaceVersion((version) => version + 1);
+        claimLocalAccount(accountId);
         for (let attempt = 0; attempt < 4; attempt++) {
           const cloud = await readCloud();
-          if (abort.signal.aborted) return false;
+          if (abort.signal.aborted || readSyncMetadata().ownerId !== accountId) return false;
           const local = getLocalSnapshot();
           if (operation?.type === 'review') {
             showReview(local, cloud, 'manual', operation.choice);
@@ -170,7 +172,7 @@ export function useCloudSync(userId: string | null) {
           } else {
             const snapshot = { state: local.state, updated_at: nextUpdatedAt(local.updated_at, cloud?.updated_at ?? null) };
             if (!await saveCloud(snapshot, cloud)) continue;
-            if (abort.signal.aborted) return false;
+            if (abort.signal.aborted || readSyncMetadata().ownerId !== accountId) return false;
             finish(snapshot, false, local);
           }
           succeeded = true;
@@ -234,7 +236,12 @@ export function useCloudSync(userId: string | null) {
       publish({ review: null });
       void reconcile();
     };
-    actions.current = { retry, flush, requestReview, cancelReview, resolve: (choice) => reconcile({ type: 'confirm', choice }) };
+    const stop = async () => {
+      abort.abort();
+      clearTimeout(timer);
+      await activeReconcile;
+    };
+    actions.current = { retry, flush, requestReview, cancelReview, stop, resolve: (choice) => reconcile({ type: 'confirm', choice }) };
     window.addEventListener(appStorageChange, change);
     window.addEventListener('storage', onStorage);
     window.addEventListener('online', retry);
@@ -247,13 +254,14 @@ export function useCloudSync(userId: string | null) {
       window.removeEventListener('storage', onStorage);
       window.removeEventListener('online', retry);
     };
-  }, [userId]);
+  }, [userId, generation]);
 
   return {
     ...(view.userId === userId ? view : initialView(userId)),
     workspaceVersion,
     retry: () => actions.current?.retry(),
     flush: () => actions.current?.flush() ?? Promise.resolve(false),
+    stop: () => actions.current?.stop() ?? Promise.resolve(),
     requestReview: (choice: SyncChoice) => actions.current?.requestReview(choice),
     cancelReview: () => actions.current?.cancelReview(),
     resolve: async (choice: SyncChoice) => { await actions.current?.resolve(choice); },

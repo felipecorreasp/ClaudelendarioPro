@@ -22,16 +22,16 @@
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-overlay);
   background: var(--surface);
   color: var(--text);
-  box-shadow: 0 18px 45px #24232136;
+  box-shadow: var(--shadow-overlay);
 }
 
-.curriculum-import::backdrop { background: #24232160; }
+.curriculum-import::backdrop { background: var(--backdrop); }
 .curriculum-import[open] { display: flex; flex-direction: column; }
 .curriculum-import form { display: flex; flex-direction: column; min-height: 0; }
-.curriculum-import :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.curriculum-import :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 .curriculum-import-heading,
 .curriculum-import-footer {
@@ -42,47 +42,51 @@
 }
 
 .curriculum-import-heading { justify-content: space-between; border-bottom: 1px solid var(--line); }
-.curriculum-import-heading h3 { margin: 0; font: 600 16px 'Space Grotesk', sans-serif; }
+.curriculum-import-heading h3 { margin: 0; font: 600 16px var(--font-display); }
 .curriculum-import-footer { justify-content: flex-end; border-top: 1px solid var(--line); }
 .curriculum-import-footer span { margin-right: auto; color: var(--muted); font-size: 12px; }
 .curriculum-import-footer button:disabled { opacity: .55; cursor: default; }
 
 .curriculum-import-body { overflow: auto; padding: 16px 18px; font-size: 12px; }
 .curriculum-import-body p { margin: 0 0 10px; }
+.curriculum-import-primary { margin-bottom: 12px; }
+.curriculum-import-advanced { margin-bottom: 12px; border: 1px solid var(--line); border-radius: var(--radius-control); padding: 9px 11px; }
+.curriculum-import-advanced > summary { cursor: pointer; font-weight: 600; }
+.curriculum-import-advanced[open] > summary { margin-bottom: 10px; }
 .curriculum-import-format { display: block; margin-bottom: 12px; color: var(--muted); overflow-wrap: anywhere; }
 .curriculum-import-source { display: grid; gap: 5px; }
 .curriculum-import textarea,
 .curriculum-import select {
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: var(--surface);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-control);
+  background-color: var(--field-bg);
   color: var(--text);
-  padding: 7px 9px;
+  padding: var(--control-padding);
 }
 
 .curriculum-import textarea { width: 100%; min-height: 90px; resize: vertical; font: 12px/1.45 ui-monospace, monospace; }
 .curriculum-import-controls { margin: 10px 0 14px; }
 .curriculum-import-file { position: relative; display: inline-flex; align-items: center; overflow: hidden; }
-.curriculum-import-file:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.curriculum-import-file:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .curriculum-import-file input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
 .curriculum-import-separator { display: flex; align-items: center; gap: 6px; }
 .curriculum-import-separator select { font: inherit; }
-.curriculum-import-badge { padding: 4px 8px; border-radius: 12px; background: var(--soft); font-size: 11px; }
+.curriculum-import-badge { padding: 4px 8px; border-radius: var(--radius-pill); background: var(--soft); font-size: 11px; }
 .curriculum-import-file-name { color: var(--muted); overflow-wrap: anywhere; }
 .curriculum-import-errors { margin-bottom: 12px; padding: 8px 10px; border-left: 3px solid var(--accent); background: var(--panel); }
 .curriculum-import-errors ul { max-height: 160px; overflow: auto; margin: 4px 0 0; padding-left: 18px; list-style: disc; }
 
-.curriculum-import-preview { max-height: 235px; overflow: auto; border: 1px solid var(--line); border-radius: 7px; }
+.curriculum-import-preview { max-height: 235px; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius-card); }
 .curriculum-import-preview table { width: 100%; border-spacing: 0; text-align: left; }
-.curriculum-import-preview :is(th, td) { border-bottom: 1px solid var(--line); padding: 6px 8px; }
+.curriculum-import-preview :is(th, td) { border-bottom: 1px solid var(--line); padding: var(--table-cell-padding); }
 .curriculum-import-preview th { position: sticky; top: 0; background: var(--panel); }
 .curriculum-import-preview td:last-child { white-space: nowrap; }
 
 .curriculum-editable-preview { display: grid; gap: 12px; }
-.curriculum-editable-preview fieldset { min-width: 0; margin: 0; padding: 9px; border: 1px solid var(--line); border-radius: 7px; }
+.curriculum-editable-preview fieldset { min-width: 0; margin: 0; padding: 9px; border: 1px solid var(--line); border-radius: var(--radius-card); }
 .curriculum-editable-preview legend { padding-inline: 5px; font-weight: 650; }
 .curriculum-editable-preview label { display: grid; min-width: 0; gap: 3px; color: var(--muted); font-size: 11px; }
-.curriculum-editable-preview input { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 5px; padding: 5px; background: var(--surface); color: var(--text); }
+.curriculum-editable-preview input { width: 100%; min-width: 0; border: 1px solid var(--line-control); border-radius: var(--radius-control); padding: var(--control-padding); background-color: var(--field-bg); color: var(--text); }
 .curriculum-preview-semester { max-width: 155px; margin-bottom: 7px; }
 .curriculum-preview-row { display: grid; grid-template-columns: 75px minmax(120px, 1fr) 68px auto; align-items: end; gap: 7px; padding: 7px 0; border-top: 1px solid var(--line); }
 .curriculum-preview-row strong { align-self: center; }

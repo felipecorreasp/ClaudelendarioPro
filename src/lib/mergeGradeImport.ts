@@ -2,7 +2,7 @@ import { levels } from '@/lib/schoolGrades';
 import type { Level, SchoolYear } from '@/lib/schoolGrades';
 import { finalCourseGrade } from '@/lib/universityGrades';
 import type { TrackedCourse } from '@/lib/universityGrades';
-import type { CurriculumCourse, UniversityAssessment } from '@/types';
+import type { CurriculumCategory, CurriculumCourse, UniversityAssessment } from '@/types';
 import { normalizeLabel, universityImportKey } from '@/lib/gradeImport';
 import type { ImportMode, SchoolImport, UniversityImport } from '@/lib/gradeImport';
 
@@ -10,9 +10,13 @@ export type SchoolYears = Record<Level, SchoolYear>;
 
 export interface UniversityGradeState {
   curriculum: CurriculumCourse[];
+  curriculumCategories?: CurriculumCategory[];
   tracked: TrackedCourse[];
   showWorkbook: boolean;
   detailsReady?: boolean;
+  admissionYear?: number;
+  projectionYear?: number;
+  excludedCurriculumIds?: string[];
 }
 
 export function mergeSchoolImport(current: SchoolYears, rows: SchoolImport[], mode: ImportMode): SchoolYears {
@@ -71,6 +75,7 @@ export function mergeUniversityImport(current: UniversityGradeState, rows: Unive
     ? { ...row, note: '', status: 'Pendiente' }
     : { ...row });
   const tracked = mode === 'replace' ? [] : [...current.tracked];
+  const excluded = new Set(current.excludedCurriculumIds);
   const groups = new Map<string, UniversityImport[]>();
 
   for (const row of rows) {
@@ -117,6 +122,7 @@ export function mergeUniversityImport(current: UniversityGradeState, rows: Unive
     else tracked[currentIndex] = course;
 
     if (row) {
+      excluded.delete(row.id);
       row.credits = credits;
       const final = recorded ?? finalCourseGrade(course.assessments, course);
       if (final !== null && !row.note.trim()) {
@@ -127,5 +133,5 @@ export function mergeUniversityImport(current: UniversityGradeState, rows: Unive
       }
     }
   }
-  return { ...current, curriculum, tracked, showWorkbook: mode === 'append' && current.showWorkbook };
+  return { ...current, curriculum, tracked, excludedCurriculumIds: [...excluded], showWorkbook: mode === 'append' && current.showWorkbook };
 }

@@ -1,29 +1,39 @@
 import { Download, Upload, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { cellText, changeHeader, conflictingCredits, fieldsFor, hasOriginalLayout, parseSheet, setupSheet, universityPeriod } from '@/lib/gradeImport';
-import type { ImportKind, ImportMode, ImportRow, SheetData, SheetSetup } from '@/lib/gradeImport';
+import type { GradeImportDefaults, ImportKind, ImportMode, ImportRow, SheetData, SheetSetup } from '@/lib/gradeImport';
 import { downloadGradeTemplate, readGradeWorkbook } from '@/lib/gradeWorkbook';
 import { formatGrade, levels, periodLabels } from '@/lib/schoolGrades';
 import type { Level, Period } from '@/lib/schoolGrades';
 
 interface Props {
   kind: ImportKind;
-  defaults: Pick<SheetSetup, 'level' | 'schoolPeriod' | 'universityPeriod'>;
+  defaults: GradeImportDefaults;
   onImport: (rows: ImportRow[], mode: ImportMode) => void;
 }
 
-export function GradeImportActions(props: Props) {
+export function GradeImportActions({ children, ...props }: Props & { children?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState('');
   const [downloadError, setDownloadError] = useState('');
   return (
     <div className="grade-import-actions">
-      <button className="ghost-button" type="button" onClick={() => { setStatus(''); setOpen(true); }}><Upload size={15} />Importar archivo</button>
-      <button className="ghost-button" type="button" onClick={async () => {
+      <button className="ghost-button" type="button" aria-label="Importar archivo" onClick={() => { setStatus(''); setOpen(true); }}>
+        <Upload size={15} aria-hidden="true" />
+        <span className="grade-import-full-label">Importar archivo</span>
+        {props.kind === 'school' && <span className="school-import-short-label" aria-hidden="true">Importar</span>}
+      </button>
+      <button className="ghost-button" type="button" aria-label="Descargar plantilla (.xlsx)" onClick={async () => {
         setDownloadError('');
         try { await downloadGradeTemplate(props.kind); }
         catch { setDownloadError('No se pudo descargar la plantilla. Intenta de nuevo.'); }
-      }}><Download size={15} />Descargar plantilla (.xlsx)</button>
+      }}>
+        <Download size={15} aria-hidden="true" />
+        <span className="grade-import-full-label">Descargar plantilla (.xlsx)</span>
+        {props.kind === 'school' && <span className="school-import-short-label" aria-hidden="true">Plantilla (.xlsx)</span>}
+      </button>
+      {children}
       {status && <small role="status">{status}</small>}
       {downloadError && <small role="alert">{downloadError}</small>}
       {open && <GradeImportDialog {...props} onClose={() => setOpen(false)} onImport={(rows, mode) => {
@@ -104,7 +114,7 @@ function GradeImportDialog({ kind, defaults, onImport, onClose }: Props & { onCl
     <dialog className="composer-panel grade-import-modal" ref={dialogRef} aria-labelledby="grade-import-title" onCancel={onClose}>
       <div className="composer-top">
         <h2 id="grade-import-title">Importar notas desde Excel/CSV</h2>
-        <button type="button" aria-label="Cerrar" onClick={onClose}><X size={18} /></button>
+        <button type="button" className="icon-button" aria-label="Cerrar" onClick={onClose}><X size={18} /></button>
       </div>
       <label className="grade-import-file">
         Archivo de notas (.xlsx, .xls o .csv)
@@ -181,7 +191,8 @@ function GradeImportDialog({ kind, defaults, onImport, onClose }: Props & { onCl
                 </select>
               </label>
             </div>}
-            {kind === 'university' && <UniversityPeriodInput key={sheet.name} value={setup.universityPeriod} onChange={(value) => update({ universityPeriod: value })} />}
+            {kind === 'university' && <UniversityPeriodInput key={sheet.name} value={setup.universityPeriod} admissionYear={setup.admissionYear}
+              onChange={(value) => update({ universityPeriod: value })} />}
           </fieldset>
 
           <div className="grade-import-preview">
@@ -241,14 +252,14 @@ function columnName(index: number): string {
   return index < 26 ? current : columnName(Math.floor(index / 26) - 1) + current;
 }
 
-function UniversityPeriodInput({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+function UniversityPeriodInput({ value, admissionYear, onChange }: { value: string; admissionYear?: number; onChange: (value: string) => void }) {
   const [text, setText] = useState(value);
-  const invalid = !universityPeriod(text);
+  const invalid = !universityPeriod(text, admissionYear);
   return (
     <label className="grade-import-header-row">Semestre si falta en la fila
       <input value={text} aria-invalid={invalid} onChange={(event) => {
         setText(event.target.value);
-        const period = universityPeriod(event.target.value);
+        const period = universityPeriod(event.target.value, admissionYear);
         onChange(period ?? '');
       }} placeholder="2027-1" />
       {invalid && <small>Usa AAAA-1, AAAA-2 o 1 Sem.</small>}

@@ -2,6 +2,9 @@ import { Calculator, ChevronDown, CircleHelp, Plus, Sparkles } from 'lucide-reac
 import { useEffect, useState } from 'react';
 import { PaesSimulator } from '@/components/PaesSimulator';
 import { GradeImportActions } from '@/components/GradeImportDialog';
+import { GradeExportMenu } from '@/components/export/GradeExportMenu';
+import { localDate } from '@/components/settings/academicTerms';
+import { schoolGradeRows } from '@/lib/gradeExport';
 import { SchoolGradeSheet } from '@/components/school/SchoolGradeSheet';
 import { SchoolSchedule } from '@/components/school/SchoolSchedule';
 import { courseTimetablesKey, initialSchoolSchedule, loadCourseTimetables, loadPreviousSchoolSchedule } from '@/components/calendar/schoolTimetable';
@@ -198,9 +201,13 @@ export function SchoolGrades({ view, onViewChange }: {
               setCourses([...courses.map((item) => byId.get(item.id) ?? item), ...updates.filter(({ id }) => !existingIds.has(id))]);
               selectCourse(targets.find(({ level }) => level === imported[0].level)?.course?.id ?? imported[0].level);
               setPeriod(imported[0].period);
-            }} />
+            }}>
+            <GradeExportMenu filename="notas-escolares" periodSlug={`${period === 'annual' ? 'anual' : period === 'firstSemester' ? 'semestre-1' : 'semestre-2'}-${localDate()}`}
+              currentLabel={course ? `${courseLabel(course)} · ${periodLabels[period]}` : 'Curso seleccionado'}
+              sheetName="Notas escolares" rows={(all) => schoolGradeRows(all ? courses : course ? [course] : [], all ? 'annual' : period)} />
+          </GradeImportActions>
           <div className="academic-controls school-course-controls">
-            {course && <div className="segmented-control">
+            {course && <div className="segmented-control school-period-options">
               {periods.map((option) => (
                 <button key={option} aria-pressed={period === option} className={period === option ? 'segment-active' : ''} onClick={() => { resetEditors(); setPeriod(option); }}>
                   {periodLabels[option]}
@@ -251,21 +258,27 @@ export function SchoolGrades({ view, onViewChange }: {
             <div><span>Asignaturas</span><strong>{subjectCount}</strong>
               <small>{activeSubjectCount} con notas en este período</small>
             </div>
-            <div><span>NEM estimado</span><strong>{formatGrade(nem)}</strong><small>{annualCount} de 4 niveles con promedio anual</small></div>
-            <button onClick={() => setAssistantOpen(!assistantOpen)} aria-expanded={assistantOpen}>
+            <div className="school-summary-nem"><span>NEM estimado</span><strong>{formatGrade(nem)}</strong><small>{annualCount} de 4 niveles con promedio anual</small></div>
+            {subjects.length > 0 && <button onClick={() => setAssistantOpen(!assistantOpen)} aria-expanded={assistantOpen}>
               <Sparkles size={17} /><span>Asistente para borrar notas</span>
-            </button>
+            </button>}
           </div>
-          {assistantOpen && <DeleteAssistant key={course.id + period} subjects={subjects} period={period} />}
+          {subjects.length > 0 && assistantOpen && <DeleteAssistant key={course.id + period} subjects={subjects} period={period} />}
 
           <div className="grades-card" data-school-period={period}>
             <div className="card-title-row">
               <div><h3>Mis asignaturas</h3><p>Notas y ponderaciones de {courseLabel(course)}</p></div>
-              <button className="ghost-button" aria-expanded={addingSubject} onClick={() => setAddingSubject(!addingSubject)}>
+              {subjects.length > 0 && <button className="ghost-button" aria-expanded={addingSubject} onClick={() => setAddingSubject(!addingSubject)}>
                 <Plus size={15} /> Asignatura
-              </button>
+              </button>}
             </div>
-            {addingSubject && <AddSubjectForm subjects={subjects} onSave={(name) => {
+            {!subjects.length && !addingSubject && <div className="school-subject-empty">
+              <p>Aún no hay asignaturas en este curso.</p>
+              <button type="button" className="primary-button" onClick={() => setAddingSubject(true)}>
+                <Plus size={15} aria-hidden="true" />Agregar primera asignatura
+              </button>
+            </div>}
+            {addingSubject && <AddSubjectForm subjects={subjects} onClose={() => setAddingSubject(false)} onSave={(name) => {
               changeYear((current) => ({
                 ...current,
                 subjects: [...current.subjects, { name, teacher: '', color: '#b7d7f5', weight: 1, firstSemester: [], secondSemester: [] }],
@@ -276,8 +289,8 @@ export function SchoolGrades({ view, onViewChange }: {
               changeYear((current) => ({ ...current, recordedAverage: value }));
             }} />}
 
-            <SchoolGradeSheet key={course.id + period} year={year} period={period} onChange={changeYear}
-              onSettings={(index) => setSettings(settings === index ? null : index)} />
+            {subjects.length > 0 && <SchoolGradeSheet key={course.id + period} year={year} period={period} onChange={changeYear}
+              onSettings={(index) => setSettings(settings === index ? null : index)} />}
             {settings !== null && subjects[settings] && <SubjectSettings key={settings} subject={subjects[settings]}
               areas={subjects.flatMap((item) => item.area ? [item.area] : [])} onSave={(weight, area) => {
                 updateSubject(settings, (current) => ({ ...current, weight, area }));
@@ -301,7 +314,7 @@ export function SchoolGrades({ view, onViewChange }: {
                 ))}</ul>
               </details>
             )}
-            <details className="school-calculation">
+            {subjects.length > 0 && <details className="school-calculation">
               <summary><Calculator size={15} /> Ver cálculo</summary>
               <p>Las asignaturas independientes aportan según su peso. Todas las notas de un área se promedian juntas y el área cuenta una vez, con peso 1.</p>
               <p>El promedio semestral de cada asignatura o área se redondea a un decimal a partir de sus notas.</p>
@@ -313,7 +326,7 @@ export function SchoolGrades({ view, onViewChange }: {
                   {breakdown.length > 0 && <ul>{breakdown.map((unit, index) => <li key={index}>{unit.name} · {formatSemesterGrade(unit.average)} · peso {unit.weight.toLocaleString('es-CL')}</li>)}</ul>}
                 </div>;
               })}
-            </details>
+            </details>}
             <details className="school-recorded-help">
               <summary className="weight-note"><CircleHelp size={15} aria-hidden="true" /> ¿Qué significa «Registrado»?</summary>
               <p>Es el promedio oficial que ingresaste o importaste de tu boletín. El valor principal se calcula con las notas de la planilla. Para el NEM se usa el promedio anual registrado del curso cuando está disponible.</p>
@@ -354,7 +367,7 @@ function AddCourseForm({ courses, onClose, onSave }: {
   );
 }
 
-function AddSubjectForm({ subjects, onSave }: { subjects: Subject[]; onSave: (name: string) => void }) {
+function AddSubjectForm({ subjects, onSave, onClose }: { subjects: Subject[]; onSave: (name: string) => void; onClose: () => void }) {
   const [name, setName] = useState('');
   const [error, setError] = useState('');
   return (
@@ -367,8 +380,9 @@ function AddSubjectForm({ subjects, onSave }: { subjects: Subject[]; onSave: (na
       }
       onSave(trimmed);
     }}>
-      <label>Nombre de la asignatura<input required value={name} onChange={(event) => { setName(event.target.value); setError(''); }} /></label>
+      <label>Nombre de la asignatura<input autoFocus required value={name} onChange={(event) => { setName(event.target.value); setError(''); }} /></label>
       <button className="primary-button" type="submit">Agregar</button>
+      <button className="ghost-button" type="button" onClick={onClose}>Cancelar</button>
       {error && <small role="alert">{error}</small>}
     </form>
   );

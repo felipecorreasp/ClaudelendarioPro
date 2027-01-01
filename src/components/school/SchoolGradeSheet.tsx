@@ -122,7 +122,7 @@ export function SchoolGradeSheet({ year, period, onChange, onSettings }: {
         <button className="ghost-button" type="button" onClick={() => onChange((current) => addInformative(current, semester))}>+ Informativa</button>
       </div>
       <p className="grade-sheet-help">Las informativas se redondean a un decimal. Al quitar una columna o una informativa, sus notas pasan a «Sin informativa» y siguen contando en el semestre.</p>
-      <div className="grade-sheet-scroll school-sheet-scroll">
+      <div className="grade-sheet-scroll school-sheet-scroll" role="region" aria-label="Tabla de notas por informativa" tabIndex={0}>
         <table className="grade-sheet school-grade-sheet" aria-label="Notas del semestre">
           <thead><tr>
             <th scope="col">Área o asignatura</th>
@@ -141,7 +141,7 @@ export function SchoolGradeSheet({ year, period, onChange, onSettings }: {
                 </div>
                 {group > 0 && <div className="school-informative-columns">
                   {Array.from({ length: width }, (_, index) => (
-                    <button key={index} type="button" className="school-text-button school-informative-control"
+                    <button key={index} type="button" className="school-text-button school-informative-control danger-button"
                       aria-label={'Quitar columna ' + (index + 1) + ' de ' + informativeLabel(group)}
                       title={'Quitar columna ' + (index + 1)} disabled={width === 1}
                       onClick={() => deleteColumn(group, index)}>×</button>

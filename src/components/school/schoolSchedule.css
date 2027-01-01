@@ -9,18 +9,18 @@
 .school-schedule {
   padding: 17px;
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: var(--radius-card);
   background: var(--surface);
 }
 
 .school-schedule-course small { color: var(--muted); }
 .school-schedule-days { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 12px; }
 .school-schedule-days button[aria-pressed='true'] { color: var(--text); border-color: var(--accent); background: var(--soft); }
-.school-schedule-form { margin: 8px 0; padding: 10px; border-radius: 7px; background: var(--panel); }
+.school-schedule-form { margin: 8px 0; padding: 10px; border-radius: var(--radius-card); background: var(--panel); }
 .school-schedule-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr)); gap: 6px; margin: 6px 0 10px; }
 .school-schedule-fields label { display: grid; min-width: 0; gap: 3px; }
 .school-schedule-fields label:first-child { grid-column: 1 / -1; }
-.school-schedule-error, .school-schedule-remove { color: var(--accent); }
+.school-schedule-error { color: var(--danger); }
 .school-schedule-list { display: grid; margin: 9px 0 0; padding: 0; list-style: none; }
 .school-schedule-list li {
   display: grid;

@@ -1,3 +1,4 @@
+import { chileanNationalHolidays } from '@/lib/chileanHolidays';
 import type { CalendarEvent } from '@/types';
 
 export const ucDays = [
@@ -21,9 +22,20 @@ export const ucModules = [
 export type ScheduleDay = (typeof ucDays)[number]['code'];
 export type ScheduleModule = (typeof ucModules)[number]['code'];
 export const overlapActivities = ['Cátedra', 'Ayudantía', 'Laboratorio', 'Taller'] as const;
-export const activityTypes = [...overlapActivities, 'Otro'] as const;
+export const activityTypes = ['Cátedra', 'Ayudantía', 'Laboratorio', 'Terreno', 'Taller', 'Práctica', 'Tesis', 'Otro'] as const;
 export type ScheduleActivity = (typeof activityTypes)[number];
 export type OverlapActivity = (typeof overlapActivities)[number];
+
+export const activityPalette = {
+  Cátedra: { hex: '#fbc575', calendarColor: 'yellow' },
+  Ayudantía: { hex: '#99cc99', calendarColor: 'mint' },
+  Laboratorio: { hex: '#b3d4f5', calendarColor: 'blue' },
+  Terreno: { hex: '#ffccff', calendarColor: 'lavender' },
+  Taller: { hex: '#c7c2f8', calendarColor: 'lavender' },
+  Práctica: { hex: '#cccc99', calendarColor: 'yellow' },
+  Tesis: { hex: '#b2efef', calendarColor: 'mint' },
+  Otro: { hex: '#ff9999', calendarColor: 'coral' },
+} as const satisfies Record<ScheduleActivity, { hex: string; calendarColor: CalendarEvent['color'] }>;
 
 export interface ScheduleBlock {
   day: ScheduleDay;
@@ -78,7 +90,6 @@ export function restoreScheduleFilters(saved: Partial<ScheduleFilters> & { noOve
   };
 }
 
-const colors: CalendarEvent['color'][] = ['blue', 'mint', 'lavender', 'coral', 'yellow'];
 export const normalizeCourseCode = (code: string) => code.trim().toUpperCase();
 const comparable = (input: string) => input.normalize('NFD').replace(/\p{Diacritic}/gu, '').trim().toLowerCase();
 
@@ -108,7 +119,6 @@ export function parseUcModules(text: string): ScheduleBlock[] | null {
 export interface SelectedSection {
   course: ScheduleCourse;
   section: ScheduleSection;
-  color: CalendarEvent['color'];
   blocks: (ScheduleBlock & { type: ScheduleActivity; room: string })[];
 }
 
@@ -157,7 +167,7 @@ export async function scheduleCombinations(courses: ScheduleCourse[], filters: S
         }
       }
       if (!blocks.length) return reject('horario incompleto');
-      const choice: SelectedSection = { course, section, color: colors[index % colors.length], blocks };
+      const choice: SelectedSection = { course, section, blocks };
       return [{ choice, index, mask, requiredMask }];
     });
     if (!allowed.length) unavailable.push({
@@ -209,20 +219,46 @@ function readDate(date: string) {
 
 export const scheduleEventPrefix = 'uc-schedule:';
 
+export function scheduleEventActivity(event: Pick<CalendarEvent, 'id' | 'title'>): ScheduleActivity | undefined {
+  if (!event.id.startsWith(scheduleEventPrefix)) return undefined;
+  const separator = ' · ';
+  const labelStart = event.title.lastIndexOf(separator);
+  if (labelStart < 0) return undefined;
+  return activityTypes.find((type) => type === event.title.slice(labelStart + separator.length));
+}
+
 export function scheduleEvents(selection: SelectedSection[], from: string, to: string): CalendarEvent[] {
+  return projectScheduleEvents(selection, from, to).events;
+}
+
+export function projectScheduleEvents(selection: SelectedSection[], from: string, to: string) {
   const first = readDate(from);
   const last = readDate(to);
   if (!first || !last || first > last) throw new Error('Elige un intervalo con fecha de término igual o posterior al inicio.');
   const events: CalendarEvent[] = [];
+  const skippedHolidays = new Map<string, string>();
+  const holidaysByYear = new Map<number, Map<string, string>>();
   const dayLength = 86_400_000;
-  for (const { course, section, color, blocks } of selection) {
+  for (const { course, section, blocks } of selection) {
     for (const [index, block] of blocks.entries()) {
       const day = ucDays.findIndex((item) => item.code === block.day) + 1;
       const module = ucModules.find((item) => item.code === block.module);
       if (!module) continue;
       const offset = (day - first.getUTCDay() + 7) % 7;
       for (let time = first.getTime() + offset * dayLength; time <= last.getTime(); time += 7 * dayLength) {
-        const date = new Date(time).toISOString().slice(0, 10);
+        const occurrence = new Date(time);
+        const year = occurrence.getUTCFullYear();
+        let holidays = holidaysByYear.get(year);
+        if (!holidays) {
+          holidays = chileanNationalHolidays(year);
+          holidaysByYear.set(year, holidays);
+        }
+        const date = occurrence.toISOString().slice(0, 10);
+        const holiday = holidays.get(date);
+        if (holiday) {
+          skippedHolidays.set(date, holiday);
+          continue;
+        }
         events.push({
           id: scheduleEventPrefix + [date, course.code, section.nrc, index].join(':'),
           title: course.code + ' · ' + block.type,
@@ -231,12 +267,13 @@ export function scheduleEvents(selection: SelectedSection[], from: string, to: s
           end: module.end,
           location: block.room || undefined,
           category: 'Clases',
-          color,
+          color: activityPalette[block.type].calendarColor,
         });
       }
     }
   }
-  return events.sort((left, right) => left.date.localeCompare(right.date) || left.start.localeCompare(right.start));
+  events.sort((left, right) => left.date.localeCompare(right.date) || left.start.localeCompare(right.start));
+  return { events, skippedHolidays: [...skippedHolidays].sort(([left], [right]) => left.localeCompare(right)) };
 }
 
 export function replaceScheduleEvents(current: CalendarEvent[], incoming: CalendarEvent[], from: string, to: string) {

@@ -1,28 +1,43 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { AuthContext } from '@/context/auth';
 import { useCloudSync } from '@/context/useCloudSync';
 import { useGoogleCalendarConnection } from '@/context/useGoogleCalendarConnection';
 import { supabase } from '@/lib/supabase';
-import { clearAppStorage, setLinking } from '@/lib/storage';
+import { clearAppStorage, confirmLocalAccountSwitch, getLocalSnapshot, isSyncMetadataKey, readSyncMetadata, setLinking, updatedAtTime } from '@/lib/storage';
 
-function reportError(context: string, error: unknown): string {
-  if (typeof error === 'object' && error !== null) {
-    const message = 'message' in error && typeof error.message === 'string' ? error.message : 'Ocurrió un error inesperado.';
-    const code = 'code' in error && typeof error.code === 'string' ? error.code : '';
-    console.error(context, { message, code });
-    return code ? message + ' (código ' + code + ')' : message;
-  }
-  console.error(context, error);
-  return String(error);
-}
+const unavailableSignIn = 'El inicio de sesión no está disponible en este momento. Inténtalo más tarde.';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(Boolean(supabase));
   const [authError, setAuthError] = useState('');
-  const sync = useCloudSync(session?.user.id ?? null);
-  const googleCalendar = useGoogleCalendarConnection(session);
+  const [generation, restartWorkspace] = useState(0);
+  const [, refreshStorageView] = useState(0);
+  const operationPending = useRef(false);
+  const metadata = readSyncMetadata();
+  const previousOwner = session && metadata.ownerId && metadata.ownerId !== session.user.id ? metadata.ownerId : null;
+  const hasPreviousData = previousOwner ? Object.keys(getLocalSnapshot().state).length > 0 : false;
+  const accountSwitch = previousOwner ? {
+    hasPreviousData,
+    mayHaveUnsyncedData: hasPreviousData && (!metadata.lastSyncedAt ||
+      updatedAtTime(metadata.updated_at) !== updatedAtTime(metadata.lastSyncedAt)),
+  } : null;
+  const activeSession = previousOwner ? null : session;
+  const sync = useCloudSync(activeSession?.user.id ?? null, generation);
+  const googleCalendar = useGoogleCalendarConnection(activeSession);
+
+  useEffect(() => {
+    const refreshOwner = (event: StorageEvent) => {
+      if (isSyncMetadataKey(event.key)) {
+        const latest = readSyncMetadata();
+        if (latest.ownerId !== metadata.ownerId) restartWorkspace((value) => value + 1);
+        else if (previousOwner) refreshStorageView((value) => value + 1);
+      }
+    };
+    window.addEventListener('storage', refreshOwner);
+    return () => window.removeEventListener('storage', refreshOwner);
+  }, [metadata.ownerId, previousOwner]);
 
   useEffect(() => {
     if (!supabase) return;
@@ -37,12 +52,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     void supabase.auth.getSession().then(({ data, error }) => {
       if (!active || receivedEvent) return;
-      if (error) setAuthError(reportError('Supabase getSession', error));
+      if (error) { console.error('Supabase getSession', error); setAuthError(unavailableSignIn); }
       setSession(data.session);
       setLoading(false);
     }).catch((error: unknown) => {
       if (!active || receivedEvent) return;
-      setAuthError(reportError('Supabase getSession', error));
+      console.error('Supabase getSession', error);
+      setAuthError(unavailableSignIn);
       setLoading(false);
     });
 
@@ -54,7 +70,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signInWithGoogle = async () => {
     if (!supabase) {
-      setAuthError('Inicio de sesión no disponible: configura VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY.');
+      setAuthError(unavailableSignIn);
       return;
     }
     setAuthError('');
@@ -67,7 +83,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (error) throw error;
     } catch (error: unknown) {
       setLinking(false);
-      setAuthError(reportError('Supabase Google sign-in', error));
+      console.error('Supabase Google sign-in', error);
+      setAuthError(unavailableSignIn);
     }
   };
 
@@ -80,7 +97,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           return;
         }
       } catch (error: unknown) {
-        setAuthError(reportError('Supabase sign-out sync flush', error));
+        console.error('Supabase sign-out sync flush', error);
+        setAuthError('No se pudo guardar el respaldo antes de cerrar sesión. Inténtalo nuevamente.');
         return;
       }
     }
@@ -90,7 +108,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (error) throw error;
       }
     } catch (error: unknown) {
-      setAuthError(reportError('Supabase sign-out', error));
+      console.error('Supabase sign-out', error);
+      setAuthError('No se pudo cerrar sesión. Inténtalo nuevamente.');
       return;
     }
     setSession(null);
@@ -99,10 +118,75 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     window.location.reload();
   };
 
+  const continueAccountSwitch = () => {
+    if (!session || !previousOwner || operationPending.current) return;
+    try {
+      confirmLocalAccountSwitch(previousOwner, session.user.id);
+      setAuthError('');
+      restartWorkspace((value) => value + 1);
+    } catch (error: unknown) {
+      console.error('Confirm account switch', error);
+      setAuthError('No se pudo cambiar de cuenta. Descarga el respaldo antes de volver a intentarlo.');
+    }
+  };
+
+  const cancelAccountSwitch = async () => {
+    if (!supabase || !previousOwner || operationPending.current) return;
+    operationPending.current = true;
+    try {
+      const { error } = await supabase.auth.signOut({ scope: 'local' });
+      if (error) throw error;
+      setSession(null);
+      setAuthError('');
+    } catch (error: unknown) {
+      console.error('Cancel account switch', error);
+      setAuthError('No se pudo cerrar la sesión nueva. Tus datos locales siguen guardados.');
+    } finally {
+      operationPending.current = false;
+    }
+  };
+
+  async function removeData(action: 'device' | 'account') {
+    if (previousOwner || operationPending.current) return 'Hay otra operación de cuenta en curso.';
+    operationPending.current = true;
+    try {
+      await sync.stop();
+      if (readSyncMetadata().ownerId !== metadata.ownerId) return 'La cuenta de este navegador cambió. Revisa qué datos quieres borrar e inténtalo nuevamente.';
+      if (supabase) {
+        const { data } = await supabase.auth.getSession();
+        if (data.session && data.session.user.id !== session?.user.id) return 'Se abrió otra cuenta. Revisa la sesión antes de borrar datos.';
+      }
+      if (action === 'account') {
+        if (!supabase || !session) return 'Inicia sesión para eliminar tu cuenta.';
+        const { error } = await supabase.rpc('delete_own_account', { expected_user_id: session.user.id, confirmation: 'ELIMINAR' });
+        if (error) {
+          console.error('Delete account', error);
+          return error.code === 'PA001' ? 'Por seguridad, vuelve a iniciar sesión con Google y confirma la eliminación dentro de 10 minutos.'
+            : 'No se pudo eliminar la cuenta. Tus datos locales se conservaron.';
+        }
+      }
+      if (supabase && session) {
+        const { error } = await supabase.auth.signOut({ scope: 'local' });
+        if (error && action === 'device') throw error;
+        if (error) console.error('Sign-out after account deletion', error);
+      }
+      clearAppStorage();
+      setSession(null);
+      window.location.reload();
+      return null;
+    } catch (error: unknown) {
+      console.error('Clear account or device data', error);
+      return action === 'account' ? 'No se pudo completar la limpieza en este navegador.' : 'No se pudo borrar la copia de este navegador.';
+    } finally {
+      operationPending.current = false;
+      restartWorkspace((value) => value + 1);
+    }
+  }
+
   return (
     <AuthContext.Provider value={{
-      user: session?.user ?? null,
-      session,
+      user: activeSession?.user ?? null,
+      session: activeSession,
       googleCalendar,
       loading,
       authError,
@@ -114,6 +198,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       retrySync: sync.retry,
       signInWithGoogle,
       signOut,
+      accountSwitch,
+      continueAccountSwitch,
+      cancelAccountSwitch,
+      clearDeviceData: () => removeData('device'),
+      deleteAccount: () => removeData('account'),
       requestSyncReview: sync.requestReview,
       cancelSyncReview: sync.cancelReview,
       resolveSyncReview: sync.resolve,

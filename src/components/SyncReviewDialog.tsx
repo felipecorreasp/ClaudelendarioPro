@@ -62,7 +62,8 @@ export function SyncReviewDialog({ review }: { review: SyncReview }) {
       {choice ? <>
         <button ref={back} type="button" className="ghost-button" disabled={resolvingSync}
           onClick={() => manual ? cancelSyncReview() : setChoice(undefined)}>Cancelar</button>
-        <button type="button" className="primary-button" disabled={resolvingSync || (choice === 'cloud' && !hasCloud)}
+        <button type="button" className={choice === 'cloud' || replacingAccount ? 'primary-button danger-button' : 'primary-button'}
+          disabled={resolvingSync || (choice === 'cloud' && !hasCloud)}
           onClick={() => void resolveSyncReview(choice)}>{confirmLabel}</button>
       </> : <>
         {manual && <button type="button" className="ghost-button" onClick={cancelSyncReview}>Cancelar</button>}

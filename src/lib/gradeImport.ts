@@ -42,9 +42,12 @@ export interface SheetSetup {
   level: Level;
   schoolPeriod: Period;
   universityPeriod: string;
+  admissionYear?: number;
   useOriginal: boolean;
   included: boolean;
 }
+
+export type GradeImportDefaults = Pick<SheetSetup, 'level' | 'schoolPeriod' | 'universityPeriod' | 'admissionYear'>;
 
 interface ImportSource {
   sheet: string;
@@ -115,13 +118,14 @@ export function schoolPeriod(value: string): Period | undefined {
   return undefined;
 }
 
-export function universityPeriod(value: string): string | undefined {
+export function universityPeriod(value: string, admissionYear = 2025): string | undefined {
   const date = value.trim().match(/^(\d{4})\s*[-/]\s*([12])$/);
   if (date) return date[1] + '-' + date[2];
   const text = normalizeLabel(value);
   const ordinal = text.match(/^(\d{1,2})(?:[°ºo])?(?:\s*sem(?:estre)?)?$/) ?? text.match(/^sem(?:estre)?\s*(\d{1,2})$/);
   const number = Number(ordinal?.[1]);
-  if (number >= 1) return (2025 + Math.floor((number - 1) / 2)) + '-' + (1 + (number - 1) % 2);
+  const year = admissionYear + Math.floor((number - 1) / 2);
+  if (number >= 1 && year <= 9999) return year + '-' + (1 + (number - 1) % 2);
   return undefined;
 }
 
@@ -149,7 +153,7 @@ export function hasOriginalLayout(kind: ImportKind, rows: Cell[][]) {
     && normalizeLabel(cellText(rows[0]?.[10])) === 'resumen cursos';
 }
 
-export function setupSheet(kind: ImportKind, sheet: SheetData, defaults: Pick<SheetSetup, 'level' | 'schoolPeriod' | 'universityPeriod'>): SheetSetup {
+export function setupSheet(kind: ImportKind, sheet: SheetData, defaults: GradeImportDefaults): SheetSetup {
   let header = Math.max(0, sheet.rows.findIndex((row) => row.some((value) => cellText(value))));
   let score = 0;
   for (const [index, row] of sheet.rows.slice(0, 30).entries()) {
@@ -165,7 +169,8 @@ export function setupSheet(kind: ImportKind, sheet: SheetData, defaults: Pick<Sh
     header, mapping, useOriginal: original,
     level: inferredLevel ?? defaults.level,
     schoolPeriod: inferredPeriod ?? defaults.schoolPeriod,
-    universityPeriod: universityPeriod(sheet.name) ?? defaults.universityPeriod,
+    universityPeriod: universityPeriod(sheet.name, defaults.admissionYear) ?? defaults.universityPeriod,
+    admissionYear: defaults.admissionYear,
     included: original || (mapping.subject !== undefined && (mapping.grade !== undefined || kind === 'university' && mapping.evaluation !== undefined)),
   };
 }
@@ -209,7 +214,7 @@ export function parseSheet(kind: ImportKind, sheet: SheetData, setup: SheetSetup
       }
       entries.push({ ...source, kind, level, period, removed });
     } else {
-      const period = rawPeriod ? universityPeriod(rawPeriod) : setup.universityPeriod;
+      const period = rawPeriod ? universityPeriod(rawPeriod, setup.admissionYear) : setup.universityPeriod;
       const creditsText = get('credits');
       const credits = decimal(creditsText);
       const weightText = get('weight');

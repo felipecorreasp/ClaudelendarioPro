@@ -1,0 +1,96 @@
+.calendar-page :is(.calendar-study-toggle, .calendar-mobile-view, .calendar-mobile-search, .calendar-month-short) {
+  display: none;
+}
+.calendar-study-tools, .calendar-study-overview { display: contents; }
+.calendar-mobile-actions { display: none; position: relative; }
+
+@media (width < 768px) {
+  .app-main .calendar-page .calendar-heading {
+    gap: 6px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .calendar-page .calendar-heading-actions { gap: 4px; flex-wrap: nowrap; }
+  .calendar-page .calendar-heading-actions .calendar-study-toggle { display: inline-flex; }
+  .calendar-page .calendar-heading-actions .calendar-desktop-action { display: none; }
+  .calendar-page .calendar-mobile-actions { display: block; }
+  .calendar-page .calendar-mobile-actions > summary {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    min-height: 36px;
+    padding: 0;
+    list-style: none;
+    cursor: pointer;
+  }
+  .calendar-page .calendar-mobile-actions > summary::-webkit-details-marker { display: none; }
+  .calendar-page .calendar-mobile-actions > div {
+    position: absolute;
+    z-index: 10;
+    inset: calc(100% + 5px) 0 auto auto;
+    display: grid;
+    gap: 5px;
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    padding: 7px;
+    border: 1px solid var(--line-control);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    box-shadow: var(--shadow-overlay);
+  }
+  .calendar-page .calendar-mobile-actions > div button { justify-content: flex-start; min-height: 38px; }
+  .calendar-study-toggle[aria-expanded='true'] { background: var(--soft); color: var(--text); }
+  .calendar-page .calendar-study-tools:not([data-open]),
+  .calendar-page:not(:has(.calendar-study-tools[data-open])) .calendar-study-overview {
+    display: none;
+  }
+  .app-main .calendar-page .calendar-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .calendar-page .calendar-toolbar :is(.calendar-date-controls, .calendar-view-controls) {
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .calendar-page .calendar-toolbar .calendar-date-controls { flex: 1; }
+  .app-main .calendar-page .calendar-toolbar .calendar-view-controls { width: auto; }
+  .calendar-page .calendar-date-controls .month-label {
+    margin: 0;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .calendar-page .calendar-month-short { display: inline; }
+  .calendar-page :is(.calendar-month-long, .calendar-view-controls .search-field, .calendar-view-controls .view-switcher) { display: none; }
+  .calendar-page .calendar-mobile-view {
+    display: block;
+    min-height: 36px;
+    max-width: 82px;
+    border: 1px solid var(--line-control);
+    border-radius: var(--radius-control);
+    padding-inline: 6px 2px;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--field-bg);
+  }
+  .calendar-page .calendar-mobile-search {
+    display: flex;
+    min-height: 40px;
+    margin-bottom: 12px;
+  }
+  .calendar-page .calendar-mobile-search input { flex: 1; min-width: 0; width: 100%; }
+  .calendar-page .day-view-title { padding-inline-start: 0; flex-wrap: wrap; }
+  .calendar-page :is(.day-row > span, .day-view-title span, .day-view-title small, .month-week-labels span) { font-size: 12px; }
+  .calendar-page :is(.study-intensity, .study-top .study-quiet, .study-reminders summary, .study-reminders summary span, .study-tabs button) {
+    font-size: 12px;
+  }
+  .calendar-page .calendar-all-day-list > span { font-size: 12px; }
+}
+
+@media (width < 350px) {
+  .calendar-page .calendar-date-controls .icon-button { width: 29px; }
+  .calendar-page .calendar-date-controls .month-label { font-size: 12px; }
+}

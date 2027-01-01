@@ -1,6 +1,9 @@
 import { Upload, X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { parseCurriculumImport, parseCurriculumPdfRows, planCurriculumImport, planCurriculumPdf, separators } from './curriculumImport';
+import { curriculumWorkbookText, parseCurriculumImport, parseCurriculumPdfRows, planCurriculumImport, planCurriculumPdf, separators } from './curriculumImport';
+import { readGradeWorkbook } from '@/lib/gradeWorkbook';
+import type { CurriculumCategory } from '@/types';
+import { findCategory, uncategorized } from './curriculumCategories';
 import type { CurriculumRecord, Format, ImportCourse } from './curriculumImport';
 import { CurriculumEditablePreview } from './CurriculumEditablePreview';
 import type { EditableCourse } from './CurriculumEditablePreview';
@@ -8,7 +11,8 @@ import { parseSemesterCodes } from './curriculumPdfGrid';
 import type { PdfGridCourse } from './curriculumPdfGrid';
 import './curriculumImport.css';
 
-const header = 'SEMESTRE / SIGLA / NOMBRE / CRÉDITOS / ESTADO / NOTA / PRERREQUISITOS';
+const example = '2026-1 / MAT1620 / Cálculo II / 10 / Cursado / 6,4 / MAT1610 / Plan Común';
+const header = 'SEMESTRE / SIGLA / NOMBRE / CRÉDITOS / ESTADO / NOTA / PRERREQUISITOS / CATEGORÍA';
 const labels = new Map<Format, string>([...separators.map(({ id, label }) => [id, label] as const), ['json', 'JSON']]);
 
 async function readPdfImport(file: File, signal: AbortSignal) {
@@ -44,8 +48,9 @@ async function readImportFile(file: File) {
   }
 }
 
-export function CurriculumImportDialog({ courses, onClose, onImport }: {
+export function CurriculumImportDialog({ courses, categories, onClose, onImport }: {
   courses: CurriculumRecord[];
+  categories: CurriculumCategory[];
   onClose: () => void;
   onImport: (courses: ImportCourse[], fromPdf: boolean) => void;
 }) {
@@ -54,6 +59,7 @@ export function CurriculumImportDialog({ courses, onClose, onImport }: {
   const pdfRead = useRef<AbortController | null>(null);
   const textInput = useRef<HTMLTextAreaElement>(null);
   const id = useId();
+  const [advanced, setAdvanced] = useState(false);
   const [text, setText] = useState('');
   const [fileName, setFileName] = useState('');
   const [reading, setReading] = useState(false);
@@ -75,16 +81,16 @@ export function CurriculumImportDialog({ courses, onClose, onImport }: {
     };
   }, []);
 
-  const automaticFormat = /\.json$/i.test(fileName) ? 'json' : 'auto';
+  const automaticFormat = /\.(json|xlsx|xls)$/i.test(fileName) ? 'json' : 'auto';
   const detected = useMemo(() => parseCurriculumImport(text, automaticFormat), [text, automaticFormat]);
   const result = useMemo(() => format === 'auto' ? detected : parseCurriculumImport(text, format), [text, format, detected]);
   const reviewed = useMemo(() => editable && parseCurriculumImport(JSON.stringify(editable.rows.map((course) => ({
     semestre: course.semester, sigla: course.sigla, nombre: course.name, creditos: course.credits,
-    estado: course.status, nota: course.note, prerrequisitos: course.prerequisites,
+    estado: course.status, nota: course.note, prerrequisitos: course.prerequisites, bloque: course.block, categoria: course.categoryName,
   }))), 'json'), [editable]);
   const compatible = editable?.kind === 'compatible';
-  const rows = useMemo(() => editable ? (reviewed?.issues.length ? [] : reviewed?.rows.map(({ course }, index) =>
-    ({ ...course, block: editable.rows[index].block })) ?? []) : result.rows.map(({ course }) => course), [editable, reviewed, result]);
+  const rows = useMemo(() => editable ? (reviewed?.issues.length ? [] : reviewed?.rows.map(({ course }) => course) ?? [])
+    : result.rows.map(({ course }) => course), [editable, reviewed, result]);
   const issues = editable ? reviewed?.issues ?? [] : codesMode ? [] : result.issues;
   const preview = useMemo(() => (compatible ? planCurriculumPdf : planCurriculumImport)(courses, rows), [courses, compatible, rows]);
   const conflicts = preview.filter(({ conflict }) => conflict);
@@ -100,8 +106,8 @@ export function CurriculumImportDialog({ courses, onClose, onImport }: {
     pdfRead.current = controller;
     setFileError('');
     setPdfFallback(false);
-    if (!/\.(csv|txt|json|pdf)$/i.test(file.name)) {
-      setFileError('Elige un archivo .csv, .txt, .json o .pdf.');
+    if (!/\.(csv|txt|json|pdf|xlsx|xls)$/i.test(file.name)) {
+      setFileError('Elige un archivo .xlsx, .xls, .csv, .txt, .json o .pdf.');
       setReading(false);
       return;
     }
@@ -109,14 +115,17 @@ export function CurriculumImportDialog({ courses, onClose, onImport }: {
     try {
       const pdf = /\.pdf$/i.test(file.name);
       const data = pdf ? await readPdfImport(file, controller.signal) : null;
-      const contents = pdf ? '' : await readImportFile(file);
+      const workbook = /\.(xlsx|xls)$/i.test(file.name);
+      const contents = pdf ? '' : workbook ? curriculumWorkbookText(await readGradeWorkbook(file)) : await readImportFile(file);
       if (version !== readVersion.current) return;
       setText(contents);
       setEditable(data?.rows.length ? (data.kind === 'compatible'
         ? { kind: data.kind, rows: data.rows.map((row, id) => ({ ...row, id, group: row.semester, credits: String(row.credits) })) }
         : { kind: data.kind, rows: editableGridRows(data.rows) }) : null);
       setCodesMode(false);
-      setPdfFallback(data?.kind === 'grid' && !data.rows.length);
+      const needsFallback = data?.kind === 'grid' && !data.rows.length;
+      setPdfFallback(needsFallback);
+      if (needsFallback) setAdvanced(true);
       setFormat('auto');
       setFileName(file.name);
     } catch (error) {
@@ -124,6 +133,12 @@ export function CurriculumImportDialog({ courses, onClose, onImport }: {
     } finally {
       if (version === readVersion.current) setReading(false);
     }
+  }
+
+  function selectFile(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    void upload(file);
   }
 
   function prepareCodes() {
@@ -148,50 +163,54 @@ export function CurriculumImportDialog({ courses, onClose, onImport }: {
         <button className="icon-button" type="button" aria-label="Cerrar" onClick={onClose}><X size={17} /></button>
       </div>
       <div className="curriculum-import-body">
-        <p>{codesMode ? 'Pega una lista de siglas por semestre y completa los datos en la vista previa.'
-          : 'Sube una malla en PDF o pega un ramo por línea. En JSON, usa un arreglo de objetos con los encabezados como claves.'}</p>
-        <code className="curriculum-import-format">{codesMode ? '2025-1: MAT1610, FIS1514' : header}</code>
-        <label className="curriculum-import-source">Texto de la malla
-          <textarea autoFocus ref={textInput} rows={codesMode ? 4 : 6} value={text}
-            placeholder={codesMode ? '2025-1: MAT1610, FIS1514' : '2026-1 / MAT1620 / Cálculo II / 10 / Cursado / 6,4 / MAT1610'}
-            onChange={(event) => {
-              readVersion.current++;
-              pdfRead.current?.abort();
-              setText(event.target.value);
+        <label className="primary-button curriculum-import-file curriculum-import-primary">
+          <Upload size={16} aria-hidden="true" /> Subir PDF
+          <input type="file" aria-label="Subir PDF de la malla" accept=".pdf,application/pdf" onChange={selectFile} />
+        </label>
+        <details className="curriculum-import-advanced" open={advanced} onToggle={(event) => setAdvanced(event.currentTarget.open)}>
+          <summary>Opciones avanzadas</summary>
+          <p>{codesMode ? 'Pega una lista de siglas por semestre y completa los datos en la vista previa.'
+            : 'Sube una planilla o pega un ramo por línea. Puedes incluir una columna Categoría o Bloque.'}</p>
+          <code className="curriculum-import-format">{codesMode ? '2025-1: MAT1610, FIS1514' : header}</code>
+          {!codesMode && <p>Ejemplo <code>{example}</code></p>}
+          <label className="curriculum-import-source">Texto de la malla
+            <textarea ref={textInput} rows={codesMode ? 4 : 6} value={text}
+              placeholder={codesMode ? '2025-1: MAT1610, FIS1514' : example}
+              onChange={(event) => {
+                readVersion.current++;
+                pdfRead.current?.abort();
+                setText(event.target.value);
+                setEditable(null);
+                setFileName('');
+                setFileError('');
+                setPdfFallback(false);
+                setReading(false);
+              }} />
+          </label>
+          <div className="curriculum-import-controls">
+            <label className="ghost-button curriculum-import-file">
+              <Upload size={15} aria-hidden="true" /> Subir Excel, CSV, TXT o JSON
+              <input aria-label="Subir archivo de malla" type="file" accept=".xlsx,.xls,.csv,.txt,.json" onChange={selectFile} />
+            </label>
+            {!codesMode && <label className="curriculum-import-separator">Formato
+              <select value={format} disabled={Boolean(editable)} onChange={(event) => setFormat(event.target.value as Format | 'auto')}>
+                <option value="auto">Automático por línea</option>
+                {[...labels].map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+            </label>}
+            {codesMode && <button className="ghost-button" type="button" disabled={reading} onClick={prepareCodes}>Preparar vista previa</button>}
+            <button className="ghost-button" type="button" disabled={reading} onClick={() => {
+              setCodesMode(!codesMode);
               setEditable(null);
-              setFileName('');
               setFileError('');
               setPdfFallback(false);
-              setReading(false);
-            }} />
-        </label>
-        <div className="curriculum-import-controls">
-          <label className="ghost-button curriculum-import-file">
-            <Upload size={15} aria-hidden="true" /> Subir PDF, CSV, TXT o JSON
-            <input aria-label="Subir archivo de malla" type="file" accept=".csv,.txt,.json,.pdf" onChange={(event) => {
-              const file = event.target.files?.[0];
-              event.target.value = '';
-              void upload(file);
-            }} />
-          </label>
-          {!codesMode && <label className="curriculum-import-separator">Formato
-            <select value={format} disabled={Boolean(editable)} onChange={(event) => setFormat(event.target.value as Format | 'auto')}>
-              <option value="auto">Automático por línea</option>
-              {[...labels].map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-            </select>
-          </label>}
-          {codesMode && <button className="ghost-button" type="button" disabled={reading} onClick={prepareCodes}>Preparar vista previa</button>}
-          <button className="ghost-button" type="button" disabled={reading} onClick={() => {
-            setCodesMode(!codesMode);
-            setEditable(null);
-            setFileError('');
-            setPdfFallback(false);
-            textInput.current?.focus();
-          }}>{codesMode ? 'Volver al formato completo' : 'Pegar siglas por semestre'}</button>
-          {(editable || (!codesMode && detectedLabel)) && <span className="curriculum-import-badge" role="status">Detectado: {editable
+              textInput.current?.focus();
+            }}>{codesMode ? 'Volver al formato completo' : 'Pegar siglas por semestre'}</button>
+          </div>
+        </details>
+        {(editable || (!codesMode && detectedLabel)) && <span className="curriculum-import-badge" role="status">Detectado: {editable
             ? editable.kind === 'grid' ? 'PDF en cuadrícula' : compatible ? 'PDF compatible' : 'Lista de siglas'
             : detectedLabel}</span>}
-        </div>
         {reading && <p role="status">Leyendo el archivo…</p>}
         {fileName && <p className="curriculum-import-file-name">Archivo cargado: {fileName}</p>}
         {pdfFallback && <p className="curriculum-import-errors" role="alert">No se detectaron siglas de ramos como texto seleccionable en la cuadrícula. Si es una captura, pega las siglas por semestre o sube un JSON o CSV.</p>}
@@ -214,19 +233,24 @@ export function CurriculumImportDialog({ courses, onClose, onImport }: {
           <CurriculumEditablePreview rows={editable.rows} onChange={(rows) => setEditable({ ...editable, rows })} />
         </>}
         {!editable && !codesMode && preview.length > 0 && <>
-          <p>Los ramos coincidentes se actualizan por semestre y sigla. Los nuevos se agregan a Plan Común. Si omites la nota o los prerrequisitos, se conserva el valor anterior. Si incluyes el campo vacío, se borra.</p>
+          <p>Si falta la categoría, los ramos existentes conservan la suya y los nuevos quedan en Sin categoría. Los nombres nuevos se crean como categorías.</p>
           <div className="curriculum-import-preview" tabIndex={0} role="region" aria-label="Vista previa de la importación">
             <table>
-              <thead><tr><th>Semestre</th><th>Sigla</th><th>Nombre</th><th>Créditos</th><th>Estado</th><th>Nota</th><th>Prerrequisitos</th><th>Acción</th></tr></thead>
-              <tbody>{preview.map(({ course, previous, conflict }, index) => (
+              <thead><tr><th>Semestre</th><th>Sigla</th><th>Nombre</th><th>Créditos</th><th>Categoría</th><th>Estado</th><th>Nota</th><th>Prerrequisitos</th><th>Acción</th></tr></thead>
+              <tbody>{preview.map(({ course, previous, conflict }, index) => {
+                const imported = course.categoryName ?? course.block;
+                const category = findCategory(categories, imported ?? previous?.block ?? '')?.name ?? imported ?? uncategorized.name;
+                return (
                 <tr key={result.rows[index]?.position ?? index}>
                   <td>{course.semester}</td><td>{course.sigla}</td><td>{course.name}</td><td>{course.credits}</td>
-                  <td>{course.status}</td>
+                  <td>{category}</td>
+                  <td>{course.status ?? previous?.status ?? 'Pendiente'}</td>
                   <td>{(course.note ?? previous?.note) || '—'}</td>
                   <td>{(course.prerequisites ?? previous?.prerequisites) || '—'}</td>
                   <td>{conflict ? 'Revisar' : previous ? 'Actualizar' : 'Agregar'}</td>
                 </tr>
-              ))}</tbody>
+                );
+              })}</tbody>
             </table>
           </div>
         </>}

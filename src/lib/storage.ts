@@ -1,6 +1,7 @@
 const syncPrefix = 'claudelendario-sync:';
 const metadataKey = syncPrefix + 'metadata';
 const appPrefix = 'claudelendario-';
+const navigationPrefix = 'claudelendario:ui:';
 const absentDefaults = new Map<string, string>();
 
 export const appStorageChange = 'claudelendario-storage-change';
@@ -90,7 +91,8 @@ export function parseAppState(state: unknown): Record<string, string> {
 function replaceAppValues(state: Record<string, string>) {
   for (let index = localStorage.length - 1; index >= 0; index -= 1) {
     const key = localStorage.key(index);
-    if (isAppStorageKey(key) && !(key in state)) localStorage.removeItem(key);
+    // Keep matching entries and free space before writing replacements or rolling back.
+    if (isAppStorageKey(key) && localStorage.getItem(key) !== state[key]) localStorage.removeItem(key);
   }
   for (const [key, value] of Object.entries(state)) {
     if (localStorage.getItem(key) !== value) localStorage.setItem(key, value);
@@ -107,6 +109,7 @@ function clearAppValues() {
 }
 
 export const readSyncMetadata = () => readStoredValue<SyncMetadata>(metadataKey, emptyMetadata);
+export const isSyncMetadataKey = (key: string | null) => key === metadataKey || key === null;
 
 function updateSyncMetadata(update: Partial<SyncMetadata>) {
   localStorage.setItem(metadataKey, JSON.stringify({ ...readSyncMetadata(), ...update }));
@@ -163,7 +166,7 @@ export function setLinking(linking: boolean) {
 export function clearAppStorage() {
   for (let index = localStorage.length - 1; index >= 0; index -= 1) {
     const key = localStorage.key(index);
-    if (key?.startsWith(appPrefix)) localStorage.removeItem(key);
+    if (key?.startsWith(appPrefix) || key?.startsWith(navigationPrefix)) localStorage.removeItem(key);
   }
   for (let index = sessionStorage.length - 1; index >= 0; index -= 1) {
     const key = sessionStorage.key(index);
@@ -178,20 +181,19 @@ export function markAccountLinked(userId: string, lastSyncedAt: string) {
     lastSyncedAt: new Date(lastSyncedAt).toISOString() });
 }
 
-export function selectLocalAccount(userId: string) {
+export function claimLocalAccount(userId: string) {
   const { ownerId } = readSyncMetadata();
-  if (ownerId === userId) return false;
+  if (ownerId && ownerId !== userId) throw new Error('Este navegador tiene datos vinculados a otra cuenta.');
+  if (!ownerId) updateSyncMetadata({ ownerId: userId });
+}
 
-  if (ownerId) {
-    clearAppValues();
-    for (let index = localStorage.length - 1; index >= 0; index -= 1) {
-      const key = localStorage.key(index);
-      if (key?.startsWith(syncPrefix + 'account:')) localStorage.removeItem(key);
-    }
-    updateSyncMetadata({ ownerId: userId, updated_at: null, lastSyncedAt: null });
-    return true;
+export function confirmLocalAccountSwitch(previousOwner: string, nextOwner: string) {
+  if (previousOwner === nextOwner || readSyncMetadata().ownerId !== previousOwner) return false;
+  clearAppValues();
+  for (let index = localStorage.length - 1; index >= 0; index -= 1) {
+    const key = localStorage.key(index);
+    if (key?.startsWith(syncPrefix + 'account:')) localStorage.removeItem(key);
   }
-
-  updateSyncMetadata({ ownerId: userId });
-  return false;
+  updateSyncMetadata({ ownerId: nextOwner, updated_at: null, lastSyncedAt: null, linking: false });
+  return true;
 }

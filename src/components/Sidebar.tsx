@@ -1,13 +1,13 @@
-import { BookOpen, CalendarDays, ChartNoAxesColumnIncreasing, ChevronLeft, ChevronRight, Clock3, GraduationCap, LayoutGrid, LogOut, Settings2, Target, Users } from 'lucide-react';
+import { BookOpen, CalendarDays, ChartNoAxesColumnIncreasing, Clock3, LayoutGrid, LogOut, Settings2, Target, Users, X } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useAuth } from '@/context/useAuth';
 import type { AcademicMode, Page } from '@/types';
 
 interface SidebarProps {
-  collapsed: boolean;
+  collapsed?: boolean;
   page: Page;
   academicMode: AcademicMode;
-  onToggle: () => void;
+  onClose?: () => void;
   onPageChange: (page: Page) => void;
 }
 
@@ -30,7 +30,7 @@ const sharedItems: SidebarItem[] = [
   { page: 'friends', label: 'Amigos', icon: Users },
 ];
 
-export function Sidebar({ collapsed, page, academicMode, onToggle, onPageChange }: SidebarProps) {
+export function Sidebar({ collapsed = false, page, academicMode, onClose, onPageChange }: SidebarProps) {
   const { user, authError, signInWithGoogle, signOut } = useAuth();
   const displayName = user?.user_metadata.full_name ?? user?.user_metadata.name ?? user?.email?.split('@')[0] ?? 'Estudiante';
   const avatarUrl = user?.user_metadata.avatar_url ?? user?.user_metadata.picture;
@@ -45,10 +45,16 @@ export function Sidebar({ collapsed, page, academicMode, onToggle, onPageChange 
   };
 
   return (
-    <aside className={`sidebar ${collapsed ? 'sidebar-collapsed' : ''}`}>
+    <aside id={onClose ? undefined : 'desktop-sidebar'} className={`sidebar ${onClose ? 'sidebar-mobile' : 'sidebar-desktop'} ${collapsed ? 'sidebar-collapsed' : ''}`}>
       <div className="sidebar-brand">
-        <div className="brand-mark"><GraduationCap size={19} strokeWidth={2.3} /></div>
-        {!collapsed && <div><p className="brand-name">Claudelendario</p><span className="brand-caption">tu espacio de estudio</span></div>}
+        <div className="brand-mark">
+          <img className="brand-mark-light" src="/icons/minerva-blue.png" width={30} height={30} alt="" />
+          <img className="brand-mark-dark" src="/icons/app-192.png" width={30} height={30} alt="" />
+        </div>
+        {!collapsed && <div><p className="brand-name">Minerva</p><span className="brand-caption">tu espacio de estudio</span></div>}
+        {onClose && <button type="button" className="icon-button sidebar-close-button" aria-label="Cerrar menú de navegación" onClick={onClose}>
+          <X size={20} aria-hidden="true" />
+        </button>}
       </div>
 
       <nav className="sidebar-nav" aria-label="Navegación principal">
@@ -71,13 +77,13 @@ export function Sidebar({ collapsed, page, academicMode, onToggle, onPageChange 
                 <button className="profile-signout" aria-label="Cerrar sesión" title="Cerrar sesión" onClick={() => void signOut()}><LogOut size={15} /></button>
               </>
             ) : (
-              <button className="profile-signin" onClick={() => void signInWithGoogle()}><span className="google-g" aria-hidden="true">G</span>Iniciar sesión con Google</button>
+              <div><button className="profile-signin" onClick={() => void signInWithGoogle()}><span className="google-g" aria-hidden="true">G</span>Iniciar sesión con Google</button>
+                <a className="underline" href="/privacidad.html" target="_blank" rel="noopener noreferrer">Política de privacidad</a></div>
             )}
             {authError && <span className="profile-auth-error" role="alert">{authError}</span>}
           </div>
         )}
       </div>
-      <button className="collapse-button" onClick={onToggle} title={collapsed ? 'Expandir barra' : 'Colapsar barra'}>{collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}</button>
     </aside>
   );
 }

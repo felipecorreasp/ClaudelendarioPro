@@ -18,6 +18,11 @@ export interface AuthContextValue {
   retrySync: () => void;
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
+  accountSwitch: { hasPreviousData: boolean; mayHaveUnsyncedData: boolean } | null;
+  continueAccountSwitch: () => void;
+  cancelAccountSwitch: () => Promise<void>;
+  clearDeviceData: () => Promise<string | null>;
+  deleteAccount: () => Promise<string | null>;
   requestSyncReview: (choice: SyncChoice) => void;
   cancelSyncReview: () => void;
   resolveSyncReview: (choice: SyncChoice) => Promise<void>;

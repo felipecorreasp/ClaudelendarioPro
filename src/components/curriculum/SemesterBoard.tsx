@@ -2,14 +2,15 @@ import { Check, ChevronLeft, ChevronRight, GripVertical } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 import { CourseReviewsLink } from '@/components/CourseReviewsLink';
-import type { CurriculumBlock, CurriculumCourse } from '@/types';
+import type { CurriculumCategory, CurriculumCourse } from '@/types';
+import { uncategorized } from './curriculumCategories';
 import type { CurriculumDestination } from './moveCurriculumCourse';
 import './semesterBoard.css';
 
 interface Props {
   courses: CurriculumCourse[];
   semesters: string[];
-  blockColors: Record<CurriculumBlock, string>;
+  categoriesById: ReadonlyMap<string, CurriculumCategory>;
   onSelect: (id: string) => void;
   onMove: (id: string, destination: CurriculumDestination) => void;
   showEdgeControls?: boolean;
@@ -45,7 +46,7 @@ function destinationAt(board: HTMLElement, x: number, y: number): CurriculumDest
   return { semester: lane.dataset.semester, anchorId: card?.dataset.courseId, after: y >= bounds.top + bounds.height / 2 };
 }
 
-export function SemesterBoard({ courses, semesters, blockColors, onSelect, onMove, showEdgeControls }: Props) {
+export function SemesterBoard({ courses, semesters, categoriesById, onSelect, onMove, showEdgeControls }: Props) {
   const board = useRef<HTMLDivElement>(null);
   const previewElement = useRef<HTMLDivElement>(null);
   const interaction = useRef<{ drag: Drag | null; frame: number; suppressClick: boolean }>({
@@ -92,12 +93,18 @@ export function SemesterBoard({ courses, semesters, blockColors, onSelect, onMov
     current.frame = requestAnimationFrame(trackDrag);
   }
 
-  function startDrag(event: PointerEvent<HTMLButtonElement>, id: string) {
+  function startDrag(event: PointerEvent<HTMLButtonElement>, id: string, fromHandle = false) {
     const current = interaction.current;
     if (!event.isPrimary || event.button !== 0 || current.drag) return;
     current.suppressClick = false;
+    const touchHandle = event.pointerType === 'touch' && window.matchMedia('(any-pointer: coarse), (width < 768px)').matches;
+    if (fromHandle !== touchHandle) return;
+    const card = fromHandle
+      ? event.currentTarget.closest('.semester-course-item')?.querySelector('.semester-course-card')
+      : event.currentTarget;
+    if (!card) return;
     current.drag = { id, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY,
-      x: event.clientX, y: event.clientY, bounds: event.currentTarget.getBoundingClientRect(), active: false };
+      x: event.clientX, y: event.clientY, bounds: card.getBoundingClientRect(), active: false };
     event.currentTarget.setPointerCapture(event.pointerId);
   }
 
@@ -134,7 +141,11 @@ export function SemesterBoard({ courses, semesters, blockColors, onSelect, onMov
 
   return <>
     <div className="semester-board-toolbar">
-      <p className="semester-board-help">Mantén presionada una tarjeta y arrástrala para moverla. Pulsa la tarjeta para editarla o usa Mover para elegir semestre.</p>
+      <p className="semester-board-help">
+        <span className="semester-board-mouse-help">Mantén presionada una tarjeta y arrástrala para moverla. </span>
+        <span className="semester-board-touch-help">Desliza sobre las tarjetas para ver otros semestres. Arrastra desde Mover para reordenar. </span>
+        Pulsa la tarjeta para editarla o usa Mover para elegir semestre.
+      </p>
       {showEdgeControls && <div className="semester-board-edges" role="group" aria-label="Extremos de la malla">
         <button type="button" className="ghost-button" onClick={() => board.current?.scrollTo({ left: 0 })}>
           <ChevronLeft size={15} aria-hidden="true" /> Primer semestre
@@ -146,7 +157,8 @@ export function SemesterBoard({ courses, semesters, blockColors, onSelect, onMov
       </div>}
     </div>
     <div role="status" className="sr-only">{notice}</div>
-    <div className={'semester-board' + (dragging ? ' semester-board-dragging' : '')} ref={board}>
+    <div className={'semester-board' + (dragging ? ' semester-board-dragging' : '')} ref={board}
+      role="region" aria-label="Malla por semestres" tabIndex={0}>
       {semesters.map((semester) => {
         const items = courses.filter((course) => course.semester === semester);
         const credits = items.reduce((sum, course) => sum + course.credits, 0);
@@ -165,11 +177,16 @@ export function SemesterBoard({ courses, semesters, blockColors, onSelect, onMov
                   onClick={(event) => {
                     if (event.detail === 0 || !interaction.current.suppressClick) onSelect(course.id);
                   }}>
-                  <CourseCardContents course={course} color={blockColors[course.block]} />
+                  <CourseCardContents course={course} category={categoriesById.get(course.block) ?? uncategorized} />
                 </button>
                 <div className="semester-course-actions">
                   <button className="semester-drag-handle" type="button" aria-label={`Mover ${course.sigla}`} aria-expanded={choosing === course.id}
-                    onClick={() => setChoosing((current) => current === course.id ? null : course.id)}>
+                    onPointerDown={(event) => startDrag(event, course.id, true)} onPointerMove={updateDrag}
+                    onPointerUp={(event) => finishDrag(event, true)} onPointerCancel={(event) => finishDrag(event, false)}
+                    onLostPointerCapture={(event) => finishDrag(event, false)}
+                    onClick={(event) => {
+                      if (event.detail === 0 || !interaction.current.suppressClick) setChoosing((current) => current === course.id ? null : course.id);
+                    }}>
                     <GripVertical size={15} aria-hidden="true" /> Mover</button>
                   <CourseReviewsLink code={course.sigla} />
                 </div>
@@ -186,14 +203,14 @@ export function SemesterBoard({ courses, semesters, blockColors, onSelect, onMov
     </div>
     {dragging && draggedCourse && <div ref={previewElement} className="semester-course-card semester-drag-preview" aria-hidden="true"
       style={{ width: dragging.width, height: dragging.height, transform: `translate3d(${dragging.left}px, ${dragging.top}px, 0)` }}>
-      <CourseCardContents course={draggedCourse} color={blockColors[draggedCourse.block]} />
+      <CourseCardContents course={draggedCourse} category={categoriesById.get(draggedCourse.block) ?? uncategorized} />
     </div>}
   </>;
 }
 
-function CourseCardContents({ course, color }: { course: CurriculumCourse; color: string }) {
+function CourseCardContents({ course, category }: { course: CurriculumCourse; category: CurriculumCategory }) {
   return <>
-    <span className="semester-card-top"><i style={{ background: color }} />{course.sigla}<b>{course.credits} cr</b></span>
+    <span className="semester-card-top"><i style={{ background: category.color }} title={category.name} role="img" aria-label={category.name} />{course.sigla}<b>{course.credits} cr</b></span>
     <strong>{course.name}</strong>
     <small>{course.status === 'Cursado' ? <Check size={12} /> : <span className={`status-dot status-dot-${course.status.toLowerCase().replace(' ', '-')}`} />}
       {course.status}{course.note && ` · ${course.note}`}</small>

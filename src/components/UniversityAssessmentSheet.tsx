@@ -73,7 +73,7 @@ export function UniversityAssessmentSheet({ assessments, onChange }: {
 
   return (
     <>
-      <div className="grade-sheet-scroll">
+      <div className="grade-sheet-scroll" role="region" aria-label="Tabla de evaluaciones" tabIndex={0}>
         <table className="grade-sheet uni-grade-sheet" aria-label="Evaluaciones del ramo">
           <thead><tr><th scope="col">Evaluación</th><th scope="col">Peso %</th><th scope="col">Nota</th><th scope="col">Detalle</th></tr></thead>
           <tbody>
@@ -102,7 +102,7 @@ export function UniversityAssessmentSheet({ assessments, onChange }: {
                       onClick={() => setOpen(open === index ? null : index)}>
                       <ChevronDown size={13} /> Detalle{detailCount ? ' (' + detailCount + ')' : ''}
                     </button>
-                    <button type="button" className="icon-button" aria-label={'Eliminar evaluación ' + assessment.name}
+                    <button type="button" className="icon-button danger-button" aria-label={'Eliminar evaluación ' + assessment.name}
                       title="Eliminar evaluación" onClick={() => {
                         setOpen(null);
                         onChange(assessments.filter((_, position) => position !== index));
@@ -183,7 +183,7 @@ function AssessmentDetail({ assessment, onChange }: {
             <strong>Nota del grupo {formatGrade(detailGroupGrade(group, true))}</strong>
             {detail.groups.length > 1 && <button className="school-text-button" type="button" onClick={() => removeGroup(index)}>Quitar grupo</button>}
           </div>
-          <div className="grade-sheet-scroll">
+          <div className="grade-sheet-scroll" role="region" aria-label="Tabla de controles e informes" tabIndex={0}>
             <table className="grade-sheet grade-detail-table" aria-label={'Detalle de ' + group.name}>
               <thead><tr><th scope="col">Control, informe u otra actividad</th>
                 {weighted && <th scope="col">Peso %</th>}<th scope="col">{points ? 'Puntos' : 'Nota'}</th><th scope="col">Acción</th></tr></thead>
@@ -220,7 +220,7 @@ function AssessmentDetail({ assessment, onChange }: {
                         }
                         updateGroup(index, { entries });
                       }} /></td>
-                    <td><button type="button" className="icon-button" aria-label={'Eliminar detalle ' + entry.name}
+                    <td><button type="button" className="icon-button danger-button" aria-label={'Eliminar detalle ' + entry.name}
                       onClick={() => updateGroup(index, { entries: group.entries.filter((_, i) => i !== position) })}><Trash2 size={14} /></button></td>
                   </tr>
                 ))}

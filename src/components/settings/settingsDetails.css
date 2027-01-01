@@ -1,6 +1,38 @@
-.settings-detail-panel { margin-top: 10px; padding: 13px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.settings-detail-panel { margin-top: 10px; padding: 13px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
 .settings-detail-panel h3 { margin: 0 0 5px; font-size: 13px; font-weight: 600; }
 .settings-detail-panel p { margin: 0 0 9px; font-size: 11px; color: var(--muted); }
+
+.settings-data-heading-actions, .backup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.settings-side .backup-actions, .settings-detail-panel .backup-actions { margin-block: 8px; }
+.backup-actions > button { max-width: 100%; white-space: normal; text-align: start; }
+.backup-actions > button svg { flex: none; }
+.my-data-panel { display: grid; gap: 12px; }
+.my-data-panel > h2, .my-data-panel h3 { margin: 0; }
+.my-data-panel > section { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
+.my-data-panel > section > button { justify-self: start; }
+.my-data-panel label { display: grid; gap: 4px; font-size: 12px; min-width: 0; }
+.my-data-panel select { max-width: 100%; color: var(--text); background-color: var(--field-bg); }
+.backup-restored { padding: 8px 12px; border-radius: var(--radius-control); background: var(--panel); }
+.backup-preview {
+  box-sizing: border-box;
+  width: min(460px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-overlay);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-overlay);
+}
+.backup-preview::backdrop { background: var(--backdrop); }
+.backup-preview > header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.backup-preview h3 { margin: 0; }
+.backup-filename { overflow-wrap: anywhere; }
+.backup-preview dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.backup-preview dl > div { padding: 8px; border-radius: var(--radius-control); background: var(--panel); }
+.backup-preview dt { font-size: 12px; }
+.backup-preview dd { margin: 2px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.backup-preview > footer { justify-content: flex-end; }
 
 .settings-sync-content { display: grid; gap: 8px; font-size: 12px; }
 .settings-sync-content p { margin: 0; }
@@ -19,7 +51,7 @@
 .semester-dates-form { display: grid; gap: 8px; }
 .semester-dates-form h3, .semester-dates-form p { margin: 0; }
 .semester-dates-form label { display: grid; gap: 3px; font-size: 11px; }
-.semester-dates-form input { min-width: 0; border: 1px solid var(--line); border-radius: 6px; padding: 7px; color: var(--text); background: var(--panel); }
+.semester-dates-form input { min-width: 0; border: 1px solid var(--line-control); border-radius: var(--radius-control); padding: var(--control-padding); color: var(--text); background-color: var(--field-bg); }
 .semester-dates-form button { justify-self: start; }
 .semester-history ul { margin: 0; padding: 0; list-style: none; }
 .semester-history li { display: flex; justify-content: space-between; align-items: center; gap: 5px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 11px; }

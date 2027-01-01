@@ -1,3 +1,4 @@
+-- Archivo histórico. Usar supabase/migrations/20261231000100_friends_and_account_security.sql.
 -- Propuesta para revisión. Requiere public.profiles y public.friendships de supabase/schema.sql.
 -- Aplicar junto con el cambio de cliente que use get_friend_directory y get_shared_friend_progress.
 -- La aplicación actual aún consulta profiles directamente para mostrar datos de otras personas.

@@ -58,7 +58,7 @@ export function SchoolSchedule({ schedule, onChange }: {
           <div className="study-actions">
             <button className="primary-button" type="submit">Guardar bloque</button>
             <button className="ghost-button" type="button" onClick={() => { setDraft(null); setError(''); }}>Cancelar</button>
-            {editing && <button className="ghost-button school-schedule-remove" type="button" onClick={() => {
+            {editing && <button className="ghost-button school-schedule-remove danger-button" type="button" onClick={() => {
               onChange((current) => ({
                 ...current, days: current.days.map((items, index) => index === day ? items.filter(({ id }) => id !== draft.id) : items),
               }));

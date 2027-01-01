@@ -51,6 +51,15 @@
   font-size: 11px;
 }
 
+.semester-board-touch-help { display: none; }
+
+@media (any-pointer: coarse), (width < 768px) {
+  .semester-board-mouse-help { display: none; }
+  .semester-board-touch-help { display: inline; }
+  .semester-board .semester-course-item > .semester-course-card { touch-action: auto; }
+  .semester-course-actions > .semester-drag-handle { touch-action: none; }
+}
+
 .semester-board-dragging {
   cursor: grabbing;
   user-select: none;
@@ -70,8 +79,8 @@
   z-index: 20;
   pointer-events: none;
   transition: none;
-  outline: 2px solid var(--accent);
-  box-shadow: 0 10px 24px #0003;
+  outline: 2px solid var(--focus-ring);
+  box-shadow: var(--shadow-sm);
 }
 
 .curriculum-content .course-editor {
@@ -83,7 +92,7 @@
 }
 
 .semester-lane-target {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
 }
 
@@ -101,14 +110,14 @@
   min-height: 30px;
   padding: 4px 5px;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: var(--radius-detail);
   color: var(--muted);
   background: var(--surface);
   font-size: 10px;
   cursor: pointer;
 }
 
-.semester-drag-handle:hover, .semester-drag-handle[aria-expanded='true'] { color: var(--accent); }
+.semester-drag-handle:hover, .semester-drag-handle[aria-expanded='true'] { color: var(--accent-ink); }
 .semester-course-item[data-dragging] { opacity: .45; }
 .semester-course-item[data-placement='before'] { box-shadow: 0 -3px var(--accent); }
 .semester-course-item[data-placement='after'] { box-shadow: 0 3px var(--accent); }

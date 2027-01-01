@@ -13,8 +13,8 @@
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  box-shadow: 0 6px 18px rgb(0 0 0 / 12%);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-overlay);
 }
 .uc-suggestion-popup ul { margin: 0; padding: 0; list-style: none; }
 .uc-suggestion-popup li {

@@ -23,7 +23,7 @@
 .paes-attempt-form {
   padding: 14px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-detail);
   background: var(--panel);
 }
 
@@ -35,11 +35,11 @@
   width: 100%;
   min-width: 0;
   min-height: 34px;
-  padding: 5px 8px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  padding: var(--control-padding);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-control);
   color: var(--text);
-  background: var(--surface);
+  background-color: var(--field-bg);
 }
 
 .paes-attempt-panel fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -55,7 +55,7 @@
 .paes-score-label { display: grid; gap: 2px; }
 .paes-score-label small, .paes-omitted-field { font-size: 10px; color: var(--muted); }
 .paes-omitted-field { display: grid; grid-column: 2 / -1; grid-template-columns: 1fr minmax(54px, 1fr); align-items: center; gap: 8px; }
-.paes-attempt-test output { grid-column: 2 / -1; font-size: 11px; font-weight: 600; color: var(--accent); }
+.paes-attempt-test output { grid-column: 2 / -1; font-size: 11px; font-weight: 600; color: var(--accent-ink); }
 .paes-score-error { grid-column: 1 / -1; color: var(--muted); }
 .paes-secondary-data { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 6px; }
 .paes-content .paes-muted a { color: var(--text); text-decoration: underline; }
@@ -78,7 +78,7 @@
   gap: 5px;
   padding: 5px 8px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   overflow-wrap: anywhere;
 }
 
@@ -86,7 +86,7 @@
 .paes-attempt-selection small { color: var(--muted); }
 .paes-scroll-region { max-width: 100%; overflow-x: auto; }
 .paes-data-table { width: 100%; border-collapse: collapse; font-size: 11px; }
-.paes-data-table th, .paes-data-table td { padding: 8px; border-bottom: 1px solid var(--line); text-align: right; }
+.paes-data-table th, .paes-data-table td { padding: var(--table-cell-padding); border-bottom: 1px solid var(--line); text-align: right; }
 .paes-data-table thead { background: var(--panel); color: var(--muted); }
 .paes-data-table th:first-child { text-align: left; }
 .paes-data-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -100,7 +100,7 @@
   min-width: 0;
   background: var(--panel);
   padding: 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-detail);
 }
 
 .paes-muted { margin: 0; color: var(--muted); font-size: 11px; }
@@ -120,13 +120,13 @@
   gap: 6px;
   padding: 24px 12px;
   border: 1px dashed var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-detail);
   background: var(--panel);
   text-align: center;
   font-size: 12px;
 }
 
-.paes-career-empty svg { color: var(--accent); }
+.paes-career-empty svg { color: var(--accent-ink); }
 .paes-career-empty p { color: var(--muted); margin: 0; }
 
 @media (max-width: 580px) {

@@ -26,7 +26,7 @@ html { scrollbar-gutter: stable; }
 
 .app-account-controls {
   display: grid;
-  grid-template-columns: 15rem max-content;
+  grid-template-columns: 15rem max-content max-content;
   align-items: center;
   gap: 7px;
 }
@@ -37,7 +37,7 @@ html { scrollbar-gutter: stable; }
   gap: 4px;
   padding: 5px 7px;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--text);
   font-size: 10px;
@@ -47,6 +47,7 @@ html { scrollbar-gutter: stable; }
   white-space: nowrap;
 }
 .sync-status-badge svg { flex: none; }
+.sync-status-short { display: none; }
 .sync-status-badge time { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .sync-status-details { position: relative; }
 .sync-status-details summary { cursor: pointer; }
@@ -58,10 +59,10 @@ html { scrollbar-gutter: stable; }
   width: min(240px, 72vw);
   padding: 9px;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   color: var(--text);
-  box-shadow: 0 6px 18px #0002;
+  box-shadow: var(--shadow-overlay);
   overflow-wrap: anywhere;
   font-size: 11px;
 }
@@ -74,7 +75,7 @@ html { scrollbar-gutter: stable; }
 }
 
 .app-topbar .academic-switch button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
 }
 
@@ -97,20 +98,120 @@ html { scrollbar-gutter: stable; }
   font-weight: 600;
 }
 
+.mobile-bottom-nav { display: none; }
+.app-topbar .app-sidebar-toggle { margin-inline-end: auto; }
+
+.mobile-nav-drawer {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: min(480px, 100%);
+  max-width: none;
+  max-height: 82dvh;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-overlay) var(--radius-overlay) 0 0;
+  background: var(--sidebar);
+  color: var(--text);
+  overscroll-behavior: contain;
+}
+
+.mobile-nav-drawer::backdrop { background: var(--backdrop); }
+.mobile-nav-drawer[open] { animation: mobile-nav-enter .2s ease-out; }
+html:has(.mobile-nav-drawer[open]) { overflow: hidden; }
+
+@keyframes mobile-nav-enter {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.mobile-nav-drawer .sidebar-mobile {
+  width: 100%;
+  min-height: 100%;
+  padding: 16px;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  border-right: 0;
+}
+.sidebar-mobile .sidebar-brand { margin: 0 0 20px; }
+.sidebar-mobile .brand-name { display: block; }
+.sidebar-mobile .brand-caption,
+.sidebar-mobile .nav-item span { display: inline; }
+.sidebar-mobile .profile-chip { display: flex; }
+.sidebar-mobile .nav-item { justify-content: flex-start; padding: 11px; min-height: 44px; }
+.sidebar-mobile .sidebar-bottom { padding-top: 16px; }
+.sidebar-mobile .sidebar-close-button { margin-inline-start: auto; min-width: 44px; min-height: 44px; }
+
 @media (max-width: 1020px) {
-  .app-topbar-controls { padding-inline: 28px; }
+  .app-topbar-controls { padding-inline: 16px; }
+  .app-account-controls { grid-template-columns: 13rem max-content max-content; }
 }
 
-@media (max-width: 760px) {
-  .app-topbar-controls { gap: 5px; padding-inline: 8px; }
-  .app-account-controls { grid-template-columns: 10rem max-content; gap: 4px; }
-  .app-topbar .sync-status-badge { min-block-size: 2.375rem; }
-  .app-topbar .sync-status-badge time { display: block; }
-  .app-account-button span { display: none; }
-  .sidebar-academic-label { display: none; }
+@media (width < 768px) {
+  html { scrollbar-gutter: auto; }
+  .app-shell > .sidebar-desktop { display: none; }
+  .app-shell { --bottom-nav-space: calc(60px + env(safe-area-inset-bottom, 0px)); }
+  .app-main.main-content { padding-bottom: var(--bottom-nav-space); }
+  .app-topbar { padding-top: env(safe-area-inset-top, 0px); }
+  .mobile-bottom-nav {
+    position: fixed;
+    z-index: 22;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    min-height: var(--bottom-nav-space);
+    padding: 4px max(4px, env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-left));
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0 1px;
+    padding: 4px 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  .mobile-nav-item:is([aria-current='page'], [data-active], [aria-expanded='true']) {
+    color: var(--text);
+    background: var(--soft);
+    font-weight: 650;
+  }
+  .mobile-nav-item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+  .app-topbar .app-sidebar-toggle { display: none; }
+  .app-topbar-controls { position: relative; justify-content: flex-start; gap: 4px; padding: 4px 8px; }
+  .app-topbar .academic-switch button { padding-inline: 8px; }
+  .app-account-controls { display: flex; gap: 4px; margin-inline-start: auto; }
+  .app-topbar .icon-button,
+  .app-topbar .app-account-button { width: 36px; min-height: 36px; padding: 0; justify-content: center; }
+  .app-topbar .app-account-button span { display: none; }
+  .app-topbar .sync-status-badge { justify-content: center; min-height: 36px; font-size: 12px; }
+  .app-topbar .sync-status-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .app-topbar .sync-status-short { display: inline; }
+  .app-topbar .sync-status-details { position: static; }
+  .app-topbar .sync-status-popover { inset-inline-end: 8px; width: min(240px, calc(100% - 16px)); }
 }
 
-@media (max-width: 520px) {
-  .app-topbar-controls { display: grid; grid-template-columns: max-content max-content; }
-  .app-account-controls { grid-column: 1 / -1; justify-self: end; }
+@media (width < 350px) {
+  .app-topbar .sync-status-short { display: none; }
+  .mobile-nav-item { font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav-drawer[open] { animation: none; }
+  .sidebar-desktop { transition: none; }
 }

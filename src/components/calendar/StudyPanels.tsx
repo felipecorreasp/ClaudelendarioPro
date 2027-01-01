@@ -87,7 +87,7 @@ export function StudyPriorities({ study }: { study: StudyController }) {
             <div><strong>{priority}</strong></div>
             <button className="icon-button" type="button" aria-label={'Editar prioridad ' + priority}
               onClick={() => { setEditingPriority(priority); setPriorityDraft(priority); setPriorityNotice(''); }}><Pencil size={15} /></button>
-            <button className="icon-button" type="button" aria-label={'Eliminar prioridad ' + priority} onClick={() => {
+            <button className="icon-button danger-button" type="button" aria-label={'Eliminar prioridad ' + priority} onClick={() => {
               study.updateSettings({ priorities: priorities.filter((entry) => entry !== priority).join(', ') });
               if (editingPriority === priority) { setEditingPriority(null); setPriorityDraft(''); }
               setPriorityNotice('Prioridad eliminada.');
@@ -146,7 +146,7 @@ export function StudyPriorities({ study }: { study: StudyController }) {
           {[...fixedBlocks].sort((a, b) => a.weekday - b.weekday || a.start.localeCompare(b.start)).map((item) => <li key={item.id}>
             <div><strong>{item.title}</strong><small>{weekdays[item.weekday]} · {item.start}–{item.end}</small></div>
             <button className="icon-button" type="button" aria-label={'Editar ' + item.title} onClick={() => { setBlock(item); setBlockError(''); }}><Pencil size={15} /></button>
-            <button className="ghost-button" type="button" aria-label={'Eliminar ' + item.title} onClick={() => {
+            <button className="ghost-button danger-button" type="button" aria-label={'Eliminar ' + item.title} onClick={() => {
               if (block?.id === item.id) setBlock(null);
               study.setState((current) => ({ ...current, fixedBlocks: current.fixedBlocks.filter(({ id }) => id !== item.id) }));
             }}>Eliminar</button>
@@ -204,7 +204,7 @@ export function StudyTasks({ study }: { study: StudyController }) {
               {!item.done && item.due < study.today && <span className="study-overdue"> · Vencida</span>}
             </small></div>
             <button className="icon-button" type="button" aria-label={'Editar ' + item.title} onClick={() => setTask(item)}><Pencil size={15} /></button>
-            <button className="icon-button" type="button" aria-label={'Eliminar ' + item.title} onClick={() => {
+            <button className="icon-button danger-button" type="button" aria-label={'Eliminar ' + item.title} onClick={() => {
               if (task?.id === item.id) setTask(null);
               study.setState((current) => ({ ...current, tasks: current.tasks.filter(({ id }) => id !== item.id) }));
             }}><Trash2 size={15} /></button>
@@ -250,10 +250,6 @@ export function StudyProgress({ study, plan }: { study: StudyController; plan: P
       </section>
     </div>
   );
-}
-
-function formatStudyHours(totalMinutes: number) {
-  return (totalMinutes / 60).toLocaleString('es-CL', { maximumFractionDigits: 1 }) + ' h';
 }
 
 function profileInitial(name: string | null) {
@@ -345,7 +341,7 @@ function SignedInFriends({ user }: { user: User }) {
             {progressAudiences.map((value) => <option key={value} value={value}>{audienceLabels[value]}</option>)}
           </select>
         </label>
-        <small>Tu progreso es privado por defecto. Las solicitudes pendientes no dan acceso al progreso.</small>
+        <small>Tu progreso es privado por defecto. Guardamos esta preferencia para cuando la comparación esté habilitada.</small>
       </section>
 
       <section className="study-card">
@@ -362,7 +358,7 @@ function SignedInFriends({ user }: { user: User }) {
                   <div><strong>{name}</strong><small>Quiere agregarte como amigo</small></div>
                   <button type="button" className="primary-button" disabled={social.working}
                     onClick={() => void social.respondToRequest(id, true)}>Aceptar</button>
-                  <button type="button" className="ghost-button" disabled={social.working}
+                  <button type="button" className="ghost-button danger-button" disabled={social.working}
                     onClick={() => void social.respondToRequest(id, false)}>Rechazar</button>
                 </li>;
               })}
@@ -380,7 +376,7 @@ function SignedInFriends({ user }: { user: User }) {
                 ? <img className="study-friend-avatar" src={profile.avatar_url} alt="" referrerPolicy="no-referrer" />
                 : <span className="study-friend-avatar study-friend-avatar-fallback" aria-hidden="true">{profileInitial(profile.display_name)}</span>}
               <div><strong>{name}</strong></div>
-              <button type="button" className="ghost-button" disabled={social.working}
+              <button type="button" className="ghost-button danger-button" disabled={social.working}
                 onClick={() => {
                   if (window.confirm('¿Eliminar tu amistad con ' + name + '?')) void social.endFriendship(id);
                 }}>Eliminar amistad</button>
@@ -389,26 +385,23 @@ function SignedInFriends({ user }: { user: User }) {
         </ul>}
       </section>
       <section className="study-card">
-        <div className="study-panel-heading"><h2>Ranking semanal</h2></div>
-        <p className="study-quiet">Aquí aparecen las personas que comparten su progreso contigo.</p>
+        <div className="study-panel-heading"><h2>Progreso de Amigos</h2></div>
+        <p className="study-quiet">La comparación de rachas y horas está pausada hasta que la actividad pueda verificarse.</p>
         {social.loading ? <p className="study-empty" role="status">Cargando progreso compartido…</p>
           : !social.progress.length ? <p className="study-empty">Por ahora no hay progreso compartido para mostrar.</p>
-            : <ol className="study-items study-friend-ranking">
-              {social.progress.map((friend, index) => {
+            : <ul className="study-items">
+              {social.progress.map((friend) => {
                 const name = friend.display_name || 'Estudiante';
                 return <li key={friend.id}>
-                  <span className="study-friend-rank">{index + 1}</span>
                   {friend.avatar_url
                     ? <img className="study-friend-avatar" src={friend.avatar_url} alt="" referrerPolicy="no-referrer" />
                     : <span className="study-friend-avatar study-friend-avatar-fallback" aria-hidden="true">{profileInitial(friend.display_name)}</span>}
                   <div className="study-friend-details">
                     <strong>{name}</strong>
-                    <small><Flame size={12} aria-hidden="true" /> {formatDays(friend.current_streak)} actual · {formatDays(friend.best_streak)} mejor</small>
                   </div>
-                  <strong className="study-friend-hours">{formatStudyHours(friend.weekly_study_minutes)}<small>esta semana</small></strong>
                 </li>;
               })}
-            </ol>}
+            </ul>}
       </section>
     </div>
   );

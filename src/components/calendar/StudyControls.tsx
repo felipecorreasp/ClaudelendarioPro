@@ -19,17 +19,20 @@ export function StudyToolbar({ study, tab, onTab }: {
 }) {
   const { settings, timer } = study.state;
   const priorityCount = studyPriorities(settings.priorities).length;
+  const timerLabel = timer?.phase === 'confirm' ? 'Confirmar sesión' : timer?.startedAt != null ? 'Ver temporizador' : 'Estudiar ahora';
+  const timerHint = timer?.phase === 'confirm' ? 'Registra los minutos de la sesión que terminaste.'
+    : timer?.startedAt != null ? 'Vuelve al temporizador de tu sesión.' : 'Abre el temporizador para empezar una sesión ahora.';
   return (
     <div className="study-workspace">
       <div className="study-top">
         <label className="study-intensity">Intensidad
-          <select value={settings.intensity} onChange={(event) => study.updateSettings({ intensity: event.target.value as Intensity })}>
+          <select className="compact-select" value={settings.intensity} onChange={(event) => study.updateSettings({ intensity: event.target.value as Intensity })}>
             {intensities.map((item) => <option key={item}>{item}</option>)}
           </select>
         </label>
         <span className="study-quiet">Meta de {dailyMinutes[settings.intensity]} min al día</span>
-        <button type="button" className="primary-button" onClick={() => study.openTimer()}>
-          <Play size={15} aria-hidden="true" /> {timer?.phase === 'confirm' ? 'Confirmar sesión' : timer?.startedAt != null ? 'Ver temporizador' : 'Estudiar ahora'}
+        <button type="button" className="ghost-button study-timer-action" title={timerHint} aria-description={timerHint} onClick={() => study.openTimer()}>
+          <Play size={15} aria-hidden="true" /> {timerLabel}
         </button>
         <details className="study-reminders">
           <summary><Bell size={15} aria-hidden="true" /> Avisos <span>{settings.reminders ? 'Activos' : 'En pausa'}</span></summary>

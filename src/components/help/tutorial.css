@@ -1,0 +1,53 @@
+.interactive-tutorial {
+  position: fixed;
+  z-index: 42;
+  inset: auto 12px 12px auto;
+  width: min(375px, calc(100% - 24px));
+  max-height: min(480px, 65dvh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-overlay);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-overlay);
+}
+
+.interactive-tutorial[data-left] { inset-inline: 12px auto; }
+.interactive-tutorial[data-top] { inset-block: 12px auto; }
+.interactive-tutorial:focus { outline: 0; }
+
+.tutorial-spotlight {
+  position: fixed;
+  z-index: 41;
+  pointer-events: none;
+  border: 2px solid var(--accent-ink);
+  border-radius: var(--radius-control);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--accent-soft);
+}
+
+.tutorial-header, .tutorial-footer { padding: 8px 12px; background: var(--panel); }
+.tutorial-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); }
+.tutorial-header > div { display: flex; align-items: center; gap: 8px; }
+.tutorial-header svg { flex: none; }
+.tutorial-header h2 { margin: 0; font: 700 15px var(--font-display); }
+.tutorial-body { padding: 12px; overflow-y: auto; }
+.tutorial-topic { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.tutorial-topic select { flex: 1; }
+.tutorial-step { margin: 10px 0; }
+.tutorial-step h3 { margin: 0 0 4px; font: 650 18px var(--font-display); }
+.tutorial-step p { margin: 0; font-size: 13px; line-height: 1.5; }
+.tutorial-step .tutorial-step-count { margin-bottom: 4px; color: var(--muted); font-size: 11px; }
+.tutorial-spotlight-caption { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; color: var(--muted); font-size: 11px; }
+.tutorial-spotlight-caption span { width: 10px; height: 10px; border: 2px solid var(--accent-ink); border-radius: 3px; }
+.tutorial-footer { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); }
+.tutorial-steps, .tutorial-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.tutorial-steps button { min-width: 28px; min-height: 28px; padding: 2px 5px; border: 1px solid var(--line); border-radius: var(--radius-control); color: var(--text); font-size: 11px; }
+.tutorial-steps button[aria-current='step'] { background: var(--accent-soft); border-color: var(--accent-ink); color: var(--accent-ink); font-weight: 700; }
+.tutorial-actions { justify-content: flex-end; }
+
+@media (max-width: 420px) {
+  .interactive-tutorial { inset-inline: 8px; width: auto; }
+  .interactive-tutorial[data-left] { inset-inline: 8px; }
+}

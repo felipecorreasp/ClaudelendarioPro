@@ -87,3 +87,94 @@
 
 .school-recorded-help > summary { cursor: pointer; }
 .school-recorded-help > p { margin: 8px 0 0; color: var(--muted); font-size: 11px; }
+
+.school-import-short-label { display: none; }
+
+@media (max-width: 767px) {
+  .school-grades .grade-import-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .school-grades .grade-import-actions > small { grid-column: 1 / -1; }
+  .school-grades .grade-import-full-label { display: none; }
+  .school-grades .school-import-short-label { display: inline; }
+
+  .school-grades .school-course-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .school-grades .school-period-options {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .school-grades .school-period-options > button {
+    min-width: 0;
+    min-height: 36px;
+    padding: 4px 3px;
+    font-size: clamp(10px, 2.9vw, 12px);
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .school-grades .school-course-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .school-grades .school-course-actions .select-control {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .school-grades .school-course-actions .select-control > svg { display: none; }
+  .school-grades .school-course-actions select {
+    width: 100%;
+    min-height: 36px;
+    padding: 5px 7px;
+    text-overflow: ellipsis;
+  }
+
+  .school-grades .school-course-actions select:focus-visible { outline: 2px solid var(--focus-ring); }
+
+  .school-grades .grade-import-actions > button,
+  .school-grades .school-course-actions > button {
+    justify-content: center;
+    min-width: 0;
+    min-height: 36px;
+    padding: 5px 4px;
+    gap: 4px;
+    font-size: 11px;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .school-grades .grade-import-actions > button > svg,
+  .school-grades .school-course-actions > button > svg { flex: none; }
+
+  .school-grades .school-course-actions > button:only-child { grid-column: 1 / -1; justify-self: start; }
+
+  .school-grades .grades-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .school-grades .grades-summary > div { min-width: 0; min-height: 0; padding: 11px; }
+  .school-grades .grades-summary > .school-summary-nem,
+  .school-grades .grades-summary > button { grid-column: 1 / -1; }
+}
+.school-subject-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px 12px;
+  text-align: center;
+}
+
+.school-subject-empty p { margin: 0; color: var(--muted); }

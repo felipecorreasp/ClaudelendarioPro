@@ -65,7 +65,15 @@ export interface UniversityCourse {
 }
 
 export type CurriculumStatus = 'Cursado' | 'En curso' | 'Pendiente';
-export type CurriculumBlock = 'common' | 'major' | 'minor' | 'ofg' | 'title' | 'requirements';
+export type CurriculumBlock = string;
+
+export interface CurriculumCategory {
+  id: CurriculumBlock;
+  name: string;
+  color: string;
+  unit: 'courses' | 'credits';
+  target: number | null;
+}
 
 export interface CurriculumCourse {
   id: string;
