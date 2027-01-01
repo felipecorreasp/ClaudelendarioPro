@@ -8,6 +8,9 @@ import { GradeExportMenu } from '@/components/export/GradeExportMenu';
 import { universityGradeRows } from '@/lib/gradeExport';
 import { UniversityAssessmentSheet } from '@/components/UniversityAssessmentSheet';
 import { CourseGoal } from '@/components/university/CourseGoal';
+import { CourseAutocomplete } from '@/components/schedule/CourseAutocomplete';
+import { useLocalCourseCatalog } from '@/components/schedule/courseSuggestions';
+import type { CourseSuggestion } from '@/components/schedule/courseSuggestions';
 import { ScheduleBuilder } from '@/components/ScheduleBuilder';
 import type { SendSchedule } from '@/components/ScheduleBuilder';
 import { formatGrade } from '@/lib/schoolGrades';
@@ -332,7 +335,16 @@ function CourseForm({ course, semester, semesters, onSave, onClose }: {
   const [credits, setCredits] = useState(String(course?.credits ?? 10));
   const [room, setRoom] = useState(course?.room ?? '');
   const [term, setTerm] = useState(semester);
+  const catalog = useLocalCourseCatalog(term);
   const requiresCode = !course || Boolean(course.code);
+
+  function selectCatalogCourse(selected: CourseSuggestion) {
+    setName(selected.course.nombre);
+    setCode(selected.course.sigla);
+    const creditsFromCatalog = selected.course.secciones.find(({ creditos: value }) => value > 0)?.creditos
+      ?? selected.course.secciones[0]?.creditos;
+    if (creditsFromCatalog !== undefined) setCredits(String(creditsFromCatalog));
+  }
 
   return (
     <form className="school-inline-form uni-new-course" onSubmit={(event) => {
@@ -346,8 +358,10 @@ function CourseForm({ course, semester, semesters, onSave, onClose }: {
         semester: term,
       });
     }}>
-      <label>Ramo<input required value={name} onChange={(event) => setName(event.target.value)} /></label>
-      <label>Sigla<input required={requiresCode} value={code} onChange={(event) => setCode(event.target.value)} /></label>
+      <CourseAutocomplete label="Ramo" value={name} placeholder="Nombre del ramo" catalog={catalog}
+        required onChange={setName} onSelect={selectCatalogCourse} />
+      <CourseAutocomplete label="Sigla" value={code} placeholder="Ej. MAT1610" catalog={catalog}
+        required={requiresCode} onChange={setCode} onSelect={selectCatalogCourse} />
       <label>Créditos<input type="number" min="0" step="1" required value={credits} onChange={(event) => setCredits(event.target.value)} /></label>
       <label>Sala<input value={room} onChange={(event) => setRoom(event.target.value)} /></label>
       <label>Semestre<select value={term} onChange={(event) => setTerm(event.target.value)}>

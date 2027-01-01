@@ -8,6 +8,8 @@
 
 .uni-period-controls { justify-content: flex-start; }
 .uni-period-controls label { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+.uni-new-course > .uc-course-autocomplete { flex: 1 1 140px; min-width: 0; }
+.uni-new-course > .uc-course-autocomplete input { width: 100%; min-width: 0; }
 .uni-admission-year input {
   width: 5.5rem;
   min-height: 32px;
