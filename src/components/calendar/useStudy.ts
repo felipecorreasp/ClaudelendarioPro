@@ -1,20 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { readStoredValue, writeStoredValue } from '@/lib/storage';
 import type { CalendarEvent } from '@/types';
-import { cleanAutomaticStudyBlocks, dateKey, initialStudyState, minutes, planWeek, studyStorageKey } from './studyPlan';
-import type { StudySettings, StudyTimer } from './studyPlan';
-
-export const freeStudyLabel = 'Sesión libre';
-
-export function secondsLeft(timer: StudyTimer, now: number) {
-  return timer.deadline === null ? timer.remaining : Math.max(0, Math.ceil((timer.deadline - now) / 1000));
-}
-
-function newTimer(phase: 'focus' | 'break', label: string, duration: number): StudyTimer {
-  return {
-    id: crypto.randomUUID(), phase, label, duration, remaining: duration, deadline: null, startedAt: null,
-  };
-}
+import { dueStudyBlocks } from './calendarReminders';
+import { cleanAutomaticStudyBlocks, dateKey, initialStudyState, planWeek, studyStorageKey } from './studyPlan';
+import type { StudySettings } from './studyPlan';
+import { confirmStudySession, expireStudyTimer, finishStudyFocus, freeStudyLabel, newStudyTimer, toggleStudyTimer } from './studyTimer';
 
 export function useStudy(events: CalendarEvent[]) {
   const [state, setState] = useState(() => {
@@ -28,7 +18,8 @@ export function useStudy(events: CalendarEvent[]) {
   const [now, setNow] = useState(Date.now);
   const [notice, setNotice] = useState('');
   const audio = useRef<AudioContext | null>(null);
-  const lastReminder = useRef('');
+  const previousReminderCheck = useRef(now - 60_000);
+  const remindedBlocks = useRef(new Set<string>());
   const timer = state.timer;
   const today = dateKey(new Date(now));
   const { reminders, volume } = state.settings;
@@ -80,24 +71,26 @@ export function useStudy(events: CalendarEvent[]) {
     oscillator.stop(at + 0.36);
   }
 
-  const current = new Date(now);
-  const currentMinute = current.getHours() * 60 + current.getMinutes();
-  const due = currentPlan.find((block) => block.date === today && minutes(block.start) === currentMinute);
-
   useEffect(() => {
-    if (!reminders || !due || lastReminder.current === due.id) return;
-    lastReminder.current = due.id;
-    setNotice('Es hora de tu bloque de estudio de las ' + due.start + '.');
+    const from = previousReminderCheck.current;
+    previousReminderCheck.current = now;
+    const due = dueStudyBlocks(state, from, now).filter(({ id, date, start }) => {
+      const key = `${id}:${date}:${start}`;
+      if (remindedBlocks.current.has(key)) return false;
+      remindedBlocks.current.add(key);
+      return true;
+    });
+    if (!due.length) return;
+    setNotice(due.length === 1 ? 'Es hora de tu bloque de estudio de las ' + due[0].start + '.'
+      : 'Bloques de estudio pendientes de las ' + [...new Set(due.map(({ start }) => start))].join(', ') + '.');
     playTone(volume);
-  }, [due, reminders, volume]);
+  }, [now, state, volume]);
 
   useEffect(() => {
     if (!timer?.deadline || timer.deadline > now) return;
     setState((current) => current.timer?.id === timer.id ? {
       ...current,
-      timer: timer.phase === 'focus'
-        ? { ...timer, phase: 'confirm', deadline: null, remaining: 0 }
-        : newTimer('focus', freeStudyLabel, 25 * 60),
+      timer: expireStudyTimer(current.timer, now),
     } : current);
     setNotice(timer.phase === 'focus' ? 'Terminó el bloque de estudio. Confirma si estudiaste.' : 'Terminó el descanso.');
     setTimerOpen(true);
@@ -123,7 +116,7 @@ export function useStudy(events: CalendarEvent[]) {
     unlockAudio();
     setState((current) => {
       if (current.timer && (current.timer.phase === 'confirm' || current.timer.startedAt !== null)) return current;
-      return { ...current, timer: newTimer('focus', label ?? freeStudyLabel, (duration ?? 25) * 60) };
+      return { ...current, timer: newStudyTimer('focus', label, duration === undefined ? undefined : duration * 60) };
     });
     setTimerOpen(true);
   }
@@ -138,45 +131,28 @@ export function useStudy(events: CalendarEvent[]) {
     const time = Date.now();
     setNow(time);
     setState((current) => {
-      const active = current.timer;
-      if (!active || active.phase === 'confirm') return current;
-      if (active.deadline !== null && active.deadline <= time) return current;
-      return { ...current, timer: active.deadline === null
-        ? { ...active, startedAt: active.startedAt ?? time, deadline: time + active.remaining * 1000 }
-        : { ...active, remaining: secondsLeft(active, time), deadline: null } };
+      const timer = toggleStudyTimer(current.timer, time);
+      return timer === current.timer ? current : { ...current, timer };
     });
   }
 
   function finishFocus() {
+    const time = Date.now();
     setState((current) => {
-      const active = current.timer;
-      if (!active || active.phase !== 'focus') return current;
-      const remaining = secondsLeft(active, Date.now());
-      return { ...current, timer: active.startedAt !== null && active.duration > remaining
-        ? { ...active, phase: 'confirm', remaining, deadline: null }
-        : newTimer('break', 'Descanso', 5 * 60) };
+      const timer = finishStudyFocus(current.timer, time);
+      return timer === current.timer ? current : { ...current, timer };
     });
   }
 
   function confirmSession(studied: boolean) {
     const time = Date.now();
     setNow(time);
-    setState((current) => {
-      const active = current.timer;
-      if (!active || active.phase !== 'confirm') return current;
-      const session = { id: active.id, startedAt: active.startedAt ?? time, minutes: Math.ceil((active.duration - active.remaining) / 60) };
-      return {
-        ...current,
-        sessions: studied && session.minutes > 0 && !current.sessions.some(({ id }) => id === session.id)
-          ? [...current.sessions, session] : current.sessions,
-        timer: newTimer('break', 'Descanso', 5 * 60),
-      };
-    });
+    setState((current) => confirmStudySession(current, studied, time));
     if (studied) setNotice('Sesión registrada en tu progreso.');
   }
 
   function returnToFocus() {
-    setState((current) => ({ ...current, timer: newTimer('focus', freeStudyLabel, 25 * 60) }));
+    setState((current) => ({ ...current, timer: newStudyTimer() }));
   }
 
   return {

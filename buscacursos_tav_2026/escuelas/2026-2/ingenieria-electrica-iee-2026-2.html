@@ -1,0 +1,2872 @@
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Buscador de Cursos UC - Organiza tu Horario</title>
+    <link rel="stylesheet" href="css/estilo.css" type="text/css" />
+    <script type="b3e7092174a5c3297c5ed9b6-text/javascript" src="js/jquery-1.4.2.min.js"></script>
+    <script type="b3e7092174a5c3297c5ed9b6-text/javascript" src="js/jquery-1.6.min.js"></script>
+    <link rel="stylesheet" href="css/jquery.cluetip.css" type="text/css" />
+    <link rel="stylesheet" href="js/colorbox/colorbox.css" type="text/css" />
+    <script type="b3e7092174a5c3297c5ed9b6-text/javascript" src="js/common.js"></script>
+    <script type="b3e7092174a5c3297c5ed9b6-text/javascript" src="js/colorbox/jquery.colorbox-min.js"></script>
+    <script type="b3e7092174a5c3297c5ed9b6-text/javascript" src="js/jquery.form.js"></script>
+    <script type="b3e7092174a5c3297c5ed9b6-text/javascript" src="quicksearch/quicksearch.js"></script>
+    <script type="b3e7092174a5c3297c5ed9b6-text/javascript" src="js/jquery.hoverIntent.min.js"></script>
+    <script type="b3e7092174a5c3297c5ed9b6-text/javascript" src="js/jquery.cluetip.min.js"></script>
+    <!--LPC 02/10/2015 Javascript para el manejo de popup de vacantes de reservas-->
+    <link rel="stylesheet" href="css/popup.css" type="text/css" />
+    <link rel="icon" type="image/png" href="fotos/favicon.png" />
+    <meta name="author" content="Felipe Brahm - http://www.felipebrahm.com - http://www.soufrag.cl" />
+    <meta name="copyright" content="(C)2008-2010 Felipe Brahm" />
+    <meta name="robots" content="follow,index" />
+    <meta name="description"
+        content="Sistema de Búsqueda de Cursos y Organizador de Horario UC: Encuentra los datos de los cursos y ramos de la Pontificia Universidad Católica de Chile. Organiza y planifica tu horario." />
+    <meta name="keywords"
+        content="buscador, uc, puc, buscador de cursos, horario, organiza tu horario, organizador horario, buscador de ramos, pontificia universidad católica de chile, cursos, ramos, planificador, planifica, planificador uc" />
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M85N5WD" height="0" width="0"
+            style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+	
+    <a name="top"></a>
+    <table width="100%" cellpadding="0" cellspacing="0" style="height:100%">
+        <tr>
+            <td valign="top">
+                <div id="wrapper">
+                    <div align="center">
+                        <div class="centro"><div style="max-width: 1080px;margin: 0 auto; float: none;">
+	<div id="overlay" class="web_dialog_overlay"></div>
+	<div id="dialog" class="web_dialog">
+		<a class="modalCloseImg simplemodal-close" title="Close" id="btnClose"></a>
+		<div id="div1" style="max-width: 1080px;"></div>
+	</div>
+</div>
+<div style="border:1px solid #BAC0E4; border-bottom:0px; background:#F1F8FD; padding-bottom:15px;">
+	<div style="width: 1165px; margin: 0 auto;">
+		<div style="padding-left:20px;padding-top:20px;margin-bottom:24px;">
+			<div style="float:left;margin-left:5px">
+				<img src="fotos/UCcolor.png" width="172" height="100" longdesc="UC" alt="UC" />
+			</div>
+			<div id="TituloSistemaDeBusqueda" style="float:right;margin-right:22px;margin-top:22px">
+				<img src="fotos/TituloSistemaDeBusqueda.png" width="350" height="67" longdesc="Sistema de Búsqueda de Cursos UC" alt="Sistema de Búsqueda de Cursos UC" />
+			</div>
+			<div style="clear:both"></div>
+			</br>
+			<!-- inicio DIV IZQUIERDA -->
+			<div style="float:left;padding-left:20px;">
+				<div style="border:1px solid #BAC0E4; background:#E7EAF6; width:500px; height:min-content; margin-bottom: 20px;">
+					<div style="background:#CCD1E5; text-align:left; margin: 2px">
+						<div style="font-weight:bold;font-size:12px; padding: 1px; margin-right:3px; padding-top:2px;padding-left:5px">
+							<img src="fotos/flechaIzquierda.jpg" alt="Búsqueda de Cursos" width="10" height="10" longdesc="Búsqueda de Cursos" style="margin-right:2px" />Búsqueda de Cursos
+						</div>
+					</div>
+					<div id="divFormularioBusqueda">
+						<!-- inicio FORMULARIO DE BÚSQUEDA -->
+<div style="text-align:center; margin-top:0px; margin-bottom:15px;">
+	<form name="cxml_buscador_form" action="#resultados" method="get">
+	<script type="b3e7092174a5c3297c5ed9b6-text/javascript" src="js/VacReserva.js"></script>
+		<table cellpadding="2" cellspacing="2" border="0" align="center" style="text-align:left;">
+			<tr>
+				<td style="font-weight:bold; width:115px">Semestre:</td>
+				<td>
+				<select name="cxml_semestre" onchange="if (!window.__cfRLUnblockHandlers) return false; javascript:location.href='?cxml_semestre='+this.options[this.selectedIndex].value" data-cf-modified-b3e7092174a5c3297c5ed9b6-="">
+<option value="2027-1" >2027 Primer Semestre</option>
+<option value="2026-3" >2026 TAV</option>
+<option value="2026-2"  selected="selected">2026 Segundo Semestre</option>
+<option value="2026-1" >2026 Primer Semestre</option>
+</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Sigla:</td>
+				<td>
+					<input type="text" name="cxml_sigla" class="buscadorSimpleInput" value="IEE" />
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">NRC:</td>
+				<td>
+					<input type="text" name="cxml_nrc" class="buscadorSimpleInput" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Nombre Curso:</td>
+				<td>
+					<input type="text" name="cxml_nombre" class="buscadorSimpleInput" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Categoría:</td>
+				<td>
+				<select name="cxml_categoria">
+<option value="TODOS" selected="selected">-- Todos --</option>
+<option value="AS" >Aprendizaje Servicio</option>
+</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Área de Formación General:</td>
+				<td>
+					<select name="cxml_area_fg">
+<option value="TODOS" selected="selected">-- Todos --</option>
+<option value="ARTS" >ARTS - Artes</option>
+<option value="CSOC" >CSOC - Ciencias Sociales</option>
+<option value="CTEC" >CTEC - Ciencia y Tecnologia</option>
+<option value="EISU" >EISU - Ecolog Integra y Sustentabilid</option>
+<option value="HUMS" >HUMS - Humanidades</option>
+<option value="PMAT" >PMAT - Pensamiento Matematico</option>
+<option value="SBIE" >SBIE - Salud y Bienestar</option>
+<option value="FFIL" >FFIL - Formacion Filosofica</option>
+<option value="FTEO" >FTEO - Formacion Teologica</option>
+</select>
+				</td>				
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Formato Curso:</td>
+				<td>
+					<select name="cxml_formato_cur">
+<option value="TODOS" selected="selected">-- Todos --</option>
+<option value="HIB" >HIB - Híbrido</option>
+<option value="OA" >OA - Online Asincrónico</option>
+<option value="OC" >OC - Online Combinado</option>
+<option value="OL" >OL - Remoto</option>
+<option value="OS" >OS - Online Sincrónico</option>
+<option value="PR" >PR - Presencial</option>
+<option value="PROA" >PROA - Presencial y Online Asincrónic</option>
+<option value="PROC" >PROC - Presencial y Online Combinado</option>
+<option value="PROS" >PROS - Presencial y Online Sincrónico</option>
+<option value="REPR" >REPR - Remoto con Act.Presencial</option>
+</select>
+				</td>				
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Profesor:</td>
+				<td>
+					<input type="text" name="cxml_profesor" class="buscadorSimpleInput" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Campus:</td>
+				<td>
+				<select name="cxml_campus">
+<option value="TODOS" selected="selected">-- Todos --</option>
+<option value="Campus Externo" >Campus Externo</option>
+<option value="Casa Central" >Casa Central</option>
+<option value="Lo Contador" >Lo Contador</option>
+<option value="Oriente" >Oriente</option>
+<option value="San Joaquín" >San Joaquín</option>
+<option value="Villarrica" >Villarrica</option>
+</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Escuela Curso:</td>
+				<td>
+				<select name="cxml_unidad_academica">
+<option value="TODOS" selected="selected">-- Todas --</option>
+<option value="27" >--</option>
+<option value="68" >Acad Inter de Filosofía</option>
+<option value="0" >Actividades Universitarias</option>
+<option value="11" >Agronomía y Sistemas Naturales</option>
+<option value="92" >Antropología</option>
+<option value="94" >Arquitectura</option>
+<option value="33" >Arte</option>
+<option value="2" >Astrofísica</option>
+<option value="7" >Bachillerato</option>
+<option value="55" >Bachillerato Inicia</option>
+<option value="52" >CARA</option>
+<option value="45" >Ciencia Política</option>
+<option value="12" >Ciencias Biológicas</option>
+<option value="9" >College</option>
+<option value="28" >Comunicaciones</option>
+<option value="1" >Construcción Civil</option>
+<option value="53" >Deportes</option>
+<option value="17" >Derecho</option>
+<option value="25" >Desarrollo Sustentable</option>
+<option value="59" >Diseño</option>
+<option value="5" >Economía y Administración</option>
+<option value="20" >Educación</option>
+<option value="16" >Escuela Ciencias de la Salud</option>
+<option value="13" >Escuela de Enfermería</option>
+<option value="19" >Escuela de Gobierno</option>
+<option value="40" >Escuela de Graduados</option>
+<option value="14" >Escuela de Medicina</option>
+<option value="15" >Escuela de Odontología</option>
+<option value="31" >Escuela de Salud Pública</option>
+<option value="95" >Estudios Urbanos</option>
+<option value="51" >Estética</option>
+<option value="67" >Filosofía</option>
+<option value="3" >Física</option>
+<option value="57" >Geografía</option>
+<option value="56" >Historia</option>
+<option value="23" >Ing Matemática y Computacional</option>
+<option value="4" >Ingeniería</option>
+<option value="18" >Ingeniería Biológica y Médica</option>
+<option value="26" >Instituto de Éticas Aplicadas</option>
+<option value="64" >Letras</option>
+<option value="6" >Matemáticas</option>
+<option value="24" >Medicina Veterinaria</option>
+<option value="96" >Movilidad e Intercambio</option>
+<option value="70" >Música</option>
+<option value="29" >Psicología</option>
+<option value="10" >Química</option>
+<option value="8" >Química y Farmacia</option>
+<option value="54" >Requisito Idioma</option>
+<option value="91" >Sociología</option>
+<option value="34" >Teatro</option>
+<option value="38" >Teología</option>
+<option value="30" >Trabajo Social</option>
+<option value="21" >Villarrica</option>
+</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:90px" valign="top">Horario:</td>
+				<td>
+					<input type="hidden" name="cxml_horario_tipo_busqueda" value="si_tenga" />
+					Al menos este horario de...
+					
+					<select name="cxml_horario_tipo_busqueda_actividad">
+<option value="TODOS" selected="selected">Todos</option>
+<option value="CLAS" >CLAS</option>
+<option value="LAB" >LAB</option>
+<option value="LIB" >LIB</option>
+<option value="TES" >TES</option>
+<option value="SUP" >SUP</option>
+<option value="TAL" >TAL</option>
+<option value="TER" >TER</option>
+<option value="AYU" >AYU</option>
+<option value="PRA" >PRA</option>
+</select>
+					<br /><br />
+					<table width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #CCD1E5; background:#FFF">
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">&nbsp;</td>
+<td style="text-align:center; border:1px solid #CCD1E5">L</td>
+<td style="text-align:center; border:1px solid #CCD1E5">M</td>
+<td style="text-align:center; border:1px solid #CCD1E5">W</td>
+<td style="text-align:center; border:1px solid #CCD1E5">J</td>
+<td style="text-align:center; border:1px solid #CCD1E5">V</td>
+<td style="text-align:center; border:1px solid #CCD1E5">S</td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">08:20</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L1" value="L1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M1" value="M1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W1" value="W1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J1" value="J1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V1" value="V1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S1" value="S1"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">09:40</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L2" value="L2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M2" value="M2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W2" value="W2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J2" value="J2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V2" value="V2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S2" value="S2"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">11:00</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L3" value="L3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M3" value="M3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W3" value="W3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J3" value="J3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V3" value="V3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S3" value="S3"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">12:20</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L4" value="L4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M4" value="M4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W4" value="W4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J4" value="J4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V4" value="V4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S4" value="S4"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5;">13:30</td><td colspan="9" style="background:#E7EAF6;text-align:center;border:1px solid #CCD1E5;letter-spacing:18px">&nbsp;ALMUERZO</td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">14:50</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L5" value="L5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M5" value="M5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W5" value="W5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J5" value="J5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V5" value="V5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S5" value="S5"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">16:10</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L6" value="L6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M6" value="M6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W6" value="W6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J6" value="J6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V6" value="V6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S6" value="S6"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">17:30</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L7" value="L7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M7" value="M7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W7" value="W7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J7" value="J7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V7" value="V7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S7" value="S7"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">18:50</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L8" value="L8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M8" value="M8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W8" value="W8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J8" value="J8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V8" value="V8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S8" value="S8"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">20:10</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L9" value="L9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M9" value="M9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W9" value="W9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J9" value="J9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V9" value="V9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S9" value="S9"  style="width:20px" /></td>
+</tr>
+</table>
+				</td>
+			</tr>
+			<tr>
+			<td style="font-weight:bold; width:115px">Reserva de Vacantes:</td>
+				<td>	
+					<div class="uc-form-check">
+						<input name="periodocheck" type="checkbox" value='' class="periodo" />
+						<label for="checkbox-1">Periodo Admisión</label>
+						<input name="escuelacheck"type="checkbox" value='' class="escuela" />
+						<label for="checkbox-2">Escuela Estudiante </label>
+						<input name="nivelcheck" type="checkbox" value='' class="nivel" />
+						<label for="checkbox-3">Nivel Programa</label>
+					</div>
+				</div>
+			</td>
+			</tr>
+			<tr class="periodoAdmision" style='display:none'>
+				<td  style="font-weight:bold; width:115px;">Periodo Admisión:</td>
+				<td>
+				<select class="periodoAdmision" name="cxml_periodo">
+<option class="periodoAdmision" value="TODOS" selected="selected">-- Todos --</option>
+<option class="periodoAdmision" value="201820" >201820</option>
+<option class="periodoAdmision" value="201920" >201920</option>
+<option class="periodoAdmision" value="202020" >202020</option>
+<option class="periodoAdmision" value="202120" >202120</option>
+<option class="periodoAdmision" value="202122" >202122</option>
+<option class="periodoAdmision" value="202220" >202220</option>
+<option class="periodoAdmision" value="202222" >202222</option>
+<option class="periodoAdmision" value="202320" >202320</option>
+<option class="periodoAdmision" value="202322" >202322</option>
+<option class="periodoAdmision" value="202420" >202420</option>
+<option class="periodoAdmision" value="202422" >202422</option>
+<option class="periodoAdmision" value="202520" >202520</option>
+<option class="periodoAdmision" value="202522" >202522</option>
+<option class="periodoAdmision" value="202620" >202620</option>
+<option class="periodoAdmision" value="202622" >202622</option>
+</select>
+				</td>				
+			</tr>
+			<tr class="escuelaEstudiante" style='display:none'>
+				<td style="font-weight:bold; width:115px">Escuela Estudiante:</td>
+				<td>
+				<select class="escuelaEstudiante" name="cxml_escuela">
+<option class="escuelaEstudiante" value="TODOS" selected="selected">-- Todos --</option>
+<option class="escuelaEstudiante" value="Actividades Universitarias" >Actividades Universitarias</option>
+<option class="escuelaEstudiante" value="Agronomía y Sistemas Naturales" >Agronomía y Sistemas Naturales</option>
+<option class="escuelaEstudiante" value="Alumnos Condicionales" >Alumnos Condicionales</option>
+<option class="escuelaEstudiante" value="Antropología" >Antropología</option>
+<option class="escuelaEstudiante" value="Arquitectura" >Arquitectura</option>
+<option class="escuelaEstudiante" value="Arte" >Arte</option>
+<option class="escuelaEstudiante" value="Astrofísica" >Astrofísica</option>
+<option class="escuelaEstudiante" value="Bachillerato" >Bachillerato</option>
+<option class="escuelaEstudiante" value="Bachillerato Inicia" >Bachillerato Inicia</option>
+<option class="escuelaEstudiante" value="Ciencia Política" >Ciencia Política</option>
+<option class="escuelaEstudiante" value="Ciencias Biológicas" >Ciencias Biológicas</option>
+<option class="escuelaEstudiante" value="Ciencias de la Computación" >Ciencias de la Computación</option>
+<option class="escuelaEstudiante" value="College" >College</option>
+<option class="escuelaEstudiante" value="Comunicaciones" >Comunicaciones</option>
+<option class="escuelaEstudiante" value="Construcción Civil" >Construcción Civil</option>
+<option class="escuelaEstudiante" value="Deportes" >Deportes</option>
+<option class="escuelaEstudiante" value="Derecho" >Derecho</option>
+<option class="escuelaEstudiante" value="Diseño" >Diseño</option>
+<option class="escuelaEstudiante" value="Economía y Administración" >Economía y Administración</option>
+<option class="escuelaEstudiante" value="Educación" >Educación</option>
+<option class="escuelaEstudiante" value="Escuela Ciencias de la Salud" >Escuela Ciencias de la Salud</option>
+<option class="escuelaEstudiante" value="Escuela de Enfermería" >Escuela de Enfermería</option>
+<option class="escuelaEstudiante" value="Escuela de Gobierno" >Escuela de Gobierno</option>
+<option class="escuelaEstudiante" value="Escuela de Graduados" >Escuela de Graduados</option>
+<option class="escuelaEstudiante" value="Escuela de Medicina" >Escuela de Medicina</option>
+<option class="escuelaEstudiante" value="Escuela de Odontología" >Escuela de Odontología</option>
+<option class="escuelaEstudiante" value="Estudios Urbanos" >Estudios Urbanos</option>
+<option class="escuelaEstudiante" value="Estudios de la Familia" >Estudios de la Familia</option>
+<option class="escuelaEstudiante" value="Estética" >Estética</option>
+<option class="escuelaEstudiante" value="Filosofía" >Filosofía</option>
+<option class="escuelaEstudiante" value="Física" >Física</option>
+<option class="escuelaEstudiante" value="Geografía" >Geografía</option>
+<option class="escuelaEstudiante" value="Historia" >Historia</option>
+<option class="escuelaEstudiante" value="Ing Matemática y Computacional" >Ing Matemática y Computacional</option>
+<option class="escuelaEstudiante" value="Ingeniería" >Ingeniería</option>
+<option class="escuelaEstudiante" value="Ingeniería Biológica y Médica" >Ingeniería Biológica y Médica</option>
+<option class="escuelaEstudiante" value="Instituto de Éticas Aplicadas" >Instituto de Éticas Aplicadas</option>
+<option class="escuelaEstudiante" value="Letras" >Letras</option>
+<option class="escuelaEstudiante" value="Matemáticas" >Matemáticas</option>
+<option class="escuelaEstudiante" value="Medicina Veterinaria" >Medicina Veterinaria</option>
+<option class="escuelaEstudiante" value="Movilidad e Intercambio" >Movilidad e Intercambio</option>
+<option class="escuelaEstudiante" value="Música" >Música</option>
+<option class="escuelaEstudiante" value="Psicología" >Psicología</option>
+<option class="escuelaEstudiante" value="Química" >Química</option>
+<option class="escuelaEstudiante" value="Química y Farmacia" >Química y Farmacia</option>
+<option class="escuelaEstudiante" value="Requisito Idioma" >Requisito Idioma</option>
+<option class="escuelaEstudiante" value="Sociología" >Sociología</option>
+<option class="escuelaEstudiante" value="Teatro" >Teatro</option>
+<option class="escuelaEstudiante" value="Teología" >Teología</option>
+<option class="escuelaEstudiante" value="Trabajo Social" >Trabajo Social</option>
+<option class="escuelaEstudiante" value="Villarrica" >Villarrica</option>
+</select>
+				</td>				
+			</tr>
+			<tr class="nivelPrograma" style='display:none'>
+				<td style="font-weight:bold; width:115px">Nivel Programa:</td>
+				<td>
+				<select class="nivelPrograma" name="cxml_nivel">
+<option class="nivelPrograma" value="TODOS" selected="selected">-- Todos --</option>
+<option class="nivelPrograma" value="Doctorado" >Doctorado</option>
+<option class="nivelPrograma" value="Magíster" >Magíster</option>
+<option class="nivelPrograma" value="Postítulo" >Postítulo</option>
+<option class="nivelPrograma" value="Pregrado" >Pregrado</option>
+<option class="nivelPrograma" value="Provisional" >Provisional</option>
+</select>
+				</td>				
+			</tr>
+		</table>
+		
+		<div style="margin-top:22px"></div>
+		<input type="submit" value="Buscar &nbsp;Cursos" class="boton" />
+		
+		<!-- Se comenta condición por petición obs toma 1 -->
+
+		<!-- php if(estaBuscando()) {  -->
+			&nbsp;&nbsp;
+			<input type="button" value="Limpiar &nbsp;Formulario" class="boton" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('formularioBusqueda.inc.php', 'divFormularioBusqueda');" data-cf-modified-b3e7092174a5c3297c5ed9b6-="" />
+		<!-- php }  -->
+
+	</form>
+</div>
+<!-- fin FORMULARIO DE BÚSQUEDA -->					</div>
+				</div>
+			</div> <!-- fin DIV IZQUIERDA -->
+			<!-- inicio DIV IZQUIERDA -->
+			<!-- DVC: Cambio posición de 20 a 30 px -->
+			<div style="float: right;padding-right:20px;">
+				<div style="border:1px solid #BAC0E4; background:#E7EAF6; width:580px; margin-bottom: 20px;">
+					<div style="background:#CCD1E5; text-align:left; margin: 2px">
+						<div style="font-weight:bold;font-size:12px; padding: 1px; margin-right:3px; padding-top:2px;padding-left:5px">
+							<img src="fotos/flechaIzquierda.jpg" alt="Horario" width="10" height="10" longdesc="Horario" style="margin-right:2px" />Mi Horario
+						</div>
+					</div>
+					<div id="divMiHorario">
+						
+<div style="padding:5px">
+
+	<script type="b3e7092174a5c3297c5ed9b6-text/javascript">
+
+		//esto es para que se desaparezca el DIV del quicksearch al perder el foco
+
+		$(document).ready(function() {
+
+			var quicksearchMouseOver = false;
+
+			$('#quicksearch_input').blur(function() {
+				if(!quicksearchMouseOver)
+					document.getElementById("quicksearch").style.visibility="hidden";
+			});
+
+			$("#quicksearch").mouseenter(function(){
+				quicksearchMouseOver = true;
+			}).mouseleave(function(){
+				quicksearchMouseOver = false;
+			});
+
+		});
+
+	</script>
+
+	<form onsubmit="if (!window.__cfRLUnblockHandlers) return false; javascript:return false;" data-cf-modified-b3e7092174a5c3297c5ed9b6-="">
+		<input type="text" id="quicksearch_input" size="30" onkeyup="if (!window.__cfRLUnblockHandlers) return false; showResult(this.value, event.keyCode||event.which)" autocomplete="off" value="Ingresa sigla o nombre para búsqueda rápida..." style="font-style:italic;color:#999;font-weight:normal" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:this.value='';this.style.color='#000';this.style.fontStyle='normal';this.style.fontWeight='bold';" data-cf-modified-b3e7092174a5c3297c5ed9b6-="" />
+		<div id="quicksearch"></div>
+	</form>
+
+</div>
+
+<div style="padding:5px"><table width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #CCD1E5; background:#FFF">
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">&nbsp;</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">L</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">M</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">W</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">J</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">V</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">S</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">08:20</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">09:40</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">11:00</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">12:20</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5;">13:30</td><td colspan="6" style="background:#E7EAF6;text-align:center;border:1px solid #CCD1E5;letter-spacing:30px">&nbsp;ALMUERZO</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">14:50</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">16:10</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">17:30</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">18:50</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">20:10</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+</table></div>
+
+<div style="padding-left:5px; padding-right:5px">
+
+	<!-- div style="float:left; font-weight:bold; padding-right:2px;">
+		Simbología:
+	</div -->
+
+	<table width="100%">
+
+		<tr>
+
+		
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioCAT">&nbsp;</div>
+				Cátedra			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioAYUD">&nbsp;</div>
+				Ayudantía			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioLAB">&nbsp;</div>
+				Laboratorio			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioTERR">&nbsp;</div>
+				Terreno			</td>
+
+			</tr><tr>
+
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioTALL">&nbsp;</div>
+				Taller			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioPRAC">&nbsp;</div>
+				Práctica			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioTES">&nbsp;</div>
+				Tesis			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioOTRO">&nbsp;</div>
+				Otro			</td>
+
+			
+		</tr>
+
+	</table>
+
+</div>
+
+
+<div style="padding:10px;">
+	
+		
+	<div style="background:#CCD1E5; text-align:left; margin-bottom:15px; margin-top:10px">
+		<div style="font-weight:bold; font-size:16px; padding: 1px; margin-left:3px; padding-top:2px;">
+			Programa tu horario de forma fácil y rápida
+		</div>
+	</div>
+
+	Realiza una búsqueda en el formulario de la izquierda para comenzar a programar tu horario.<br /><br />
+
+	Luego haz click en los íconos de la derecha para agregar cursos:<br /><br />
+
+	<img src="fotos/tutorial.png" height="145" width="380" alt="Tutorial" style="border:0px; margin-top:5px" />
+
+	
+</div>					</div>
+				</div>
+			</div> <!-- fin DIV IZQUIERDA -->
+		</div>
+	</div>
+	<div style="clear:both"></div>
+</div>
+
+
+	<a name="resultados"></a>
+	<div style="border:1px solid #BAC0E4; border-bottom:0px; background:#F1F8FD; padding:20px;">
+
+		<div style="font-size:16px; font-weight:bold; margin-bottom:10px;">
+			Resultados de la Búsqueda
+		</div>
+
+		<div style="font-size:12px; font-weight:bold; margin-top:20px; margin-bottom:20px">
+			<div style="margin-bottom:5px">
+				Ayuda:
+			</div>
+			<img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /> Para agregar un curso a tu horario haz click en este ícono.
+			<br />
+			<img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> Puedes poner el puntero del mouse sobre este ícono para leer la información detallada de cada curso.
+			<div style="margin-top:15px; padding:10px 14px; border: 2px solid #003366; background-color: #F0F4F8; color: #33475B; border-radius: 0px; font-weight: normal; line-height: 1.6; font-size: 13px; max-width: 750px;">
+        		<strong style="color: #7F8C8D; font-weight: bold;">Interárea:</strong> Cursos que tributan a las áreas de FG: Artes, Ciencias Sociales, Ciencia y Tecnología, Ecología Integral y Sustentabilidad, Humanidades, Pensamiento Matemático, Salud y Bienestar
+    		</div>
+		</div>
+
+		<table width="100%" cellpadding="3" cellspacing="1" border="0">
+<tr><td style="text-align:center; font-weight:bold; font-size:16px; color:#FFFFFF; background:#1730A6; padding:2px; margin:2px" colspan="18">Ingeniería</td></tr>
+<tr style="background:#CCD1E5;">
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">NRC</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Sigla</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Permite Retiro</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">¿Se dicta en inglés?</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Sec.</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">¿Requiere Aprob. Especial?</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Área de FG</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Formato Curso</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Categoría</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Nombre</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Profesor</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Campus</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Créd.</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" colspan="3">Vacantes</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Horario</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Agregar al horario</td>
+</tr>
+<tr style="background:#CCD1E5;">
+<td style="font-weight:bold;font-size:11px;text-align:center;">Total</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;">Disponibles</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;">Reservadas</td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">22317</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE0020&seccion=1&nrc=22317" title="IEE0020 Investigacion o Proyecto"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE0020</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">SI</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Investigacion o Proyecto</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Direcci%C3%B3n+Docente#resultados" title="Ver todos los cursos de Dirección Docente">Dirección Docente</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;">50</td>
+<td style="font-size:13px;text-align:center;">50</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=22317&termcode=2026-2&cantidad_dis=50&cantidad_min=50&cantidad_ocu=0&nombre=Investigacion+o+Proyecto&sigla=IEE0020&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+SIN SALA
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE0020&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">30804</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE1100&seccion=1&nrc=30804" title="IEE1100 Introducción a la Ingeniería Eléctrica"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE1100</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Introducción a la Ingeniería Eléctrica</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Cruces+Marilyn#resultados" title="Ver todos los cursos de Cruces Marilyn">Cruces Marilyn</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">40</td>
+<td style="font-size:13px;text-align:center;">4</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=30804&termcode=2026-2&cantidad_dis=4&cantidad_min=40&cantidad_ocu=36&nombre=Introducci%C3%B3n+a+la+Ingenier%C3%ADa+El%C3%A9ctrica&sigla=IEE1100&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L:5,6
+</td>
+<td style="padding-right:5px">
+LAB
+</td>
+<td>
+BC25
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:4
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+FAB-LAB
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE1100&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">18603</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE1533&seccion=1&nrc=18603" title="IEE1533 Fundamentos de Teoría Electromagnética"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE1533</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Fundamentos de Teoría Electromagnética</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Vanzi+Leonardo#resultados" title="Ver todos los cursos de Vanzi Leonardo">Vanzi Leonardo</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">90</td>
+<td style="font-size:13px;text-align:center;">7</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=18603&termcode=2026-2&cantidad_dis=7&cantidad_min=90&cantidad_ocu=83&nombre=Fundamentos+de+Teor%C3%ADa+Electromagn%C3%A9tica&sigla=IEE1533&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+AL4
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:5
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+LABETRONIC
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:6
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+A7
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE1533&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">34252</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2003&seccion=1&nrc=34252" title="IEE2003 Orquesta de Laptops Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2003</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Orquesta de Laptops Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Cadiz+Rodrigo#resultados" title="Ver todos los cursos de Cadiz Rodrigo">Cadiz Rodrigo</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">14</td>
+<td style="font-size:13px;text-align:center;">6</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=34252&termcode=2026-2&cantidad_dis=6&cantidad_min=14&cantidad_ocu=8&nombre=Orquesta+de+Laptops+Uc&sigla=IEE2003&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:6,7
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+S-DIE
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2003&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">10738</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2103&seccion=1&nrc=10738" title="IEE2103 Señales y Sistemas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2103</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Señales y Sistemas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=De+la+Cuadra+Patricio#resultados" title="Ver todos los cursos de De la Cuadra Patricio">De la Cuadra Patricio</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">120</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=10738&termcode=2026-2&cantidad_dis=20&cantidad_min=120&cantidad_ocu=100&nombre=Se%C3%B1ales+y+Sistemas&sigla=IEE2103&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+K203
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:3
+</td>
+<td style="padding-right:5px">
+TAL
+</td>
+<td>
+B12
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2103&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">10761</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2123&seccion=1&nrc=10761" title="IEE2123 Circuitos Eléctricos"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2123</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Circuitos Eléctricos</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Negrete+Matias#resultados" title="Ver todos los cursos de Negrete Matias">Negrete Matias</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">84</td>
+<td style="font-size:13px;text-align:center;">3</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=10761&termcode=2026-2&cantidad_dis=3&cantidad_min=84&cantidad_ocu=81&nombre=Circuitos+El%C3%A9ctricos&sigla=IEE2123&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W-V:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+B17
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2123&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33027</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2123&seccion=2&nrc=33027" title="IEE2123 Circuitos Eléctricos"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2123</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Circuitos Eléctricos</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Watts+David#resultados" title="Ver todos los cursos de Watts David">Watts David</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">80</td>
+<td style="font-size:13px;text-align:center;">18</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33027&termcode=2026-2&cantidad_dis=18&cantidad_min=80&cantidad_ocu=62&nombre=Circuitos+El%C3%A9ctricos&sigla=IEE2123&seccion=2');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W-V:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+A2
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2123&seccion=2', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">10780</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2183&seccion=1&nrc=10780" title="IEE2183 Laboratorio de Mediciones Eléctricas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2183</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Laboratorio de Mediciones Eléctricas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Garces+Cristian#resultados" title="Ver todos los cursos de Garces Cristian">Garces Cristian</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;">25</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=10780&termcode=2026-2&cantidad_dis=25&cantidad_min=70&cantidad_ocu=45&nombre=Laboratorio+de+Mediciones+El%C3%A9ctricas&sigla=IEE2183&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:4,5,6
+</td>
+<td style="padding-right:5px">
+LAB
+</td>
+<td>
+LABETRONIC
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2183&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">10789</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2213&seccion=1&nrc=10789" title="IEE2213 Máquinas Eléctricas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2213</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Máquinas Eléctricas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Pereda+Javier#resultados" title="Ver todos los cursos de Pereda Javier">Pereda Javier</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">39</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=10789&termcode=2026-2&cantidad_dis=39&cantidad_min=110&cantidad_ocu=71&nombre=M%C3%A1quinas+El%C3%A9ctricas&sigla=IEE2213&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W-V:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+AE003
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2213&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">10821</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2273&seccion=1&nrc=10821" title="IEE2273 Laboratorio de Máquinas Eléctricas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2273</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Laboratorio de Máquinas Eléctricas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Dixon+Juan#resultados" title="Ver todos los cursos de Dixon Juan">Dixon Juan</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">12</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=10821&termcode=2026-2&cantidad_dis=2&cantidad_min=12&cantidad_ocu=10&nombre=Laboratorio+de+M%C3%A1quinas+El%C3%A9ctricas&sigla=IEE2273&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:2,3,4
+</td>
+<td style="padding-right:5px">
+LAB
+</td>
+<td>
+LAB-ME
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2273&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">10835</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2413&seccion=1&nrc=10835" title="IEE2413 Electrónica"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2413</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Electrónica</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Garces+Cristian#resultados" title="Ver todos los cursos de Garces Cristian">Garces Cristian</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">81</td>
+<td style="font-size:13px;text-align:center;">7</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=10835&termcode=2026-2&cantidad_dis=7&cantidad_min=81&cantidad_ocu=74&nombre=Electr%C3%B3nica&sigla=IEE2413&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W-V:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+B18
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2413&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">16915</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2463&seccion=1&nrc=16915" title="IEE2463 Sistemas Electrónicos Programables"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2463</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Sistemas Electrónicos Programables</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Rozas+Michel#resultados" title="Ver todos los cursos de Rozas Michel">Rozas Michel</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">44</td>
+<td style="font-size:13px;text-align:center;">7</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=16915&termcode=2026-2&cantidad_dis=7&cantidad_min=44&cantidad_ocu=37&nombre=Sistemas+Electr%C3%B3nicos+Programables&sigla=IEE2463&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:1
+</td>
+<td style="padding-right:5px">
+LAB
+</td>
+<td>
+LABETRONIC
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:1
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+BC21
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2463&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">16927</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2473&seccion=1&nrc=16927" title="IEE2473 Laboratorio de Electrónica Analógica y Digital"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2473</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Laboratorio de Electrónica Analógica y Digital</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Garces+Cristian#resultados" title="Ver todos los cursos de Garces Cristian">Garces Cristian</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;">13</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=16927&termcode=2026-2&cantidad_dis=13&cantidad_min=70&cantidad_ocu=57&nombre=Laboratorio+de+Electr%C3%B3nica+Anal%C3%B3gica+y+Digital&sigla=IEE2473&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:4,5,6
+</td>
+<td style="padding-right:5px">
+LAB
+</td>
+<td>
+LABETRONIC
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2473&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">33821</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2513&seccion=1&nrc=33821" title="IEE2513 Comunicaciones"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2513</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Comunicaciones</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Guti%C3%A9rrez+Miguel#resultados" title="Ver todos los cursos de Gutiérrez Miguel">Gutiérrez Miguel</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">100</td>
+<td style="font-size:13px;text-align:center;">56</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33821&termcode=2026-2&cantidad_dis=56&cantidad_min=100&cantidad_ocu=44&nombre=Comunicaciones&sigla=IEE2513&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:5
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+AE001
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:4
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+B11
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2513&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33822</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2544&seccion=1&nrc=33822" title="IEE2544 Redes de Comunicaciones Digitales"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2544</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Redes de Comunicaciones Digitales</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Ladrix+Tom%C3%A1s#resultados" title="Ver todos los cursos de Ladrix Tomás">Ladrix Tomás</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">24</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33822&termcode=2026-2&cantidad_dis=24&cantidad_min=30&cantidad_ocu=6&nombre=Redes+de+Comunicaciones+Digitales&sigla=IEE2544&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:1
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+H3
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2544&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">16929</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2573&seccion=1&nrc=16929" title="IEE2573 Laboratorio de Telecomunicaciones"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2573</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Laboratorio de Telecomunicaciones</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Carim%C3%A1n+Nawel#resultados" title="Ver todos los cursos de Carimán Nawel">Carimán Nawel</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;">9</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=16929&termcode=2026-2&cantidad_dis=9&cantidad_min=20&cantidad_ocu=11&nombre=Laboratorio+de+Telecomunicaciones&sigla=IEE2573&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:1,2,3
+</td>
+<td style="padding-right:5px">
+LAB
+</td>
+<td>
+LABETRONIC
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2573&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">10942</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2613&seccion=1&nrc=10942" title="IEE2613 Control Automático"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2613</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Control Automático</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Maass+Alejandro#resultados" title="Ver todos los cursos de Maass Alejandro">Maass Alejandro</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">93</td>
+<td style="font-size:13px;text-align:center;">4</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=10942&termcode=2026-2&cantidad_dis=4&cantidad_min=93&cantidad_ocu=89&nombre=Control+Autom%C3%A1tico&sigla=IEE2613&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W-V:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+D306
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2613&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">10956</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2683&seccion=1&nrc=10956" title="IEE2683 Laboratorio de Control Automático"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2683</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Laboratorio de Control Automático</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Rozas+Michel#resultados" title="Ver todos los cursos de Rozas Michel">Rozas Michel</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">15</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=10956&termcode=2026-2&cantidad_dis=5&cantidad_min=15&cantidad_ocu=10&nombre=Laboratorio+de+Control+Autom%C3%A1tico&sigla=IEE2683&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:4,5,6
+</td>
+<td style="padding-right:5px">
+LAB
+</td>
+<td>
+LABETRONIC
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2683&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">10962</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2713&seccion=1&nrc=10962" title="IEE2713 Sistemas Digitales"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2713</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Sistemas Digitales</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Milovic+Carlos#resultados" title="Ver todos los cursos de Milovic Carlos">Milovic Carlos</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">100</td>
+<td style="font-size:13px;text-align:center;">14</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=10962&termcode=2026-2&cantidad_dis=14&cantidad_min=100&cantidad_ocu=86&nombre=Sistemas+Digitales&sigla=IEE2713&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+CS303
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:6
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+B13
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2713&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">14123</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2714&seccion=1&nrc=14123" title="IEE2714 Fundamentos de Procesamiento de Imágenes"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2714</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Fundamentos de Procesamiento de Imágenes</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Milovic+Carlos#resultados" title="Ver todos los cursos de Milovic Carlos">Milovic Carlos</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">18</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=14123&termcode=2026-2&cantidad_dis=18&cantidad_min=30&cantidad_ocu=12&nombre=Fundamentos+de+Procesamiento+de+Im%C3%A1genes&sigla=IEE2714&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+S-DIE
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2714&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">10992</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2913&seccion=1&nrc=10992" title="IEE2913 Diseño Eléctrico (Capstone)"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2913</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Diseño Eléctrico (Capstone)</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Ar%C3%A9valo+Tito#resultados" title="Ver todos los cursos de Arévalo Tito">Arévalo Tito</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">44</td>
+<td style="font-size:13px;text-align:center;">7</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=10992&termcode=2026-2&cantidad_dis=7&cantidad_min=44&cantidad_ocu=37&nombre=Dise%C3%B1o+El%C3%A9ctrico+%28Capstone%29&sigla=IEE2913&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+FAB-LAB
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2913&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">21499</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2972&seccion=1&nrc=21499" title="IEE2972 Trabajo Personal Dirigido"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2972</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">SI</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Trabajo Personal Dirigido</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Direcci%C3%B3n+Docente#resultados" title="Ver todos los cursos de Dirección Docente">Dirección Docente</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">50</td>
+<td style="font-size:13px;text-align:center;">50</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=21499&termcode=2026-2&cantidad_dis=50&cantidad_min=50&cantidad_ocu=0&nombre=Trabajo+Personal+Dirigido&sigla=IEE2972&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+SIN SALA
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2972&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">22316</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2981&seccion=1&nrc=22316" title="IEE2981 Trabajo Personal Dirigido"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2981</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">SI</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Trabajo Personal Dirigido</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Direcci%C3%B3n+Docente#resultados" title="Ver todos los cursos de Dirección Docente">Dirección Docente</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">50</td>
+<td style="font-size:13px;text-align:center;">50</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=22316&termcode=2026-2&cantidad_dis=50&cantidad_min=50&cantidad_ocu=0&nombre=Trabajo+Personal+Dirigido&sigla=IEE2981&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+SIN SALA
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2981&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">21501</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2985&seccion=1&nrc=21501" title="IEE2985 Investigacion o Proyecto"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2985</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">SI</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Investigacion o Proyecto</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Direcci%C3%B3n+Docente#resultados" title="Ver todos los cursos de Dirección Docente">Dirección Docente</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">200</td>
+<td style="font-size:13px;text-align:center;">180</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=21501&termcode=2026-2&cantidad_dis=180&cantidad_min=200&cantidad_ocu=20&nombre=Investigacion+o+Proyecto&sigla=IEE2985&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:8
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+SIN SALA
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2985&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">24432</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2986&seccion=1&nrc=24432" title="IEE2986 Investigacion o Proyecto"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2986</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">SI</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Investigacion o Proyecto</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Direcci%C3%B3n+Docente#resultados" title="Ver todos los cursos de Dirección Docente">Dirección Docente</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">50</td>
+<td style="font-size:13px;text-align:center;">45</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=24432&termcode=2026-2&cantidad_dis=45&cantidad_min=50&cantidad_ocu=5&nombre=Investigacion+o+Proyecto&sigla=IEE2986&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+SIN SALA
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2986&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">24433</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE2987&seccion=1&nrc=24433" title="IEE2987 Investigacion o Proyecto"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE2987</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">SI</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Investigacion o Proyecto</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Direcci%C3%B3n+Docente#resultados" title="Ver todos los cursos de Dirección Docente">Dirección Docente</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">50</td>
+<td style="font-size:13px;text-align:center;">49</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=24433&termcode=2026-2&cantidad_dis=49&cantidad_min=50&cantidad_ocu=1&nombre=Investigacion+o+Proyecto&sigla=IEE2987&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+SIN SALA
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE2987&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">23965</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3002&seccion=1&nrc=23965" title="IEE3002 Optimización Avanzada en Ingeniería Eléctrica"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3002</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Optimización Avanzada en Ingeniería Eléctrica</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Cataldo+Alejandro#resultados" title="Ver todos los cursos de Cataldo Alejandro">Cataldo Alejandro</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">120</td>
+<td style="font-size:13px;text-align:center;">9</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=23965&termcode=2026-2&cantidad_dis=9&cantidad_min=120&cantidad_ocu=111&nombre=Optimizaci%C3%B3n+Avanzada+en+Ingenier%C3%ADa+El%C3%A9ctrica&sigla=IEE3002&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+A1
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3002&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">33043</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3031&seccion=1&nrc=33043" title="IEE3031 Aprendizaje de Máquina: Técnicas y Aplicaciones en Series de Tiempo y Hardware"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3031</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Aprendizaje de Máquina: Técnicas y Aplicaciones en Series de Tiempo y Hardware</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Cadiz+Rodrigo#resultados" title="Ver todos los cursos de Cadiz Rodrigo">Cadiz Rodrigo</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">31</td>
+<td style="font-size:13px;text-align:center;">16</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33043&termcode=2026-2&cantidad_dis=16&cantidad_min=31&cantidad_ocu=15&nombre=Aprendizaje+de+M%C3%A1quina%3A+T%C3%A9cnicas+y+Aplicaciones+en+Series+de+Tiempo+y+Hardware&sigla=IEE3031&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:2,3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+S-DIE
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3031&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">32400</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3112&seccion=1&nrc=32400" title="IEE3112 Proyecto Final de Ingenieria Eléctrica (Proyecto de Título)"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3112</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Proyecto Final de Ingenieria Eléctrica (Proyecto de Título)</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Nu%C3%B1ez+Felipe#resultados" title="Ver todos los cursos de Nuñez Felipe">Nuñez Felipe</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">31</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=32400&termcode=2026-2&cantidad_dis=1&cantidad_min=31&cantidad_ocu=30&nombre=Proyecto+Final+de+Ingenieria+El%C3%A9ctrica+%28Proyecto+de+T%C3%ADtulo%29&sigla=IEE3112&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+B21
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3112&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">22362</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3254&seccion=1&nrc=22362" title="IEE3254 Tecnologías de Generación Eléctrica"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3254</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Tecnologías de Generación Eléctrica</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Dixon+Juan#resultados" title="Ver todos los cursos de Dixon Juan">Dixon Juan</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=22362&termcode=2026-2&cantidad_dis=0&cantidad_min=30&cantidad_ocu=30&nombre=Tecnolog%C3%ADas+de+Generaci%C3%B3n+El%C3%A9ctrica&sigla=IEE3254&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+S-DIE
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3254&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33895</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3313&seccion=1&nrc=33895" title="IEE3313 Planning, Efficiency and Renewable Energy Integration"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3313</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Planning, Efficiency and Renewable Energy Integration</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Watts+David#resultados" title="Ver todos los cursos de Watts David">Watts David</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33895&termcode=2026-2&cantidad_dis=5&cantidad_min=30&cantidad_ocu=25&nombre=Planning%2C+Efficiency+and+Renewable+Energy+Integration&sigla=IEE3313&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+K304
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3313&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">33823</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3373&seccion=1&nrc=33823" title="IEE3373 Mercados Eléctricos"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3373</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Mercados Eléctricos</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Negrete+Matias#resultados" title="Ver todos los cursos de Negrete Matias">Negrete Matias</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">43</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33823&termcode=2026-2&cantidad_dis=1&cantidad_min=43&cantidad_ocu=42&nombre=Mercados+El%C3%A9ctricos&sigla=IEE3373&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+B14
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3373&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33824</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3384&seccion=1&nrc=33824" title="IEE3384 Dinámica y Control de Sistemas de Potencia Sustentables"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3384</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Dinámica y Control de Sistemas de Potencia Sustentables</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=C%C3%B3rdova+Samuel#resultados" title="Ver todos los cursos de Córdova Samuel">Córdova Samuel</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">4</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33824&termcode=2026-2&cantidad_dis=4&cantidad_min=30&cantidad_ocu=26&nombre=Din%C3%A1mica+y+Control+de+Sistemas+de+Potencia+Sustentables&sigla=IEE3384&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+S-DIE
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:6
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+S-DIE
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3384&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">11083</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3393&seccion=1&nrc=11083" title="IEE3393 Economía de la Energía y el Medio Ambiente"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3393</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Economía de la Energía y el Medio Ambiente</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Munoz+Cristian#resultados" title="Ver todos los cursos de Munoz Cristian">Munoz Cristian</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">40</td>
+<td style="font-size:13px;text-align:center;">8</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=11083&termcode=2026-2&cantidad_dis=8&cantidad_min=40&cantidad_ocu=32&nombre=Econom%C3%ADa+de+la+Energ%C3%ADa+y+el+Medio+Ambiente&sigla=IEE3393&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:1,2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+B14
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3393&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33888</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3573&seccion=1&nrc=33888" title="IEE3573 Seminario de Telecomunicaciones"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3573</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Seminario de Telecomunicaciones</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Guti%C3%A9rrez+Miguel#resultados" title="Ver todos los cursos de Gutiérrez Miguel">Gutiérrez Miguel</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">15</td>
+<td style="font-size:13px;text-align:center;">9</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33888&termcode=2026-2&cantidad_dis=9&cantidad_min=15&cantidad_ocu=6&nombre=Seminario+de+Telecomunicaciones&sigla=IEE3573&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:4,5
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+S-DIE
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3573&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">29044</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3584&seccion=1&nrc=29044" title="IEE3584 Comunicaciones Inalámbricas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3584</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Comunicaciones Inalámbricas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Oberli+Christian#resultados" title="Ver todos los cursos de Oberli Christian">Oberli Christian</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">13</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=29044&termcode=2026-2&cantidad_dis=13&cantidad_min=30&cantidad_ocu=17&nombre=Comunicaciones+Inal%C3%A1mbricas&sigla=IEE3584&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:1
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+S-DIE
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3584&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33041</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3664&seccion=1&nrc=33041" title="IEE3664 Control Inteligente"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3664</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Control Inteligente</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Langarica+Sa%C3%BAl#resultados" title="Ver todos los cursos de Langarica Saúl">Langarica Saúl</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">45</td>
+<td style="font-size:13px;text-align:center;">9</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33041&termcode=2026-2&cantidad_dis=9&cantidad_min=45&cantidad_ocu=36&nombre=Control+Inteligente&sigla=IEE3664&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:5
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+AP601
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3664&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">30984</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3682&seccion=1&nrc=30984" title="IEE3682 Electrooptica"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3682</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Electrooptica</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Parot+Vicente#resultados" title="Ver todos los cursos de Parot Vicente">Parot Vicente</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=30984&termcode=2026-2&cantidad_dis=20&cantidad_min=30&cantidad_ocu=10&nombre=Electrooptica&sigla=IEE3682&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+H1
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3682&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33039</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3683&seccion=1&nrc=33039" title="IEE3683 Sistemas de Control Automático Sobre Redes"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3683</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Sistemas de Control Automático Sobre Redes</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Maass+Alejandro#resultados" title="Ver todos los cursos de Maass Alejandro">Maass Alejandro</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">40</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33039&termcode=2026-2&cantidad_dis=20&cantidad_min=40&cantidad_ocu=20&nombre=Sistemas+de+Control+Autom%C3%A1tico+Sobre+Redes&sigla=IEE3683&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+D306
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3683&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">30659</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3702&seccion=1&nrc=30659" title="IEE3702 Procesamiento Avanzado de Señales"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3702</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Procesamiento Avanzado de Señales</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Irarrazaval+Pablo#resultados" title="Ver todos los cursos de Irarrazaval Pablo">Irarrazaval Pablo</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">125</td>
+<td style="font-size:13px;text-align:center;">19</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=30659&termcode=2026-2&cantidad_dis=19&cantidad_min=125&cantidad_ocu=106&nombre=Procesamiento+Avanzado+de+Se%C3%B1ales&sigla=IEE3702&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+K203
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:3
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+A1
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3702&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33891</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3724&seccion=1&nrc=33891" title="IEE3724 Reconocimiento de Patrones"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3724</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Reconocimiento de Patrones</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Mery+Domingo#resultados" title="Ver todos los cursos de Mery Domingo">Mery Domingo</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">11</td>
+<td style="font-size:13px;text-align:center;">7</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33891&termcode=2026-2&cantidad_dis=7&cantidad_min=11&cantidad_ocu=4&nombre=Reconocimiento+de+Patrones&sigla=IEE3724&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+B24
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3724&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">26160</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3733&seccion=1&nrc=26160" title="IEE3733 Vision por Computador"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3733</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Vision por Computador</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Mery+Domingo#resultados" title="Ver todos los cursos de Mery Domingo">Mery Domingo</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">35</td>
+<td style="font-size:13px;text-align:center;">24</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=26160&termcode=2026-2&cantidad_dis=24&cantidad_min=35&cantidad_ocu=11&nombre=Vision+por+Computador&sigla=IEE3733&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+B17
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3733&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">14125</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3784&seccion=1&nrc=14125" title="IEE3784 Procesamiento Avanzado de Imágenes"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3784</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Procesamiento Avanzado de Imágenes</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Tejos+Cristian#resultados" title="Ver todos los cursos de Tejos Cristian">Tejos Cristian</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;">14</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=14125&termcode=2026-2&cantidad_dis=14&cantidad_min=20&cantidad_ocu=6&nombre=Procesamiento+Avanzado+de+Im%C3%A1genes&sigla=IEE3784&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+BC25
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3784&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">22488</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3794&seccion=1&nrc=22488" title="IEE3794 Recostrucción y Restauración de Imágenes"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3794</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Recostrucción y Restauración de Imágenes</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Prieto+Claudia#resultados" title="Ver todos los cursos de Prieto Claudia">Prieto Claudia</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">22</td>
+<td style="font-size:13px;text-align:center;">17</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=22488&termcode=2026-2&cantidad_dis=17&cantidad_min=22&cantidad_ocu=5&nombre=Recostrucci%C3%B3n+y+Restauraci%C3%B3n+de+Im%C3%A1genes&sigla=IEE3794&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+S-DIE
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3794&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">26158</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3873&seccion=1&nrc=26158" title="IEE3873 Laboratorio de Instrumentación Astronómica"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3873</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Laboratorio de Instrumentación Astronómica</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Vanzi+Leonardo#resultados" title="Ver todos los cursos de Vanzi Leonardo">Vanzi Leonardo</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">4</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=26158&termcode=2026-2&cantidad_dis=2&cantidad_min=4&cantidad_ocu=2&nombre=Laboratorio+de+Instrumentaci%C3%B3n+Astron%C3%B3mica&sigla=IEE3873&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+H3
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:5,6
+</td>
+<td style="padding-right:5px">
+LAB
+</td>
+<td>
+LAB-INTRUM
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3873&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">33826</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3896&seccion=1&nrc=33826" title="IEE3896 Teoría y Diseño de Antenas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3896</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Teoría y Diseño de Antenas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Cruces+Marilyn#resultados" title="Ver todos los cursos de Cruces Marilyn">Cruces Marilyn</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">18</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33826&termcode=2026-2&cantidad_dis=18&cantidad_min=30&cantidad_ocu=12&nombre=Teor%C3%ADa+y+Dise%C3%B1o+de+Antenas&sigla=IEE3896&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:5
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+S-DIE
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3896&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33040</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2026-2&sigla=IEE3951&seccion=1&nrc=33040" title="IEE3951 Percepción Robótica"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEE3951</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Percepción Robótica</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2026-2&amp;cxml_profesor=Ar%C3%A9valo+Tito#resultados" title="Ver todos los cursos de Arévalo Tito">Arévalo Tito</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">16</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33040&termcode=2026-2&cantidad_dis=16&cantidad_min=30&cantidad_ocu=14&nombre=Percepci%C3%B3n+Rob%C3%B3tica&sigla=IEE3951&seccion=1');" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+H3
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEE3951&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-b3e7092174a5c3297c5ed9b6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+</table>
+
+	</div>
+	
+								<div style="border:1px solid #BAC0E4; border-bottom:0px; border-top:0px; background:#F1F8FD;padding-bottom:20px;text-align:center"></div>
+								<div id="footer">
+									&copy; 2027 <a href="http://www.uc.cl" target="_blank" class="blanco">Pontificia Universidad Católica de Chile</a>,
+									<a href="http://www.uc.cl/informatica" target="_blank" class="blanco">Dirección de Informática UC</a> y
+									<a href="http://www.felipebrahm.com?buscacursos" target="_blank" class="blanco">Felipe Brahm</a>.
+									<div style="margin-top:2px">
+										Nuestro agradecimiento a los alumnos <a href="http://www.felipebrahm.com?buscacursos" class="blanco">Felipe Brahm</a> y Sergio Campamá por su aporte a la Universidad a través de la creación de este sistema.
+									</div>
+								</div>
+							</div> <!-- fin centro -->
+						</div> <!-- fin align center -->
+				</div> <!-- fin wrapper -->
+			</td>
+		</tr>
+	</table>
+		<!--LPC 02/10/2015 Javascript para el manejo de popup de vacantes de reservas-->
+		<script type="b3e7092174a5c3297c5ed9b6-text/javascript" src="js/popup.js"></script>
+		<script type="b3e7092174a5c3297c5ed9b6-text/javascript" src="https://www.google.com/recaptcha/api/js/recaptcha_ajax.js"></script>
+		
+		<!-- inicio Google Analytics  -->
+<script type="b3e7092174a5c3297c5ed9b6-text/javascript">
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-18838542-3']);
+_gaq.push(['_trackPageview']);
+
+(function() {
+    var ga = document.createElement('script');
+    ga.type = 'text/javascript';
+    ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') +
+    '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(ga, s);
+})();
+</script>
+<!-- fin Google Analytics -->
+
+
+<!-- Google Tag Manager -->
+<script type="b3e7092174a5c3297c5ed9b6-text/javascript">
+(function(w, d, s, l, i) {
+    w[l] = w[l] || [];
+    w[l].push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js'
+    });
+    var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l != 'dataLayer' ? '&l=' + l : '';
+    j.async = true;
+    j.src =
+        'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+    f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-M85N5WD');
+</script>
+<!-- End Google Tag Manager -->
+
+
+		<script type="b3e7092174a5c3297c5ed9b6-text/javascript">
+			//información de curso
+			$('td.tooltipInfoCurso').cluetip({
+				cluetipClass: 'jtip',
+				arrows: true,
+				dropShadow: false,
+				hoverIntent: true,
+				sticky: true,
+				mouseOutClose: true,
+				closePosition: 'title',
+				closeText: '<img src="fotos/cluetip/cross.png" alt="close" />',
+				positionBy: 'fixed',
+				leftOffset: 2,
+				//topOffset: 8,
+				topOffset: -65,
+				width: 839
+			});
+
+					</script>
+<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="b3e7092174a5c3297c5ed9b6-|49" defer></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"d8a8af7fbf3844798c43014b87b7f2d6","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

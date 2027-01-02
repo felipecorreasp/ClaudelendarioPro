@@ -14,7 +14,8 @@ import { addDays, dateKey, fixedEvents, minutes, newStudyBlock, studyBlocksInRan
 import type { PlannedEvent } from './calendar/studyPlan';
 import { useStudy } from './calendar/useStudy';
 import { EventComposer } from './calendar/EventComposer';
-import { calendarCategories as categories, categoryColors, displayEntries, entryColor, nextOccurrence, occurrenceDates } from './calendar/calendarEntries';
+import { calendarCategories as categories, categoryColors, displayEntries, entryColor, nextOccurrence } from './calendar/calendarEntries';
+import { dueCalendarReminders } from './calendar/calendarReminders';
 import type { CalendarEntry, DisplayEntry } from './calendar/calendarEntries';
 import { buildCalendarFile, downloadCalendarFile } from './calendar/calendarExport';
 import { studyEntries } from './calendar/studyCalendar';
@@ -689,22 +690,10 @@ function CalendarReminders({ entries, now }: { entries: CalendarEntry[]; now: nu
   useEffect(() => {
     const from = previousCheck.current;
     previousCheck.current = now;
-    const due = entries.flatMap((entry) => {
-      const reminder = entry.details?.reminders.overrides[0];
-      if (!reminder) return [];
-      const lead = reminder.minutes * 60_000;
-      const firstDay = dateKey(new Date(from + lead));
-      const lastDay = dateKey(new Date(now + lead));
-      return occurrenceDates(entry, firstDay, lastDay).flatMap((date) => {
-        const start = entry.details?.start;
-        const time = start?.date ? '00:00' : entry.start;
-        const dateTime = date === entry.date && start?.dateTime ? start.dateTime : date + 'T' + time;
-        const trigger = new Date(dateTime).getTime() - lead;
-        const key = entry.id + ':' + trigger;
-        if (trigger < from || trigger > now || announced.current.has(key)) return [];
-        announced.current.add(key);
-        return [{ key, title: entry.title }];
-      });
+    const due = dueCalendarReminders(entries, from, now).filter(({ key }) => {
+      if (announced.current.has(key)) return false;
+      announced.current.add(key);
+      return true;
     });
     if (due.length) setNotices((current) => [...current, ...due]);
   }, [entries, now]);

@@ -1,0 +1,3332 @@
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Buscador de Cursos UC - Organiza tu Horario</title>
+    <link rel="stylesheet" href="css/estilo.css" type="text/css" />
+    <script type="9cdf0cb793f058616883127f-text/javascript" src="js/jquery-1.4.2.min.js"></script>
+    <script type="9cdf0cb793f058616883127f-text/javascript" src="js/jquery-1.6.min.js"></script>
+    <link rel="stylesheet" href="css/jquery.cluetip.css" type="text/css" />
+    <link rel="stylesheet" href="js/colorbox/colorbox.css" type="text/css" />
+    <script type="9cdf0cb793f058616883127f-text/javascript" src="js/common.js"></script>
+    <script type="9cdf0cb793f058616883127f-text/javascript" src="js/colorbox/jquery.colorbox-min.js"></script>
+    <script type="9cdf0cb793f058616883127f-text/javascript" src="js/jquery.form.js"></script>
+    <script type="9cdf0cb793f058616883127f-text/javascript" src="quicksearch/quicksearch.js"></script>
+    <script type="9cdf0cb793f058616883127f-text/javascript" src="js/jquery.hoverIntent.min.js"></script>
+    <script type="9cdf0cb793f058616883127f-text/javascript" src="js/jquery.cluetip.min.js"></script>
+    <!--LPC 02/10/2015 Javascript para el manejo de popup de vacantes de reservas-->
+    <link rel="stylesheet" href="css/popup.css" type="text/css" />
+    <link rel="icon" type="image/png" href="fotos/favicon.png" />
+    <meta name="author" content="Felipe Brahm - http://www.felipebrahm.com - http://www.soufrag.cl" />
+    <meta name="copyright" content="(C)2008-2010 Felipe Brahm" />
+    <meta name="robots" content="follow,index" />
+    <meta name="description"
+        content="Sistema de Búsqueda de Cursos y Organizador de Horario UC: Encuentra los datos de los cursos y ramos de la Pontificia Universidad Católica de Chile. Organiza y planifica tu horario." />
+    <meta name="keywords"
+        content="buscador, uc, puc, buscador de cursos, horario, organiza tu horario, organizador horario, buscador de ramos, pontificia universidad católica de chile, cursos, ramos, planificador, planifica, planificador uc" />
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M85N5WD" height="0" width="0"
+            style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+	
+    <a name="top"></a>
+    <table width="100%" cellpadding="0" cellspacing="0" style="height:100%">
+        <tr>
+            <td valign="top">
+                <div id="wrapper">
+                    <div align="center">
+                        <div class="centro"><div style="max-width: 1080px;margin: 0 auto; float: none;">
+	<div id="overlay" class="web_dialog_overlay"></div>
+	<div id="dialog" class="web_dialog">
+		<a class="modalCloseImg simplemodal-close" title="Close" id="btnClose"></a>
+		<div id="div1" style="max-width: 1080px;"></div>
+	</div>
+</div>
+<div style="border:1px solid #BAC0E4; border-bottom:0px; background:#F1F8FD; padding-bottom:15px;">
+	<div style="width: 1165px; margin: 0 auto;">
+		<div style="padding-left:20px;padding-top:20px;margin-bottom:24px;">
+			<div style="float:left;margin-left:5px">
+				<img src="fotos/UCcolor.png" width="172" height="100" longdesc="UC" alt="UC" />
+			</div>
+			<div id="TituloSistemaDeBusqueda" style="float:right;margin-right:22px;margin-top:22px">
+				<img src="fotos/TituloSistemaDeBusqueda.png" width="350" height="67" longdesc="Sistema de Búsqueda de Cursos UC" alt="Sistema de Búsqueda de Cursos UC" />
+			</div>
+			<div style="clear:both"></div>
+			</br>
+			<!-- inicio DIV IZQUIERDA -->
+			<div style="float:left;padding-left:20px;">
+				<div style="border:1px solid #BAC0E4; background:#E7EAF6; width:500px; height:min-content; margin-bottom: 20px;">
+					<div style="background:#CCD1E5; text-align:left; margin: 2px">
+						<div style="font-weight:bold;font-size:12px; padding: 1px; margin-right:3px; padding-top:2px;padding-left:5px">
+							<img src="fotos/flechaIzquierda.jpg" alt="Búsqueda de Cursos" width="10" height="10" longdesc="Búsqueda de Cursos" style="margin-right:2px" />Búsqueda de Cursos
+						</div>
+					</div>
+					<div id="divFormularioBusqueda">
+						<!-- inicio FORMULARIO DE BÚSQUEDA -->
+<div style="text-align:center; margin-top:0px; margin-bottom:15px;">
+	<form name="cxml_buscador_form" action="#resultados" method="get">
+	<script type="9cdf0cb793f058616883127f-text/javascript" src="js/VacReserva.js"></script>
+		<table cellpadding="2" cellspacing="2" border="0" align="center" style="text-align:left;">
+			<tr>
+				<td style="font-weight:bold; width:115px">Semestre:</td>
+				<td>
+				<select name="cxml_semestre" onchange="if (!window.__cfRLUnblockHandlers) return false; javascript:location.href='?cxml_semestre='+this.options[this.selectedIndex].value" data-cf-modified-9cdf0cb793f058616883127f-="">
+<option value="2027-1"  selected="selected">2027 Primer Semestre</option>
+<option value="2026-3" >2026 TAV</option>
+<option value="2026-2" >2026 Segundo Semestre</option>
+<option value="2026-1" >2026 Primer Semestre</option>
+</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Sigla:</td>
+				<td>
+					<input type="text" name="cxml_sigla" class="buscadorSimpleInput" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">NRC:</td>
+				<td>
+					<input type="text" name="cxml_nrc" class="buscadorSimpleInput" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Nombre Curso:</td>
+				<td>
+					<input type="text" name="cxml_nombre" class="buscadorSimpleInput" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Categoría:</td>
+				<td>
+				<select name="cxml_categoria">
+<option value="TODOS" selected="selected">-- Todos --</option>
+<option value="AS" >Aprendizaje Servicio</option>
+</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Área de Formación General:</td>
+				<td>
+					<select name="cxml_area_fg">
+<option value="TODOS" selected="selected">-- Todos --</option>
+<option value="ARTS" >ARTS - Artes</option>
+<option value="CSOC" >CSOC - Ciencias Sociales</option>
+<option value="CTEC" >CTEC - Ciencia y Tecnologia</option>
+<option value="EISU" >EISU - Ecolog Integra y Sustentabilid</option>
+<option value="HUMS" >HUMS - Humanidades</option>
+<option value="PMAT" >PMAT - Pensamiento Matematico</option>
+<option value="SBIE" >SBIE - Salud y Bienestar</option>
+<option value="FFIL" >FFIL - Formacion Filosofica</option>
+<option value="FTEO" >FTEO - Formacion Teologica</option>
+</select>
+				</td>				
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Formato Curso:</td>
+				<td>
+					<select name="cxml_formato_cur">
+<option value="TODOS" selected="selected">-- Todos --</option>
+<option value="HIB" >HIB - Híbrido</option>
+<option value="OA" >OA - Online Asincrónico</option>
+<option value="OC" >OC - Online Combinado</option>
+<option value="OL" >OL - Remoto</option>
+<option value="OS" >OS - Online Sincrónico</option>
+<option value="PR" >PR - Presencial</option>
+<option value="PROA" >PROA - Presencial y Online Asincrónic</option>
+<option value="PROC" >PROC - Presencial y Online Combinado</option>
+<option value="PROS" >PROS - Presencial y Online Sincrónico</option>
+<option value="REPR" >REPR - Remoto con Act.Presencial</option>
+</select>
+				</td>				
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Profesor:</td>
+				<td>
+					<input type="text" name="cxml_profesor" class="buscadorSimpleInput" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Campus:</td>
+				<td>
+				<select name="cxml_campus">
+<option value="TODOS" selected="selected">-- Todos --</option>
+<option value="Campus Externo" >Campus Externo</option>
+<option value="Casa Central" >Casa Central</option>
+<option value="Lo Contador" >Lo Contador</option>
+<option value="Oriente" >Oriente</option>
+<option value="San Joaquín" >San Joaquín</option>
+<option value="Villarrica" >Villarrica</option>
+</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Escuela Curso:</td>
+				<td>
+				<select name="cxml_unidad_academica">
+<option value="TODOS" >-- Todas --</option>
+<option value="27" >--</option>
+<option value="68" >Acad Inter de Filosofía</option>
+<option value="0" >Actividades Universitarias</option>
+<option value="11" >Agronomía y Sistemas Naturales</option>
+<option value="92" >Antropología</option>
+<option value="94" >Arquitectura</option>
+<option value="33" >Arte</option>
+<option value="2" >Astrofísica</option>
+<option value="7" >Bachillerato</option>
+<option value="55" >Bachillerato Inicia</option>
+<option value="52" >CARA</option>
+<option value="45" >Ciencia Política</option>
+<option value="12" >Ciencias Biológicas</option>
+<option value="9" >College</option>
+<option value="28" >Comunicaciones</option>
+<option value="1" >Construcción Civil</option>
+<option value="53" >Deportes</option>
+<option value="17" >Derecho</option>
+<option value="25" >Desarrollo Sustentable</option>
+<option value="59" >Diseño</option>
+<option value="5" >Economía y Administración</option>
+<option value="20" >Educación</option>
+<option value="16" >Escuela Ciencias de la Salud</option>
+<option value="13" >Escuela de Enfermería</option>
+<option value="19" selected="selected">Escuela de Gobierno</option>
+<option value="40" >Escuela de Graduados</option>
+<option value="14" >Escuela de Medicina</option>
+<option value="15" >Escuela de Odontología</option>
+<option value="31" >Escuela de Salud Pública</option>
+<option value="95" >Estudios Urbanos</option>
+<option value="51" >Estética</option>
+<option value="67" >Filosofía</option>
+<option value="3" >Física</option>
+<option value="57" >Geografía</option>
+<option value="56" >Historia</option>
+<option value="23" >Ing Matemática y Computacional</option>
+<option value="4" >Ingeniería</option>
+<option value="18" >Ingeniería Biológica y Médica</option>
+<option value="26" >Instituto de Éticas Aplicadas</option>
+<option value="64" >Letras</option>
+<option value="6" >Matemáticas</option>
+<option value="24" >Medicina Veterinaria</option>
+<option value="96" >Movilidad e Intercambio</option>
+<option value="70" >Música</option>
+<option value="29" >Psicología</option>
+<option value="10" >Química</option>
+<option value="8" >Química y Farmacia</option>
+<option value="54" >Requisito Idioma</option>
+<option value="91" >Sociología</option>
+<option value="34" >Teatro</option>
+<option value="38" >Teología</option>
+<option value="30" >Trabajo Social</option>
+<option value="21" >Villarrica</option>
+</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:90px" valign="top">Horario:</td>
+				<td>
+					<input type="hidden" name="cxml_horario_tipo_busqueda" value="si_tenga" />
+					Al menos este horario de...
+					
+					<select name="cxml_horario_tipo_busqueda_actividad">
+<option value="TODOS" selected="selected">Todos</option>
+<option value="CLAS" >CLAS</option>
+<option value="LAB" >LAB</option>
+<option value="LIB" >LIB</option>
+<option value="TES" >TES</option>
+<option value="SUP" >SUP</option>
+<option value="TAL" >TAL</option>
+<option value="TER" >TER</option>
+<option value="AYU" >AYU</option>
+<option value="PRA" >PRA</option>
+</select>
+					<br /><br />
+					<table width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #CCD1E5; background:#FFF">
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">&nbsp;</td>
+<td style="text-align:center; border:1px solid #CCD1E5">L</td>
+<td style="text-align:center; border:1px solid #CCD1E5">M</td>
+<td style="text-align:center; border:1px solid #CCD1E5">W</td>
+<td style="text-align:center; border:1px solid #CCD1E5">J</td>
+<td style="text-align:center; border:1px solid #CCD1E5">V</td>
+<td style="text-align:center; border:1px solid #CCD1E5">S</td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">08:20</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L1" value="L1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M1" value="M1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W1" value="W1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J1" value="J1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V1" value="V1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S1" value="S1"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">09:40</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L2" value="L2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M2" value="M2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W2" value="W2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J2" value="J2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V2" value="V2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S2" value="S2"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">11:00</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L3" value="L3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M3" value="M3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W3" value="W3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J3" value="J3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V3" value="V3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S3" value="S3"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">12:20</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L4" value="L4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M4" value="M4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W4" value="W4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J4" value="J4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V4" value="V4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S4" value="S4"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5;">13:30</td><td colspan="9" style="background:#E7EAF6;text-align:center;border:1px solid #CCD1E5;letter-spacing:18px">&nbsp;ALMUERZO</td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">14:50</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L5" value="L5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M5" value="M5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W5" value="W5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J5" value="J5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V5" value="V5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S5" value="S5"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">16:10</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L6" value="L6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M6" value="M6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W6" value="W6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J6" value="J6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V6" value="V6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S6" value="S6"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">17:30</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L7" value="L7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M7" value="M7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W7" value="W7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J7" value="J7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V7" value="V7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S7" value="S7"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">18:50</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L8" value="L8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M8" value="M8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W8" value="W8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J8" value="J8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V8" value="V8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S8" value="S8"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">20:10</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L9" value="L9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M9" value="M9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W9" value="W9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J9" value="J9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V9" value="V9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S9" value="S9"  style="width:20px" /></td>
+</tr>
+</table>
+				</td>
+			</tr>
+			<tr>
+			<td style="font-weight:bold; width:115px">Reserva de Vacantes:</td>
+				<td>	
+					<div class="uc-form-check">
+						<input name="periodocheck" type="checkbox" value='' class="periodo" />
+						<label for="checkbox-1">Periodo Admisión</label>
+						<input name="escuelacheck"type="checkbox" value='' class="escuela" />
+						<label for="checkbox-2">Escuela Estudiante </label>
+						<input name="nivelcheck" type="checkbox" value='' class="nivel" />
+						<label for="checkbox-3">Nivel Programa</label>
+					</div>
+				</div>
+			</td>
+			</tr>
+			<tr class="periodoAdmision" style='display:none'>
+				<td  style="font-weight:bold; width:115px;">Periodo Admisión:</td>
+				<td>
+				<select class="periodoAdmision" name="cxml_periodo">
+<option class="periodoAdmision" value="TODOS" selected="selected">-- Todos --</option>
+<option class="periodoAdmision" value="201920" >201920</option>
+<option class="periodoAdmision" value="202020" >202020</option>
+<option class="periodoAdmision" value="202022" >202022</option>
+<option class="periodoAdmision" value="202120" >202120</option>
+<option class="periodoAdmision" value="202220" >202220</option>
+<option class="periodoAdmision" value="202320" >202320</option>
+<option class="periodoAdmision" value="202420" >202420</option>
+<option class="periodoAdmision" value="202422" >202422</option>
+<option class="periodoAdmision" value="202520" >202520</option>
+<option class="periodoAdmision" value="202522" >202522</option>
+<option class="periodoAdmision" value="202620" >202620</option>
+<option class="periodoAdmision" value="202622" >202622</option>
+<option class="periodoAdmision" value="202720" >202720</option>
+</select>
+				</td>				
+			</tr>
+			<tr class="escuelaEstudiante" style='display:none'>
+				<td style="font-weight:bold; width:115px">Escuela Estudiante:</td>
+				<td>
+				<select class="escuelaEstudiante" name="cxml_escuela">
+<option class="escuelaEstudiante" value="TODOS" selected="selected">-- Todos --</option>
+<option class="escuelaEstudiante" value="Actividades Universitarias" >Actividades Universitarias</option>
+<option class="escuelaEstudiante" value="Agronomía y Sistemas Naturales" >Agronomía y Sistemas Naturales</option>
+<option class="escuelaEstudiante" value="Alumnos Condicionales" >Alumnos Condicionales</option>
+<option class="escuelaEstudiante" value="Antropología" >Antropología</option>
+<option class="escuelaEstudiante" value="Arquitectura" >Arquitectura</option>
+<option class="escuelaEstudiante" value="Arte" >Arte</option>
+<option class="escuelaEstudiante" value="Astrofísica" >Astrofísica</option>
+<option class="escuelaEstudiante" value="Bachillerato" >Bachillerato</option>
+<option class="escuelaEstudiante" value="Bachillerato Inicia" >Bachillerato Inicia</option>
+<option class="escuelaEstudiante" value="Ciencia Política" >Ciencia Política</option>
+<option class="escuelaEstudiante" value="Ciencias Biológicas" >Ciencias Biológicas</option>
+<option class="escuelaEstudiante" value="Ciencias de la Computación" >Ciencias de la Computación</option>
+<option class="escuelaEstudiante" value="College" >College</option>
+<option class="escuelaEstudiante" value="Comunicaciones" >Comunicaciones</option>
+<option class="escuelaEstudiante" value="Construcción Civil" >Construcción Civil</option>
+<option class="escuelaEstudiante" value="Deportes" >Deportes</option>
+<option class="escuelaEstudiante" value="Derecho" >Derecho</option>
+<option class="escuelaEstudiante" value="Diseño" >Diseño</option>
+<option class="escuelaEstudiante" value="Economía y Administración" >Economía y Administración</option>
+<option class="escuelaEstudiante" value="Educación" >Educación</option>
+<option class="escuelaEstudiante" value="Escuela Ciencias de la Salud" >Escuela Ciencias de la Salud</option>
+<option class="escuelaEstudiante" value="Escuela de Enfermería" >Escuela de Enfermería</option>
+<option class="escuelaEstudiante" value="Escuela de Gobierno" >Escuela de Gobierno</option>
+<option class="escuelaEstudiante" value="Escuela de Graduados" >Escuela de Graduados</option>
+<option class="escuelaEstudiante" value="Escuela de Medicina" >Escuela de Medicina</option>
+<option class="escuelaEstudiante" value="Escuela de Odontología" >Escuela de Odontología</option>
+<option class="escuelaEstudiante" value="Estudios Urbanos" >Estudios Urbanos</option>
+<option class="escuelaEstudiante" value="Estudios de la Familia" >Estudios de la Familia</option>
+<option class="escuelaEstudiante" value="Estética" >Estética</option>
+<option class="escuelaEstudiante" value="Filosofía" >Filosofía</option>
+<option class="escuelaEstudiante" value="Física" >Física</option>
+<option class="escuelaEstudiante" value="Geografía" >Geografía</option>
+<option class="escuelaEstudiante" value="Historia" >Historia</option>
+<option class="escuelaEstudiante" value="Ing Matemática y Computacional" >Ing Matemática y Computacional</option>
+<option class="escuelaEstudiante" value="Ingeniería" >Ingeniería</option>
+<option class="escuelaEstudiante" value="Ingeniería Biológica y Médica" >Ingeniería Biológica y Médica</option>
+<option class="escuelaEstudiante" value="Instituto de Éticas Aplicadas" >Instituto de Éticas Aplicadas</option>
+<option class="escuelaEstudiante" value="Letras" >Letras</option>
+<option class="escuelaEstudiante" value="Matemáticas" >Matemáticas</option>
+<option class="escuelaEstudiante" value="Medicina Veterinaria" >Medicina Veterinaria</option>
+<option class="escuelaEstudiante" value="Movilidad e Intercambio" >Movilidad e Intercambio</option>
+<option class="escuelaEstudiante" value="Música" >Música</option>
+<option class="escuelaEstudiante" value="Psicología" >Psicología</option>
+<option class="escuelaEstudiante" value="Química" >Química</option>
+<option class="escuelaEstudiante" value="Química y Farmacia" >Química y Farmacia</option>
+<option class="escuelaEstudiante" value="Requisito Idioma" >Requisito Idioma</option>
+<option class="escuelaEstudiante" value="Sociología" >Sociología</option>
+<option class="escuelaEstudiante" value="Teatro" >Teatro</option>
+<option class="escuelaEstudiante" value="Teología" >Teología</option>
+<option class="escuelaEstudiante" value="Trabajo Social" >Trabajo Social</option>
+<option class="escuelaEstudiante" value="Villarrica" >Villarrica</option>
+</select>
+				</td>				
+			</tr>
+			<tr class="nivelPrograma" style='display:none'>
+				<td style="font-weight:bold; width:115px">Nivel Programa:</td>
+				<td>
+				<select class="nivelPrograma" name="cxml_nivel">
+<option class="nivelPrograma" value="TODOS" selected="selected">-- Todos --</option>
+<option class="nivelPrograma" value="Doctorado" >Doctorado</option>
+<option class="nivelPrograma" value="Magíster" >Magíster</option>
+<option class="nivelPrograma" value="Postítulo" >Postítulo</option>
+<option class="nivelPrograma" value="Pregrado" >Pregrado</option>
+<option class="nivelPrograma" value="Provisional" >Provisional</option>
+</select>
+				</td>				
+			</tr>
+		</table>
+		
+		<div style="margin-top:22px"></div>
+		<input type="submit" value="Buscar &nbsp;Cursos" class="boton" />
+		
+		<!-- Se comenta condición por petición obs toma 1 -->
+
+		<!-- php if(estaBuscando()) {  -->
+			&nbsp;&nbsp;
+			<input type="button" value="Limpiar &nbsp;Formulario" class="boton" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('formularioBusqueda.inc.php', 'divFormularioBusqueda');" data-cf-modified-9cdf0cb793f058616883127f-="" />
+		<!-- php }  -->
+
+	</form>
+</div>
+<!-- fin FORMULARIO DE BÚSQUEDA -->					</div>
+				</div>
+			</div> <!-- fin DIV IZQUIERDA -->
+			<!-- inicio DIV IZQUIERDA -->
+			<!-- DVC: Cambio posición de 20 a 30 px -->
+			<div style="float: right;padding-right:20px;">
+				<div style="border:1px solid #BAC0E4; background:#E7EAF6; width:580px; margin-bottom: 20px;">
+					<div style="background:#CCD1E5; text-align:left; margin: 2px">
+						<div style="font-weight:bold;font-size:12px; padding: 1px; margin-right:3px; padding-top:2px;padding-left:5px">
+							<img src="fotos/flechaIzquierda.jpg" alt="Horario" width="10" height="10" longdesc="Horario" style="margin-right:2px" />Mi Horario
+						</div>
+					</div>
+					<div id="divMiHorario">
+						
+<div style="padding:5px">
+
+	<script type="9cdf0cb793f058616883127f-text/javascript">
+
+		//esto es para que se desaparezca el DIV del quicksearch al perder el foco
+
+		$(document).ready(function() {
+
+			var quicksearchMouseOver = false;
+
+			$('#quicksearch_input').blur(function() {
+				if(!quicksearchMouseOver)
+					document.getElementById("quicksearch").style.visibility="hidden";
+			});
+
+			$("#quicksearch").mouseenter(function(){
+				quicksearchMouseOver = true;
+			}).mouseleave(function(){
+				quicksearchMouseOver = false;
+			});
+
+		});
+
+	</script>
+
+	<form onsubmit="if (!window.__cfRLUnblockHandlers) return false; javascript:return false;" data-cf-modified-9cdf0cb793f058616883127f-="">
+		<input type="text" id="quicksearch_input" size="30" onkeyup="if (!window.__cfRLUnblockHandlers) return false; showResult(this.value, event.keyCode||event.which)" autocomplete="off" value="Ingresa sigla o nombre para búsqueda rápida..." style="font-style:italic;color:#999;font-weight:normal" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:this.value='';this.style.color='#000';this.style.fontStyle='normal';this.style.fontWeight='bold';" data-cf-modified-9cdf0cb793f058616883127f-="" />
+		<div id="quicksearch"></div>
+	</form>
+
+</div>
+
+<div style="padding:5px"><table width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #CCD1E5; background:#FFF">
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">&nbsp;</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">L</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">M</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">W</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">J</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">V</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">S</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">08:20</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">09:40</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">11:00</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">12:20</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5;">13:30</td><td colspan="6" style="background:#E7EAF6;text-align:center;border:1px solid #CCD1E5;letter-spacing:30px">&nbsp;ALMUERZO</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">14:50</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">16:10</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">17:30</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">18:50</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">20:10</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+</table></div>
+
+<div style="padding-left:5px; padding-right:5px">
+
+	<!-- div style="float:left; font-weight:bold; padding-right:2px;">
+		Simbología:
+	</div -->
+
+	<table width="100%">
+
+		<tr>
+
+		
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioCAT">&nbsp;</div>
+				Cátedra			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioAYUD">&nbsp;</div>
+				Ayudantía			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioLAB">&nbsp;</div>
+				Laboratorio			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioTERR">&nbsp;</div>
+				Terreno			</td>
+
+			</tr><tr>
+
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioTALL">&nbsp;</div>
+				Taller			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioPRAC">&nbsp;</div>
+				Práctica			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioTES">&nbsp;</div>
+				Tesis			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioOTRO">&nbsp;</div>
+				Otro			</td>
+
+			
+		</tr>
+
+	</table>
+
+</div>
+
+
+<div style="padding:10px;">
+	
+		
+	<div style="background:#CCD1E5; text-align:left; margin-bottom:15px; margin-top:10px">
+		<div style="font-weight:bold; font-size:16px; padding: 1px; margin-left:3px; padding-top:2px;">
+			Programa tu horario de forma fácil y rápida
+		</div>
+	</div>
+
+	Realiza una búsqueda en el formulario de la izquierda para comenzar a programar tu horario.<br /><br />
+
+	Luego haz click en los íconos de la derecha para agregar cursos:<br /><br />
+
+	<img src="fotos/tutorial.png" height="145" width="380" alt="Tutorial" style="border:0px; margin-top:5px" />
+
+	
+</div>					</div>
+				</div>
+			</div> <!-- fin DIV IZQUIERDA -->
+		</div>
+	</div>
+	<div style="clear:both"></div>
+</div>
+
+
+	<a name="resultados"></a>
+	<div style="border:1px solid #BAC0E4; border-bottom:0px; background:#F1F8FD; padding:20px;">
+
+		<div style="font-size:16px; font-weight:bold; margin-bottom:10px;">
+			Resultados de la Búsqueda
+		</div>
+
+		<div style="font-size:12px; font-weight:bold; margin-top:20px; margin-bottom:20px">
+			<div style="margin-bottom:5px">
+				Ayuda:
+			</div>
+			<img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /> Para agregar un curso a tu horario haz click en este ícono.
+			<br />
+			<img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> Puedes poner el puntero del mouse sobre este ícono para leer la información detallada de cada curso.
+			<div style="margin-top:15px; padding:10px 14px; border: 2px solid #003366; background-color: #F0F4F8; color: #33475B; border-radius: 0px; font-weight: normal; line-height: 1.6; font-size: 13px; max-width: 750px;">
+        		<strong style="color: #7F8C8D; font-weight: bold;">Interárea:</strong> Cursos que tributan a las áreas de FG: Artes, Ciencias Sociales, Ciencia y Tecnología, Ecología Integral y Sustentabilidad, Humanidades, Pensamiento Matemático, Salud y Bienestar
+    		</div>
+		</div>
+
+		<table width="100%" cellpadding="3" cellspacing="1" border="0">
+<tr><td style="text-align:center; font-weight:bold; font-size:16px; color:#FFFFFF; background:#1730A6; padding:2px; margin:2px" colspan="18">Escuela De Gobierno</td></tr>
+<tr style="background:#CCD1E5;">
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">NRC</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Sigla</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Permite Retiro</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">¿Se dicta en inglés?</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Sec.</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">¿Requiere Aprob. Especial?</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Área de FG</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Formato Curso</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Categoría</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Nombre</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Profesor</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Campus</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Créd.</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" colspan="3">Vacantes</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Horario</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Agregar al horario</td>
+</tr>
+<tr style="background:#CCD1E5;">
+<td style="font-weight:bold;font-size:11px;text-align:center;">Total</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;">Disponibles</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;">Reservadas</td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">31714</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP001E&seccion=1&nrc=31714" title="ADP001E Fundamentos de Macroeconomía"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP001E</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Fundamentos de Macroeconomía</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Repetto+Andrea#resultados" title="Ver todos los cursos de Repetto Andrea">Repetto Andrea</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">57</td>
+<td style="font-size:13px;text-align:center;">57</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=31714&termcode=2027-1&cantidad_dis=57&cantidad_min=57&cantidad_ocu=0&nombre=Fundamentos+de+Macroeconom%C3%ADa&sigla=ADP001E&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:2
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP001E&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">35193</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP001E&seccion=2&nrc=35193" title="ADP001E Fundamentos de Macroeconomía"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP001E</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Fundamentos de Macroeconomía</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Morand%C3%A9+Felipe#resultados" title="Ver todos los cursos de Morandé Felipe">Morandé Felipe</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">60</td>
+<td style="font-size:13px;text-align:center;">60</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35193&termcode=2027-1&cantidad_dis=60&cantidad_min=60&cantidad_ocu=0&nombre=Fundamentos+de+Macroeconom%C3%ADa&sigla=ADP001E&seccion=2');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:2
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP001E&seccion=2', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">26008</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP001G&seccion=1&nrc=26008" title="ADP001G Justicia y Bien Común"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP001G</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Justicia y Bien Común</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Wiegand+Augusto#resultados" title="Ver todos los cursos de Wiegand Augusto">Wiegand Augusto</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">74</td>
+<td style="font-size:13px;text-align:center;">74</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=26008&termcode=2027-1&cantidad_dis=74&cantidad_min=74&cantidad_ocu=0&nombre=Justicia+y+Bien+Com%C3%BAn&sigla=ADP001G&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:2,3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:5
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP001G&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">31710</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP001G&seccion=2&nrc=31710" title="ADP001G Justicia y Bien Común"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP001G</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Justicia y Bien Común</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Valderrama+Pablo#resultados" title="Ver todos los cursos de Valderrama Pablo">Valderrama Pablo</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">74</td>
+<td style="font-size:13px;text-align:center;">74</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=31710&termcode=2027-1&cantidad_dis=74&cantidad_min=74&cantidad_ocu=0&nombre=Justicia+y+Bien+Com%C3%BAn&sigla=ADP001G&seccion=2');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:2,3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:5
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP001G&seccion=2', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">26009</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP002G&seccion=1&nrc=26009" title="ADP002G Gestión Pública I"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP002G</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Aprendizaje Servicio
+</br></br>
+</td>
+<td style="font-size:13px;text-align:left;">Gestión Pública I</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Pliscoff+Cristian#resultados" title="Ver todos los cursos de Pliscoff Cristian">Pliscoff Cristian</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">77</td>
+<td style="font-size:13px;text-align:center;">77</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=26009&termcode=2027-1&cantidad_dis=77&cantidad_min=77&cantidad_ocu=0&nombre=Gesti%C3%B3n+P%C3%BAblica+I&sigla=ADP002G&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:3
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP002G&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">31711</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP002G&seccion=2&nrc=31711" title="ADP002G Gestión Pública I"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP002G</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Gestión Pública I</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Chudnovsky+Mariana#resultados" title="Ver todos los cursos de Chudnovsky Mariana">Chudnovsky Mariana</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">74</td>
+<td style="font-size:13px;text-align:center;">74</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=31711&termcode=2027-1&cantidad_dis=74&cantidad_min=74&cantidad_ocu=0&nombre=Gesti%C3%B3n+P%C3%BAblica+I&sigla=ADP002G&seccion=2');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:3
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP002G&seccion=2', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">28063</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP003G&seccion=1&nrc=28063" title="ADP003G Gestión Pública II"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP003G</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Gestión Pública II</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Pliscoff+Cristian#resultados" title="Ver todos los cursos de Pliscoff Cristian">Pliscoff Cristian</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">60</td>
+<td style="font-size:13px;text-align:center;">60</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28063&termcode=2027-1&cantidad_dis=60&cantidad_min=60&cantidad_ocu=0&nombre=Gesti%C3%B3n+P%C3%BAblica+II&sigla=ADP003G&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:4
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP003G&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">33749</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP003G&seccion=2&nrc=33749" title="ADP003G Gestión Pública II"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP003G</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Gestión Pública II</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Arias+Karina#resultados" title="Ver todos los cursos de Arias Karina">Arias Karina</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">58</td>
+<td style="font-size:13px;text-align:center;">58</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33749&termcode=2027-1&cantidad_dis=58&cantidad_min=58&cantidad_ocu=0&nombre=Gesti%C3%B3n+P%C3%BAblica+II&sigla=ADP003G&seccion=2');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:4
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP003G&seccion=2', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33766</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP004G&seccion=1&nrc=33766" title="ADP004G Métodos Aplicados a la Gestión Pública"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP004G</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Métodos Aplicados a la Gestión Pública</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Undurraga+Eduardo#resultados" title="Ver todos los cursos de Undurraga Eduardo">Undurraga Eduardo</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">22</td>
+<td style="font-size:13px;text-align:center;">22</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33766&termcode=2027-1&cantidad_dis=22&cantidad_min=22&cantidad_ocu=0&nombre=M%C3%A9todos+Aplicados+a+la+Gesti%C3%B3n+P%C3%BAblica&sigla=ADP004G&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:4
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP004G&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">30123</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP005G&seccion=1&nrc=30123" title="ADP005G Evidencia para la Gestión Pública"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP005G</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Evidencia para la Gestión Pública</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Droppelmann+Catalina#resultados" title="Ver todos los cursos de Droppelmann Catalina">Droppelmann Catalina</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">92</td>
+<td style="font-size:13px;text-align:center;">92</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=30123&termcode=2027-1&cantidad_dis=92&cantidad_min=92&cantidad_ocu=0&nombre=Evidencia+para+la+Gesti%C3%B3n+P%C3%BAblica&sigla=ADP005G&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:3
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP005G&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">30127</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP201C&seccion=1&nrc=30127" title="ADP201C Política en Gestión y Políticas Públicas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP201C</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Política en Gestión y Políticas Públicas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Diaz+Diego#resultados" title="Ver todos los cursos de Diaz Diego">Diaz Diego</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">102</td>
+<td style="font-size:13px;text-align:center;">102</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=30127&termcode=2027-1&cantidad_dis=102&cantidad_min=102&cantidad_ocu=0&nombre=Pol%C3%ADtica+en+Gesti%C3%B3n+y+Pol%C3%ADticas+P%C3%BAblicas&sigla=ADP201C&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:2
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP201C&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">30130</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP201D&seccion=1&nrc=30130" title="ADP201D Régimen Jurídico de la Administración del Estado"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP201D</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Régimen Jurídico de la Administración del Estado</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Bocchi+Giannina#resultados" title="Ver todos los cursos de Bocchi Giannina">Bocchi Giannina</a>, <br /><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Fernandez+Miguel#resultados" title="Ver todos los cursos de Fernandez Miguel">Fernandez Miguel</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">92</td>
+<td style="font-size:13px;text-align:center;">92</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=30130&termcode=2027-1&cantidad_dis=92&cantidad_min=92&cantidad_ocu=0&nombre=R%C3%A9gimen+Jur%C3%ADdico+de+la+Administraci%C3%B3n+del+Estado&sigla=ADP201D&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:5
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:4
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP201D&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33767</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP201I&seccion=1&nrc=33767" title="ADP201I Operaciones de Servicios Públicos"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP201I</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Operaciones de Servicios Públicos</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Molina+Sebasti%C3%A1n#resultados" title="Ver todos los cursos de Molina Sebastián">Molina Sebastián</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33767&termcode=2027-1&cantidad_dis=20&cantidad_min=20&cantidad_ocu=0&nombre=Operaciones+de+Servicios+P%C3%BAblicos&sigla=ADP201I&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:1
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:4
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP201I&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">35215</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP202E&seccion=1&nrc=35215" title="ADP202E Gestión de Personas en el Sector Público"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP202E</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Gestión de Personas en el Sector Público</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Navarro+Ren%C3%A9#resultados" title="Ver todos los cursos de Navarro René">Navarro René</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">78</td>
+<td style="font-size:13px;text-align:center;">78</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35215&termcode=2027-1&cantidad_dis=78&cantidad_min=78&cantidad_ocu=0&nombre=Gesti%C3%B3n+de+Personas+en+el+Sector+P%C3%BAblico&sigla=ADP202E&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:1,2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:4
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP202E&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">31712</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP202I&seccion=1&nrc=31712" title="ADP202I Gestión de Innovación y Tecnología"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP202I</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Gestión de Innovación y Tecnología</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Por+Fijar#resultados" title="Ver todos los cursos de Por Fijar">Por Fijar</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">87</td>
+<td style="font-size:13px;text-align:center;">87</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=31712&termcode=2027-1&cantidad_dis=87&cantidad_min=87&cantidad_ocu=0&nombre=Gesti%C3%B3n+de+Innovaci%C3%B3n+y+Tecnolog%C3%ADa&sigla=ADP202I&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:1,2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:3
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP202I&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">33759</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP3000&seccion=1&nrc=33759" title="ADP3000 Gobernar a Nivel Subnacional: Política y Gestión de los Gobiernos Regionales"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP3000</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Gobernar a Nivel Subnacional: Política y Gestión de los Gobiernos Regionales</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Arias+Karina#resultados" title="Ver todos los cursos de Arias Karina">Arias Karina</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">28</td>
+<td style="font-size:13px;text-align:center;">28</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33759&termcode=2027-1&cantidad_dis=28&cantidad_min=28&cantidad_ocu=0&nombre=Gobernar+a+Nivel+Subnacional%3A+Pol%C3%ADtica+y+Gesti%C3%B3n+de+los+Gobiernos+Regionales&sigla=ADP3000&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP3000&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33765</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP3002&seccion=1&nrc=33765" title="ADP3002 Finanzas Públicas Subnacionales: Financiamiento y Gestión Fiscal de Gobiernos Regionales y Locales"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP3002</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Finanzas Públicas Subnacionales: Financiamiento y Gestión Fiscal de Gobiernos Regionales y Locales</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Por+Fijar#resultados" title="Ver todos los cursos de Por Fijar">Por Fijar</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">33</td>
+<td style="font-size:13px;text-align:center;">33</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33765&termcode=2027-1&cantidad_dis=33&cantidad_min=33&cantidad_ocu=0&nombre=Finanzas+P%C3%BAblicas+Subnacionales%3A+Financiamiento+y+Gesti%C3%B3n+Fiscal+de+Gobiernos+Regionales+y+Locales&sigla=ADP3002&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP3002&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">35196</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP3007&seccion=1&nrc=35196" title="ADP3007 Problemas de Implementación de Políticas Públicas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP3007</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Problemas de Implementación de Políticas Públicas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Chudnovsky+Mariana#resultados" title="Ver todos los cursos de Chudnovsky Mariana">Chudnovsky Mariana</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">21</td>
+<td style="font-size:13px;text-align:center;">21</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35196&termcode=2027-1&cantidad_dis=21&cantidad_min=21&cantidad_ocu=0&nombre=Problemas+de+Implementaci%C3%B3n+de+Pol%C3%ADticas+P%C3%BAblicas&sigla=ADP3007&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:5,6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP3007&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">35195</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP3008&seccion=1&nrc=35195" title="ADP3008 Procesos de Políticas Públicas Comparados"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP3008</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Procesos de Políticas Públicas Comparados</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Pellegrino+Ana#resultados" title="Ver todos los cursos de Pellegrino Ana">Pellegrino Ana</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">28</td>
+<td style="font-size:13px;text-align:center;">28</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35195&termcode=2027-1&cantidad_dis=28&cantidad_min=28&cantidad_ocu=0&nombre=Procesos+de+Pol%C3%ADticas+P%C3%BAblicas+Comparados&sigla=ADP3008&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP3008&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">35197</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP3009&seccion=1&nrc=35197" title="ADP3009 Taller de Innovación en Servicios Públicos"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP3009</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Taller de Innovación en Servicios Públicos</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Rojas+Orlando#resultados" title="Ver todos los cursos de Rojas Orlando">Rojas Orlando</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">25</td>
+<td style="font-size:13px;text-align:center;">25</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35197&termcode=2027-1&cantidad_dis=25&cantidad_min=25&cantidad_ocu=0&nombre=Taller+de+Innovaci%C3%B3n+en+Servicios+P%C3%BAblicos&sigla=ADP3009&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:5,6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP3009&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">35194</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP3010&seccion=1&nrc=35194" title="ADP3010 Gestión de Compras Públicas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP3010</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Gestión de Compras Públicas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Alvear+Nicol%C3%A1s#resultados" title="Ver todos los cursos de Alvear Nicolás">Alvear Nicolás</a>, <br /><a href="?cxml_semestre=2027-1&amp;cxml_profesor=%C3%91%C3%BA%C3%B1ez+Carla#resultados" title="Ver todos los cursos de Ñúñez Carla">Ñúñez Carla</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35194&termcode=2027-1&cantidad_dis=30&cantidad_min=30&cantidad_ocu=0&nombre=Gesti%C3%B3n+de+Compras+P%C3%BAblicas&sigla=ADP3010&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:2,3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP3010&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">33755</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP301E&seccion=1&nrc=33755" title="ADP301E Habilidades Directivas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP301E</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Habilidades Directivas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Gana+Pamela#resultados" title="Ver todos los cursos de Gana Pamela">Gana Pamela</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">65</td>
+<td style="font-size:13px;text-align:center;">65</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33755&termcode=2027-1&cantidad_dis=65&cantidad_min=65&cantidad_ocu=0&nombre=Habilidades+Directivas&sigla=ADP301E&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:1,2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:3
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP301E&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33763</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP301G&seccion=1&nrc=33763" title="ADP301G Ética y Políticas Públicas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP301G</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Ética y Políticas Públicas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=De+la+Fuente+Gloria#resultados" title="Ver todos los cursos de De la Fuente Gloria">De la Fuente Gloria</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">64</td>
+<td style="font-size:13px;text-align:center;">64</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33763&termcode=2027-1&cantidad_dis=64&cantidad_min=64&cantidad_ocu=0&nombre=%C3%89tica+y+Pol%C3%ADticas+P%C3%BAblicas&sigla=ADP301G&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+L:5
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP301G&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">33761</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP302G&seccion=1&nrc=33761" title="ADP302G Probidad y Transparencia"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP302G</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Probidad y Transparencia</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=De+la+Fuente+Gloria#resultados" title="Ver todos los cursos de De la Fuente Gloria">De la Fuente Gloria</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">64</td>
+<td style="font-size:13px;text-align:center;">64</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33761&termcode=2027-1&cantidad_dis=64&cantidad_min=64&cantidad_ocu=0&nombre=Probidad+y+Transparencia&sigla=ADP302G&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+L:5
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP302G&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33754</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP303G&seccion=1&nrc=33754" title="ADP303G Auditoría Gubernamental"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP303G</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Auditoría Gubernamental</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Por+Fijar#resultados" title="Ver todos los cursos de Por Fijar">Por Fijar</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">66</td>
+<td style="font-size:13px;text-align:center;">66</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33754&termcode=2027-1&cantidad_dis=66&cantidad_min=66&cantidad_ocu=0&nombre=Auditor%C3%ADa+Gubernamental&sigla=ADP303G&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:1
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:4
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP303G&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">35433</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=ADP306G&seccion=1&nrc=35433" title="ADP306G Práctica Profesional"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> ADP306G</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">SI</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Práctica Profesional</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Pliscoff+Cristian#resultados" title="Ver todos los cursos de Pliscoff Cristian">Pliscoff Cristian</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">35</td>
+<td style="font-size:13px;text-align:center;">4</td>
+<td style="font-size:13px;text-align:center;">4</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35433&termcode=2027-1&cantidad_dis=4&cantidad_min=4&cantidad_ocu=0&nombre=Pr%C3%A1ctica+Profesional&sigla=ADP306G&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-M-W-J:1,2,3,4,5,6
+</td>
+<td style="padding-right:5px">
+PRA
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:1,2,3,4
+</td>
+<td style="padding-right:5px">
+PRA
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:5
+</td>
+<td style="padding-right:5px">
+TAL
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=ADP306G&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">19960</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB1001&seccion=1&nrc=19960" title="GOB1001 Introducción a las Políticas Públicas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB1001</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Introducción a las Políticas Públicas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Beyer+Harald#resultados" title="Ver todos los cursos de Beyer Harald">Beyer Harald</a>, <br /><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Tello+Cristobal#resultados" title="Ver todos los cursos de Tello Cristobal">Tello Cristobal</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=19960&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Introducci%C3%B3n+a+las+Pol%C3%ADticas+P%C3%BAblicas&sigla=GOB1001&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:3
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB1001&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">34920</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB1001&seccion=2&nrc=34920" title="GOB1001 Introducción a las Políticas Públicas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB1001</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Introducción a las Políticas Públicas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Rufs+Catalina#resultados" title="Ver todos los cursos de Rufs Catalina">Rufs Catalina</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">80</td>
+<td style="font-size:13px;text-align:center;">80</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=34920&termcode=2027-1&cantidad_dis=80&cantidad_min=80&cantidad_ocu=0&nombre=Introducci%C3%B3n+a+las+Pol%C3%ADticas+P%C3%BAblicas&sigla=GOB1001&seccion=2');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L:2
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB1001&seccion=2', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">28434</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB1003&seccion=1&nrc=28434" title="GOB1003 Economía para las Políticas Públicas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB1003</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Economía para las Políticas Públicas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Razmilic+Nadja#resultados" title="Ver todos los cursos de Razmilic Nadja">Razmilic Nadja</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">68</td>
+<td style="font-size:13px;text-align:center;">68</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28434&termcode=2027-1&cantidad_dis=68&cantidad_min=68&cantidad_ocu=0&nombre=Econom%C3%ADa+para+las+Pol%C3%ADticas+P%C3%BAblicas&sigla=GOB1003&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:5
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB1003&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">30370</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB1500&seccion=1&nrc=30370" title="GOB1500 Uc Propone: Investigación Aplicada en Ciencias Sociales"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB1500</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ciencias Sociales
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Uc Propone: Investigación Aplicada en Ciencias Sociales</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Gerber+Monica#resultados" title="Ver todos los cursos de Gerber Monica">Gerber Monica</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">15</td>
+<td style="font-size:13px;text-align:center;">15</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=30370&termcode=2027-1&cantidad_dis=15&cantidad_min=15&cantidad_ocu=0&nombre=Uc+Propone%3A+Investigaci%C3%B3n+Aplicada+en+Ciencias+Sociales&sigla=GOB1500&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:5
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB1500&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">31515</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB2016&seccion=1&nrc=31515" title="GOB2016 Derechos de Ciudadanía y Democracia en América Latina Contemporánea"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB2016</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ciencias Sociales
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Derechos de Ciudadanía y Democracia en América Latina Contemporánea</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Luna+Juan#resultados" title="Ver todos los cursos de Luna Juan">Luna Juan</a>, <br /><a href="?cxml_semestre=2027-1&amp;cxml_profesor=De+la+Fuente+Gloria#resultados" title="Ver todos los cursos de De la Fuente Gloria">De la Fuente Gloria</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">73</td>
+<td style="font-size:13px;text-align:center;">73</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=31515&termcode=2027-1&cantidad_dis=73&cantidad_min=73&cantidad_ocu=0&nombre=Derechos+de+Ciudadan%C3%ADa+y+Democracia+en+Am%C3%A9rica+Latina+Contempor%C3%A1nea&sigla=GOB2016&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:5,6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:4
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB2016&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">30101</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB2019&seccion=1&nrc=30101" title="GOB2019 Principios de Política Pública"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB2019</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ciencias Sociales
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Principios de Política Pública</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Repetto+Andrea#resultados" title="Ver todos los cursos de Repetto Andrea">Repetto Andrea</a>, <br /><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Rufs+Catalina#resultados" title="Ver todos los cursos de Rufs Catalina">Rufs Catalina</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">68</td>
+<td style="font-size:13px;text-align:center;">68</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=30101&termcode=2027-1&cantidad_dis=68&cantidad_min=68&cantidad_ocu=0&nombre=Principios+de+Pol%C3%ADtica+P%C3%BAblica&sigla=GOB2019&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:6
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB2019&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">31501</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB2024&seccion=1&nrc=31501" title="GOB2024 Inocentes Tras las Rejas: Condenas y Persecuciones Penales Erróneas en Chile"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB2024</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ciencias Sociales
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Inocentes Tras las Rejas: Condenas y Persecuciones Penales Erróneas en Chile</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Duce+Mauricio#resultados" title="Ver todos los cursos de Duce Mauricio">Duce Mauricio</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">52</td>
+<td style="font-size:13px;text-align:center;">52</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=31501&termcode=2027-1&cantidad_dis=52&cantidad_min=52&cantidad_ocu=0&nombre=Inocentes+Tras+las+Rejas%3A+Condenas+y+Persecuciones+Penales+Err%C3%B3neas+en+Chile&sigla=GOB2024&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L:5,6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:6
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB2024&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">31503</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB2025&seccion=1&nrc=31503" title="GOB2025 Desastres y Gestión de Riesgos"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB2025</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ecolog Integra y Sustentabilid
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Desastres y Gestión de Riesgos</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Gil+Magdalena#resultados" title="Ver todos los cursos de Gil Magdalena">Gil Magdalena</a>, <br /><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Campos+Katherine#resultados" title="Ver todos los cursos de Campos Katherine">Campos Katherine</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">91</td>
+<td style="font-size:13px;text-align:center;">91</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=31503&termcode=2027-1&cantidad_dis=91&cantidad_min=91&cantidad_ocu=0&nombre=Desastres+y+Gesti%C3%B3n+de+Riesgos&sigla=GOB2025&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:3
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB2025&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">35495</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB2026&seccion=1&nrc=35495" title="GOB2026 Clones Estadísticos: Pensamiento Crítico Desde la Ciencia Datos y Políticas Públicas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB2026</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Pensamiento Matematico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Clones Estadísticos: Pensamiento Crítico Desde la Ciencia Datos y Políticas Públicas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Eyzaguirre+Raimundo#resultados" title="Ver todos los cursos de Eyzaguirre Raimundo">Eyzaguirre Raimundo</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">83</td>
+<td style="font-size:13px;text-align:center;">83</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35495&termcode=2027-1&cantidad_dis=83&cantidad_min=83&cantidad_ocu=0&nombre=Clones+Estad%C3%ADsticos%3A+Pensamiento+Cr%C3%ADtico+Desde+la+Ciencia+Datos+y+Pol%C3%ADticas+P%C3%BAblicas&sigla=GOB2026&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:4
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB2026&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">21267</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB3004&seccion=1&nrc=21267" title="GOB3004 Política de las Políticas Públicas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB3004</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Política de las Políticas Públicas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Diaz+Diego#resultados" title="Ver todos los cursos de Diaz Diego">Diaz Diego</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">40</td>
+<td style="font-size:13px;text-align:center;">40</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=21267&termcode=2027-1&cantidad_dis=40&cantidad_min=40&cantidad_ocu=0&nombre=Pol%C3%ADtica+de+las+Pol%C3%ADticas+P%C3%BAblicas&sigla=GOB3004&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W-V:4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB3004&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">21323</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB3008&seccion=1&nrc=21323" title="GOB3008 Seminario de Políticas Públicas I"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB3008</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Seminario de Políticas Públicas I</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Irarrazaval+Ignacio#resultados" title="Ver todos los cursos de Irarrazaval Ignacio">Irarrazaval Ignacio</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">40</td>
+<td style="font-size:13px;text-align:center;">40</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=21323&termcode=2027-1&cantidad_dis=40&cantidad_min=40&cantidad_ocu=0&nombre=Seminario+de+Pol%C3%ADticas+P%C3%BAblicas+I&sigla=GOB3008&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W-V:5
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB3008&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">27175</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB3009&seccion=1&nrc=27175" title="GOB3009 Seminario de Políticas Públicas II"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB3009</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Seminario de Políticas Públicas II</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Cox+Maria#resultados" title="Ver todos los cursos de Cox Maria">Cox Maria</a>, <br /><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Luna+Juan#resultados" title="Ver todos los cursos de Luna Juan">Luna Juan</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">35</td>
+<td style="font-size:13px;text-align:center;">35</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=27175&termcode=2027-1&cantidad_dis=35&cantidad_min=35&cantidad_ocu=0&nombre=Seminario+de+Pol%C3%ADticas+P%C3%BAblicas+II&sigla=GOB3009&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB3009&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">30212</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB3031&seccion=1&nrc=30212" title="GOB3031 Tópicos en Políticas Públicas de Educación"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB3031</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Tópicos en Políticas Públicas de Educación</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Claro+Susana#resultados" title="Ver todos los cursos de Claro Susana">Claro Susana</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">33</td>
+<td style="font-size:13px;text-align:center;">33</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=30212&termcode=2027-1&cantidad_dis=33&cantidad_min=33&cantidad_ocu=0&nombre=T%C3%B3picos+en+Pol%C3%ADticas+P%C3%BAblicas+de+Educaci%C3%B3n&sigla=GOB3031&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:4,5
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB3031&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">27218</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB3032&seccion=1&nrc=27218" title="GOB3032 Análisis de Datos I"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB3032</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Análisis de Datos I</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Carranza+Rafael#resultados" title="Ver todos los cursos de Carranza Rafael">Carranza Rafael</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">40</td>
+<td style="font-size:13px;text-align:center;">40</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=27218&termcode=2027-1&cantidad_dis=40&cantidad_min=40&cantidad_ocu=0&nombre=An%C3%A1lisis+de+Datos+I&sigla=GOB3032&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W-V:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:7
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB3032&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">35507</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB3033&seccion=1&nrc=35507" title="GOB3033 Análisis de Datos II"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB3033</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Análisis de Datos II</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Por+Fijar#resultados" title="Ver todos los cursos de Por Fijar">Por Fijar</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35507&termcode=2027-1&cantidad_dis=20&cantidad_min=20&cantidad_ocu=0&nombre=An%C3%A1lisis+de+Datos+II&sigla=GOB3033&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W-V:1
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB3033&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">27213</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB3034&seccion=1&nrc=27213" title="GOB3034 Economía I"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB3034</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Economía I</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Hojman+Andres#resultados" title="Ver todos los cursos de Hojman Andres">Hojman Andres</a>, <br /><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Pal+Juan#resultados" title="Ver todos los cursos de Pal Juan">Pal Juan</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">40</td>
+<td style="font-size:13px;text-align:center;">40</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=27213&termcode=2027-1&cantidad_dis=40&cantidad_min=40&cantidad_ocu=0&nombre=Econom%C3%ADa+I&sigla=GOB3034&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W-V:1
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:7
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB3034&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">27217</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB3037&seccion=1&nrc=27217" title="GOB3037 Fundamentos de las Políticas Públicas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB3037</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Fundamentos de las Políticas Públicas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Por+Fijar#resultados" title="Ver todos los cursos de Por Fijar">Por Fijar</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=27217&termcode=2027-1&cantidad_dis=20&cantidad_min=20&cantidad_ocu=0&nombre=Fundamentos+de+las+Pol%C3%ADticas+P%C3%BAblicas&sigla=GOB3037&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:4,5
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:7
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB3037&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">27216</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB3038&seccion=1&nrc=27216" title="GOB3038 Debates Eticos en Políticas Públicas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB3038</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Debates Eticos en Políticas Públicas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Wiegand+Augusto#resultados" title="Ver todos los cursos de Wiegand Augusto">Wiegand Augusto</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">40</td>
+<td style="font-size:13px;text-align:center;">40</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=27216&termcode=2027-1&cantidad_dis=40&cantidad_min=40&cantidad_ocu=0&nombre=Debates+Eticos+en+Pol%C3%ADticas+P%C3%BAblicas&sigla=GOB3038&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W-V:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB3038&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">27215</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB3039&seccion=1&nrc=27215" title="GOB3039 Legislación y Regulación"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB3039</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Legislación y Regulación</td>
+<td style="font-size:13px;text-align:left;">(Sin Profesores)</td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">40</td>
+<td style="font-size:13px;text-align:center;">40</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=27215&termcode=2027-1&cantidad_dis=40&cantidad_min=40&cantidad_ocu=0&nombre=Legislaci%C3%B3n+y+Regulaci%C3%B3n&sigla=GOB3039&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W-V:6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB3039&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">33680</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB3042&seccion=1&nrc=33680" title="GOB3042 Gestión de Controversias"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB3042</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Gestión de Controversias</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Tironi+Eugenio#resultados" title="Ver todos los cursos de Tironi Eugenio">Tironi Eugenio</a>, <br /><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Caroca+Felipe#resultados" title="Ver todos los cursos de Caroca Felipe">Caroca Felipe</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">33</td>
+<td style="font-size:13px;text-align:center;">33</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33680&termcode=2027-1&cantidad_dis=33&cantidad_min=33&cantidad_ocu=0&nombre=Gesti%C3%B3n+de+Controversias&sigla=GOB3042&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:2,3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB3042&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33683</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB3045&seccion=1&nrc=33683" title="GOB3045 Tópicos en Política Ambiental"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB3045</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Tópicos en Política Ambiental</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Frey+Maximiliano#resultados" title="Ver todos los cursos de Frey Maximiliano">Frey Maximiliano</a>, <br /><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Gonzalez+Guillermo#resultados" title="Ver todos los cursos de Gonzalez Guillermo">Gonzalez Guillermo</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">33</td>
+<td style="font-size:13px;text-align:center;">33</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33683&termcode=2027-1&cantidad_dis=33&cantidad_min=33&cantidad_ocu=0&nombre=T%C3%B3picos+en+Pol%C3%ADtica+Ambiental&sigla=GOB3045&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:1
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB3045&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">31634</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB3047&seccion=1&nrc=31634" title="GOB3047 Diseño de Proyectos Sociales"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB3047</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Diseño de Proyectos Sociales</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Pina+Maria#resultados" title="Ver todos los cursos de Pina Maria">Pina Maria</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">33</td>
+<td style="font-size:13px;text-align:center;">33</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=31634&termcode=2027-1&cantidad_dis=33&cantidad_min=33&cantidad_ocu=0&nombre=Dise%C3%B1o+de+Proyectos+Sociales&sigla=GOB3047&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:2,3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB3047&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33536</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB3049&seccion=1&nrc=33536" title="GOB3049 Policía, Políticas Públicas y Sociedad: Una Visión Introductoria"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB3049</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Policía, Políticas Públicas y Sociedad: Una Visión Introductoria</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Duce+Mauricio#resultados" title="Ver todos los cursos de Duce Mauricio">Duce Mauricio</a>, <br /><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Gerber+Monica#resultados" title="Ver todos los cursos de Gerber Monica">Gerber Monica</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">33</td>
+<td style="font-size:13px;text-align:center;">33</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33536&termcode=2027-1&cantidad_dis=33&cantidad_min=33&cantidad_ocu=0&nombre=Polic%C3%ADa%2C+Pol%C3%ADticas+P%C3%BAblicas+y+Sociedad%3A+Una+Visi%C3%B3n+Introductoria&sigla=GOB3049&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W-V:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB3049&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">23025</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB3100&seccion=1&nrc=23025" title="GOB3100 Proyecto de Grado"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB3100</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Proyecto de Grado</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Gil+Magdalena#resultados" title="Ver todos los cursos de Gil Magdalena">Gil Magdalena</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=23025&termcode=2027-1&cantidad_dis=5&cantidad_min=5&cantidad_ocu=0&nombre=Proyecto+de+Grado&sigla=GOB3100&seccion=1');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:1
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB3100&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33532</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB3100&seccion=3&nrc=33532" title="GOB3100 Proyecto de Grado"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB3100</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">3</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Proyecto de Grado</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Hojman+Andres#resultados" title="Ver todos los cursos de Hojman Andres">Hojman Andres</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;">4</td>
+<td style="font-size:13px;text-align:center;">4</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33532&termcode=2027-1&cantidad_dis=4&cantidad_min=4&cantidad_ocu=0&nombre=Proyecto+de+Grado&sigla=GOB3100&seccion=3');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:1
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB3100&seccion=3', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">33533</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=GOB3100&seccion=5&nrc=33533" title="GOB3100 Proyecto de Grado"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> GOB3100</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Proyecto de Grado</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Droppelmann+Catalina#resultados" title="Ver todos los cursos de Droppelmann Catalina">Droppelmann Catalina</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;">3</td>
+<td style="font-size:13px;text-align:center;">3</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33533&termcode=2027-1&cantidad_dis=3&cantidad_min=3&cantidad_ocu=0&nombre=Proyecto+de+Grado&sigla=GOB3100&seccion=5');" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:1
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=GOB3100&seccion=5', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-9cdf0cb793f058616883127f-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+</table>
+
+	</div>
+	
+								<div style="border:1px solid #BAC0E4; border-bottom:0px; border-top:0px; background:#F1F8FD;padding-bottom:20px;text-align:center"></div>
+								<div id="footer">
+									&copy; 2026 <a href="http://www.uc.cl" target="_blank" class="blanco">Pontificia Universidad Católica de Chile</a>,
+									<a href="http://www.uc.cl/informatica" target="_blank" class="blanco">Dirección de Informática UC</a> y
+									<a href="http://www.felipebrahm.com?buscacursos" target="_blank" class="blanco">Felipe Brahm</a>.
+									<div style="margin-top:2px">
+										Nuestro agradecimiento a los alumnos <a href="http://www.felipebrahm.com?buscacursos" class="blanco">Felipe Brahm</a> y Sergio Campamá por su aporte a la Universidad a través de la creación de este sistema.
+									</div>
+								</div>
+							</div> <!-- fin centro -->
+						</div> <!-- fin align center -->
+				</div> <!-- fin wrapper -->
+			</td>
+		</tr>
+	</table>
+		<!--LPC 02/10/2015 Javascript para el manejo de popup de vacantes de reservas-->
+		<script type="9cdf0cb793f058616883127f-text/javascript" src="js/popup.js"></script>
+		<script type="9cdf0cb793f058616883127f-text/javascript" src="https://www.google.com/recaptcha/api/js/recaptcha_ajax.js"></script>
+		
+		<!-- inicio Google Analytics  -->
+<script type="9cdf0cb793f058616883127f-text/javascript">
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-18838542-3']);
+_gaq.push(['_trackPageview']);
+
+(function() {
+    var ga = document.createElement('script');
+    ga.type = 'text/javascript';
+    ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') +
+    '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(ga, s);
+})();
+</script>
+<!-- fin Google Analytics -->
+
+
+<!-- Google Tag Manager -->
+<script type="9cdf0cb793f058616883127f-text/javascript">
+(function(w, d, s, l, i) {
+    w[l] = w[l] || [];
+    w[l].push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js'
+    });
+    var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l != 'dataLayer' ? '&l=' + l : '';
+    j.async = true;
+    j.src =
+        'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+    f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-M85N5WD');
+</script>
+<!-- End Google Tag Manager -->
+
+
+		<script type="9cdf0cb793f058616883127f-text/javascript">
+			//información de curso
+			$('td.tooltipInfoCurso').cluetip({
+				cluetipClass: 'jtip',
+				arrows: true,
+				dropShadow: false,
+				hoverIntent: true,
+				sticky: true,
+				mouseOutClose: true,
+				closePosition: 'title',
+				closeText: '<img src="fotos/cluetip/cross.png" alt="close" />',
+				positionBy: 'fixed',
+				leftOffset: 2,
+				//topOffset: 8,
+				topOffset: -65,
+				width: 839
+			});
+
+					</script>
+<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="9cdf0cb793f058616883127f-|49" defer></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"d8a8af7fbf3844798c43014b87b7f2d6","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

@@ -100,14 +100,16 @@ export function conflictingCredits(rows: ImportRow[]): string | null {
 }
 
 export function schoolLevel(value: string): Level | undefined {
-  const found = normalizeLabel(value).match(/^(iv|iii|ii|i|[1-7])(?:[°ºo]|\s|$)/);
+  const label = normalizeLabel(value);
+  const found = label.match(/^(iv|iii|ii|i|[1-7])(?:[°ºo]|\s|$)/);
   if (!found) return undefined;
   if (/^\d$/.test(found[1])) {
     const grade = Number(found[1]);
-    return grade <= 4 ? nemLevels[grade - 1] : levels[grade - 5];
+    if (grade <= 4) return /\bbasic[oa]\b/.test(label) ? undefined : nemLevels[grade - 1];
+    return /\bmedi[oa]\b/.test(label) ? undefined : levels[grade - 5];
   }
   const position = ['i', 'ii', 'iii', 'iv'].indexOf(found[1]);
-  return nemLevels[position];
+  return /\bbasic[oa]\b/.test(label) ? undefined : nemLevels[position];
 }
 
 export function schoolPeriod(value: string): Period | undefined {

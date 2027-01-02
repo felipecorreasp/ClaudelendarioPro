@@ -1,0 +1,3043 @@
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Buscador de Cursos UC - Organiza tu Horario</title>
+    <link rel="stylesheet" href="css/estilo.css" type="text/css" />
+    <script type="a4359f7150844d79a0b02176-text/javascript" src="js/jquery-1.4.2.min.js"></script>
+    <script type="a4359f7150844d79a0b02176-text/javascript" src="js/jquery-1.6.min.js"></script>
+    <link rel="stylesheet" href="css/jquery.cluetip.css" type="text/css" />
+    <link rel="stylesheet" href="js/colorbox/colorbox.css" type="text/css" />
+    <script type="a4359f7150844d79a0b02176-text/javascript" src="js/common.js"></script>
+    <script type="a4359f7150844d79a0b02176-text/javascript" src="js/colorbox/jquery.colorbox-min.js"></script>
+    <script type="a4359f7150844d79a0b02176-text/javascript" src="js/jquery.form.js"></script>
+    <script type="a4359f7150844d79a0b02176-text/javascript" src="quicksearch/quicksearch.js"></script>
+    <script type="a4359f7150844d79a0b02176-text/javascript" src="js/jquery.hoverIntent.min.js"></script>
+    <script type="a4359f7150844d79a0b02176-text/javascript" src="js/jquery.cluetip.min.js"></script>
+    <!--LPC 02/10/2015 Javascript para el manejo de popup de vacantes de reservas-->
+    <link rel="stylesheet" href="css/popup.css" type="text/css" />
+    <link rel="icon" type="image/png" href="fotos/favicon.png" />
+    <meta name="author" content="Felipe Brahm - http://www.felipebrahm.com - http://www.soufrag.cl" />
+    <meta name="copyright" content="(C)2008-2010 Felipe Brahm" />
+    <meta name="robots" content="follow,index" />
+    <meta name="description"
+        content="Sistema de Búsqueda de Cursos y Organizador de Horario UC: Encuentra los datos de los cursos y ramos de la Pontificia Universidad Católica de Chile. Organiza y planifica tu horario." />
+    <meta name="keywords"
+        content="buscador, uc, puc, buscador de cursos, horario, organiza tu horario, organizador horario, buscador de ramos, pontificia universidad católica de chile, cursos, ramos, planificador, planifica, planificador uc" />
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M85N5WD" height="0" width="0"
+            style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+	
+    <a name="top"></a>
+    <table width="100%" cellpadding="0" cellspacing="0" style="height:100%">
+        <tr>
+            <td valign="top">
+                <div id="wrapper">
+                    <div align="center">
+                        <div class="centro"><div style="max-width: 1080px;margin: 0 auto; float: none;">
+	<div id="overlay" class="web_dialog_overlay"></div>
+	<div id="dialog" class="web_dialog">
+		<a class="modalCloseImg simplemodal-close" title="Close" id="btnClose"></a>
+		<div id="div1" style="max-width: 1080px;"></div>
+	</div>
+</div>
+<div style="border:1px solid #BAC0E4; border-bottom:0px; background:#F1F8FD; padding-bottom:15px;">
+	<div style="width: 1165px; margin: 0 auto;">
+		<div style="padding-left:20px;padding-top:20px;margin-bottom:24px;">
+			<div style="float:left;margin-left:5px">
+				<img src="fotos/UCcolor.png" width="172" height="100" longdesc="UC" alt="UC" />
+			</div>
+			<div id="TituloSistemaDeBusqueda" style="float:right;margin-right:22px;margin-top:22px">
+				<img src="fotos/TituloSistemaDeBusqueda.png" width="350" height="67" longdesc="Sistema de Búsqueda de Cursos UC" alt="Sistema de Búsqueda de Cursos UC" />
+			</div>
+			<div style="clear:both"></div>
+			</br>
+			<!-- inicio DIV IZQUIERDA -->
+			<div style="float:left;padding-left:20px;">
+				<div style="border:1px solid #BAC0E4; background:#E7EAF6; width:500px; height:min-content; margin-bottom: 20px;">
+					<div style="background:#CCD1E5; text-align:left; margin: 2px">
+						<div style="font-weight:bold;font-size:12px; padding: 1px; margin-right:3px; padding-top:2px;padding-left:5px">
+							<img src="fotos/flechaIzquierda.jpg" alt="Búsqueda de Cursos" width="10" height="10" longdesc="Búsqueda de Cursos" style="margin-right:2px" />Búsqueda de Cursos
+						</div>
+					</div>
+					<div id="divFormularioBusqueda">
+						<!-- inicio FORMULARIO DE BÚSQUEDA -->
+<div style="text-align:center; margin-top:0px; margin-bottom:15px;">
+	<form name="cxml_buscador_form" action="#resultados" method="get">
+	<script type="a4359f7150844d79a0b02176-text/javascript" src="js/VacReserva.js"></script>
+		<table cellpadding="2" cellspacing="2" border="0" align="center" style="text-align:left;">
+			<tr>
+				<td style="font-weight:bold; width:115px">Semestre:</td>
+				<td>
+				<select name="cxml_semestre" onchange="if (!window.__cfRLUnblockHandlers) return false; javascript:location.href='?cxml_semestre='+this.options[this.selectedIndex].value" data-cf-modified-a4359f7150844d79a0b02176-="">
+<option value="2027-1"  selected="selected">2027 Primer Semestre</option>
+<option value="2026-3" >2026 TAV</option>
+<option value="2026-2" >2026 Segundo Semestre</option>
+<option value="2026-1" >2026 Primer Semestre</option>
+</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Sigla:</td>
+				<td>
+					<input type="text" name="cxml_sigla" class="buscadorSimpleInput" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">NRC:</td>
+				<td>
+					<input type="text" name="cxml_nrc" class="buscadorSimpleInput" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Nombre Curso:</td>
+				<td>
+					<input type="text" name="cxml_nombre" class="buscadorSimpleInput" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Categoría:</td>
+				<td>
+				<select name="cxml_categoria">
+<option value="TODOS" selected="selected">-- Todos --</option>
+<option value="AS" >Aprendizaje Servicio</option>
+</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Área de Formación General:</td>
+				<td>
+					<select name="cxml_area_fg">
+<option value="TODOS" selected="selected">-- Todos --</option>
+<option value="ARTS" >ARTS - Artes</option>
+<option value="CSOC" >CSOC - Ciencias Sociales</option>
+<option value="CTEC" >CTEC - Ciencia y Tecnologia</option>
+<option value="EISU" >EISU - Ecolog Integra y Sustentabilid</option>
+<option value="HUMS" >HUMS - Humanidades</option>
+<option value="PMAT" >PMAT - Pensamiento Matematico</option>
+<option value="SBIE" >SBIE - Salud y Bienestar</option>
+<option value="FFIL" >FFIL - Formacion Filosofica</option>
+<option value="FTEO" >FTEO - Formacion Teologica</option>
+</select>
+				</td>				
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Formato Curso:</td>
+				<td>
+					<select name="cxml_formato_cur">
+<option value="TODOS" selected="selected">-- Todos --</option>
+<option value="HIB" >HIB - Híbrido</option>
+<option value="OA" >OA - Online Asincrónico</option>
+<option value="OC" >OC - Online Combinado</option>
+<option value="OL" >OL - Remoto</option>
+<option value="OS" >OS - Online Sincrónico</option>
+<option value="PR" >PR - Presencial</option>
+<option value="PROA" >PROA - Presencial y Online Asincrónic</option>
+<option value="PROC" >PROC - Presencial y Online Combinado</option>
+<option value="PROS" >PROS - Presencial y Online Sincrónico</option>
+<option value="REPR" >REPR - Remoto con Act.Presencial</option>
+</select>
+				</td>				
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Profesor:</td>
+				<td>
+					<input type="text" name="cxml_profesor" class="buscadorSimpleInput" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Campus:</td>
+				<td>
+				<select name="cxml_campus">
+<option value="TODOS" selected="selected">-- Todos --</option>
+<option value="Campus Externo" >Campus Externo</option>
+<option value="Casa Central" >Casa Central</option>
+<option value="Lo Contador" >Lo Contador</option>
+<option value="Oriente" >Oriente</option>
+<option value="San Joaquín" >San Joaquín</option>
+<option value="Villarrica" >Villarrica</option>
+</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Escuela Curso:</td>
+				<td>
+				<select name="cxml_unidad_academica">
+<option value="TODOS" >-- Todas --</option>
+<option value="27" >--</option>
+<option value="68" >Acad Inter de Filosofía</option>
+<option value="0" selected="selected">Actividades Universitarias</option>
+<option value="11" >Agronomía y Sistemas Naturales</option>
+<option value="92" >Antropología</option>
+<option value="94" >Arquitectura</option>
+<option value="33" >Arte</option>
+<option value="2" >Astrofísica</option>
+<option value="7" >Bachillerato</option>
+<option value="55" >Bachillerato Inicia</option>
+<option value="52" >CARA</option>
+<option value="45" >Ciencia Política</option>
+<option value="12" >Ciencias Biológicas</option>
+<option value="9" >College</option>
+<option value="28" >Comunicaciones</option>
+<option value="1" >Construcción Civil</option>
+<option value="53" >Deportes</option>
+<option value="17" >Derecho</option>
+<option value="25" >Desarrollo Sustentable</option>
+<option value="59" >Diseño</option>
+<option value="5" >Economía y Administración</option>
+<option value="20" >Educación</option>
+<option value="16" >Escuela Ciencias de la Salud</option>
+<option value="13" >Escuela de Enfermería</option>
+<option value="19" >Escuela de Gobierno</option>
+<option value="40" >Escuela de Graduados</option>
+<option value="14" >Escuela de Medicina</option>
+<option value="15" >Escuela de Odontología</option>
+<option value="31" >Escuela de Salud Pública</option>
+<option value="95" >Estudios Urbanos</option>
+<option value="51" >Estética</option>
+<option value="67" >Filosofía</option>
+<option value="3" >Física</option>
+<option value="57" >Geografía</option>
+<option value="56" >Historia</option>
+<option value="23" >Ing Matemática y Computacional</option>
+<option value="4" >Ingeniería</option>
+<option value="18" >Ingeniería Biológica y Médica</option>
+<option value="26" >Instituto de Éticas Aplicadas</option>
+<option value="64" >Letras</option>
+<option value="6" >Matemáticas</option>
+<option value="24" >Medicina Veterinaria</option>
+<option value="96" >Movilidad e Intercambio</option>
+<option value="70" >Música</option>
+<option value="29" >Psicología</option>
+<option value="10" >Química</option>
+<option value="8" >Química y Farmacia</option>
+<option value="54" >Requisito Idioma</option>
+<option value="91" >Sociología</option>
+<option value="34" >Teatro</option>
+<option value="38" >Teología</option>
+<option value="30" >Trabajo Social</option>
+<option value="21" >Villarrica</option>
+</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:90px" valign="top">Horario:</td>
+				<td>
+					<input type="hidden" name="cxml_horario_tipo_busqueda" value="si_tenga" />
+					Al menos este horario de...
+					
+					<select name="cxml_horario_tipo_busqueda_actividad">
+<option value="TODOS" selected="selected">Todos</option>
+<option value="CLAS" >CLAS</option>
+<option value="LAB" >LAB</option>
+<option value="LIB" >LIB</option>
+<option value="TES" >TES</option>
+<option value="SUP" >SUP</option>
+<option value="TAL" >TAL</option>
+<option value="TER" >TER</option>
+<option value="AYU" >AYU</option>
+<option value="PRA" >PRA</option>
+</select>
+					<br /><br />
+					<table width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #CCD1E5; background:#FFF">
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">&nbsp;</td>
+<td style="text-align:center; border:1px solid #CCD1E5">L</td>
+<td style="text-align:center; border:1px solid #CCD1E5">M</td>
+<td style="text-align:center; border:1px solid #CCD1E5">W</td>
+<td style="text-align:center; border:1px solid #CCD1E5">J</td>
+<td style="text-align:center; border:1px solid #CCD1E5">V</td>
+<td style="text-align:center; border:1px solid #CCD1E5">S</td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">08:20</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L1" value="L1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M1" value="M1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W1" value="W1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J1" value="J1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V1" value="V1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S1" value="S1"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">09:40</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L2" value="L2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M2" value="M2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W2" value="W2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J2" value="J2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V2" value="V2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S2" value="S2"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">11:00</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L3" value="L3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M3" value="M3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W3" value="W3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J3" value="J3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V3" value="V3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S3" value="S3"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">12:20</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L4" value="L4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M4" value="M4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W4" value="W4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J4" value="J4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V4" value="V4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S4" value="S4"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5;">13:30</td><td colspan="9" style="background:#E7EAF6;text-align:center;border:1px solid #CCD1E5;letter-spacing:18px">&nbsp;ALMUERZO</td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">14:50</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L5" value="L5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M5" value="M5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W5" value="W5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J5" value="J5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V5" value="V5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S5" value="S5"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">16:10</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L6" value="L6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M6" value="M6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W6" value="W6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J6" value="J6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V6" value="V6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S6" value="S6"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">17:30</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L7" value="L7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M7" value="M7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W7" value="W7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J7" value="J7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V7" value="V7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S7" value="S7"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">18:50</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L8" value="L8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M8" value="M8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W8" value="W8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J8" value="J8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V8" value="V8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S8" value="S8"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">20:10</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L9" value="L9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M9" value="M9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W9" value="W9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J9" value="J9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V9" value="V9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S9" value="S9"  style="width:20px" /></td>
+</tr>
+</table>
+				</td>
+			</tr>
+			<tr>
+			<td style="font-weight:bold; width:115px">Reserva de Vacantes:</td>
+				<td>	
+					<div class="uc-form-check">
+						<input name="periodocheck" type="checkbox" value='' class="periodo" />
+						<label for="checkbox-1">Periodo Admisión</label>
+						<input name="escuelacheck"type="checkbox" value='' class="escuela" />
+						<label for="checkbox-2">Escuela Estudiante </label>
+						<input name="nivelcheck" type="checkbox" value='' class="nivel" />
+						<label for="checkbox-3">Nivel Programa</label>
+					</div>
+				</div>
+			</td>
+			</tr>
+			<tr class="periodoAdmision" style='display:none'>
+				<td  style="font-weight:bold; width:115px;">Periodo Admisión:</td>
+				<td>
+				<select class="periodoAdmision" name="cxml_periodo">
+<option class="periodoAdmision" value="TODOS" selected="selected">-- Todos --</option>
+<option class="periodoAdmision" value="201920" >201920</option>
+<option class="periodoAdmision" value="202020" >202020</option>
+<option class="periodoAdmision" value="202022" >202022</option>
+<option class="periodoAdmision" value="202120" >202120</option>
+<option class="periodoAdmision" value="202220" >202220</option>
+<option class="periodoAdmision" value="202320" >202320</option>
+<option class="periodoAdmision" value="202420" >202420</option>
+<option class="periodoAdmision" value="202422" >202422</option>
+<option class="periodoAdmision" value="202520" >202520</option>
+<option class="periodoAdmision" value="202522" >202522</option>
+<option class="periodoAdmision" value="202620" >202620</option>
+<option class="periodoAdmision" value="202622" >202622</option>
+<option class="periodoAdmision" value="202720" >202720</option>
+</select>
+				</td>				
+			</tr>
+			<tr class="escuelaEstudiante" style='display:none'>
+				<td style="font-weight:bold; width:115px">Escuela Estudiante:</td>
+				<td>
+				<select class="escuelaEstudiante" name="cxml_escuela">
+<option class="escuelaEstudiante" value="TODOS" selected="selected">-- Todos --</option>
+<option class="escuelaEstudiante" value="Actividades Universitarias" >Actividades Universitarias</option>
+<option class="escuelaEstudiante" value="Agronomía y Sistemas Naturales" >Agronomía y Sistemas Naturales</option>
+<option class="escuelaEstudiante" value="Alumnos Condicionales" >Alumnos Condicionales</option>
+<option class="escuelaEstudiante" value="Antropología" >Antropología</option>
+<option class="escuelaEstudiante" value="Arquitectura" >Arquitectura</option>
+<option class="escuelaEstudiante" value="Arte" >Arte</option>
+<option class="escuelaEstudiante" value="Astrofísica" >Astrofísica</option>
+<option class="escuelaEstudiante" value="Bachillerato" >Bachillerato</option>
+<option class="escuelaEstudiante" value="Bachillerato Inicia" >Bachillerato Inicia</option>
+<option class="escuelaEstudiante" value="Ciencia Política" >Ciencia Política</option>
+<option class="escuelaEstudiante" value="Ciencias Biológicas" >Ciencias Biológicas</option>
+<option class="escuelaEstudiante" value="Ciencias de la Computación" >Ciencias de la Computación</option>
+<option class="escuelaEstudiante" value="College" >College</option>
+<option class="escuelaEstudiante" value="Comunicaciones" >Comunicaciones</option>
+<option class="escuelaEstudiante" value="Construcción Civil" >Construcción Civil</option>
+<option class="escuelaEstudiante" value="Deportes" >Deportes</option>
+<option class="escuelaEstudiante" value="Derecho" >Derecho</option>
+<option class="escuelaEstudiante" value="Diseño" >Diseño</option>
+<option class="escuelaEstudiante" value="Economía y Administración" >Economía y Administración</option>
+<option class="escuelaEstudiante" value="Educación" >Educación</option>
+<option class="escuelaEstudiante" value="Escuela Ciencias de la Salud" >Escuela Ciencias de la Salud</option>
+<option class="escuelaEstudiante" value="Escuela de Enfermería" >Escuela de Enfermería</option>
+<option class="escuelaEstudiante" value="Escuela de Gobierno" >Escuela de Gobierno</option>
+<option class="escuelaEstudiante" value="Escuela de Graduados" >Escuela de Graduados</option>
+<option class="escuelaEstudiante" value="Escuela de Medicina" >Escuela de Medicina</option>
+<option class="escuelaEstudiante" value="Escuela de Odontología" >Escuela de Odontología</option>
+<option class="escuelaEstudiante" value="Estudios Urbanos" >Estudios Urbanos</option>
+<option class="escuelaEstudiante" value="Estudios de la Familia" >Estudios de la Familia</option>
+<option class="escuelaEstudiante" value="Estética" >Estética</option>
+<option class="escuelaEstudiante" value="Filosofía" >Filosofía</option>
+<option class="escuelaEstudiante" value="Física" >Física</option>
+<option class="escuelaEstudiante" value="Geografía" >Geografía</option>
+<option class="escuelaEstudiante" value="Historia" >Historia</option>
+<option class="escuelaEstudiante" value="Ing Matemática y Computacional" >Ing Matemática y Computacional</option>
+<option class="escuelaEstudiante" value="Ingeniería" >Ingeniería</option>
+<option class="escuelaEstudiante" value="Ingeniería Biológica y Médica" >Ingeniería Biológica y Médica</option>
+<option class="escuelaEstudiante" value="Instituto de Éticas Aplicadas" >Instituto de Éticas Aplicadas</option>
+<option class="escuelaEstudiante" value="Letras" >Letras</option>
+<option class="escuelaEstudiante" value="Matemáticas" >Matemáticas</option>
+<option class="escuelaEstudiante" value="Medicina Veterinaria" >Medicina Veterinaria</option>
+<option class="escuelaEstudiante" value="Movilidad e Intercambio" >Movilidad e Intercambio</option>
+<option class="escuelaEstudiante" value="Música" >Música</option>
+<option class="escuelaEstudiante" value="Psicología" >Psicología</option>
+<option class="escuelaEstudiante" value="Química" >Química</option>
+<option class="escuelaEstudiante" value="Química y Farmacia" >Química y Farmacia</option>
+<option class="escuelaEstudiante" value="Requisito Idioma" >Requisito Idioma</option>
+<option class="escuelaEstudiante" value="Sociología" >Sociología</option>
+<option class="escuelaEstudiante" value="Teatro" >Teatro</option>
+<option class="escuelaEstudiante" value="Teología" >Teología</option>
+<option class="escuelaEstudiante" value="Trabajo Social" >Trabajo Social</option>
+<option class="escuelaEstudiante" value="Villarrica" >Villarrica</option>
+</select>
+				</td>				
+			</tr>
+			<tr class="nivelPrograma" style='display:none'>
+				<td style="font-weight:bold; width:115px">Nivel Programa:</td>
+				<td>
+				<select class="nivelPrograma" name="cxml_nivel">
+<option class="nivelPrograma" value="TODOS" selected="selected">-- Todos --</option>
+<option class="nivelPrograma" value="Doctorado" >Doctorado</option>
+<option class="nivelPrograma" value="Magíster" >Magíster</option>
+<option class="nivelPrograma" value="Postítulo" >Postítulo</option>
+<option class="nivelPrograma" value="Pregrado" >Pregrado</option>
+<option class="nivelPrograma" value="Provisional" >Provisional</option>
+</select>
+				</td>				
+			</tr>
+		</table>
+		
+		<div style="margin-top:22px"></div>
+		<input type="submit" value="Buscar &nbsp;Cursos" class="boton" />
+		
+		<!-- Se comenta condición por petición obs toma 1 -->
+
+		<!-- php if(estaBuscando()) {  -->
+			&nbsp;&nbsp;
+			<input type="button" value="Limpiar &nbsp;Formulario" class="boton" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('formularioBusqueda.inc.php', 'divFormularioBusqueda');" data-cf-modified-a4359f7150844d79a0b02176-="" />
+		<!-- php }  -->
+
+	</form>
+</div>
+<!-- fin FORMULARIO DE BÚSQUEDA -->					</div>
+				</div>
+			</div> <!-- fin DIV IZQUIERDA -->
+			<!-- inicio DIV IZQUIERDA -->
+			<!-- DVC: Cambio posición de 20 a 30 px -->
+			<div style="float: right;padding-right:20px;">
+				<div style="border:1px solid #BAC0E4; background:#E7EAF6; width:580px; margin-bottom: 20px;">
+					<div style="background:#CCD1E5; text-align:left; margin: 2px">
+						<div style="font-weight:bold;font-size:12px; padding: 1px; margin-right:3px; padding-top:2px;padding-left:5px">
+							<img src="fotos/flechaIzquierda.jpg" alt="Horario" width="10" height="10" longdesc="Horario" style="margin-right:2px" />Mi Horario
+						</div>
+					</div>
+					<div id="divMiHorario">
+						
+<div style="padding:5px">
+
+	<script type="a4359f7150844d79a0b02176-text/javascript">
+
+		//esto es para que se desaparezca el DIV del quicksearch al perder el foco
+
+		$(document).ready(function() {
+
+			var quicksearchMouseOver = false;
+
+			$('#quicksearch_input').blur(function() {
+				if(!quicksearchMouseOver)
+					document.getElementById("quicksearch").style.visibility="hidden";
+			});
+
+			$("#quicksearch").mouseenter(function(){
+				quicksearchMouseOver = true;
+			}).mouseleave(function(){
+				quicksearchMouseOver = false;
+			});
+
+		});
+
+	</script>
+
+	<form onsubmit="if (!window.__cfRLUnblockHandlers) return false; javascript:return false;" data-cf-modified-a4359f7150844d79a0b02176-="">
+		<input type="text" id="quicksearch_input" size="30" onkeyup="if (!window.__cfRLUnblockHandlers) return false; showResult(this.value, event.keyCode||event.which)" autocomplete="off" value="Ingresa sigla o nombre para búsqueda rápida..." style="font-style:italic;color:#999;font-weight:normal" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:this.value='';this.style.color='#000';this.style.fontStyle='normal';this.style.fontWeight='bold';" data-cf-modified-a4359f7150844d79a0b02176-="" />
+		<div id="quicksearch"></div>
+	</form>
+
+</div>
+
+<div style="padding:5px"><table width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #CCD1E5; background:#FFF">
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">&nbsp;</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">L</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">M</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">W</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">J</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">V</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">S</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">08:20</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">09:40</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">11:00</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">12:20</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5;">13:30</td><td colspan="6" style="background:#E7EAF6;text-align:center;border:1px solid #CCD1E5;letter-spacing:30px">&nbsp;ALMUERZO</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">14:50</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">16:10</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">17:30</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">18:50</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">20:10</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+</table></div>
+
+<div style="padding-left:5px; padding-right:5px">
+
+	<!-- div style="float:left; font-weight:bold; padding-right:2px;">
+		Simbología:
+	</div -->
+
+	<table width="100%">
+
+		<tr>
+
+		
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioCAT">&nbsp;</div>
+				Cátedra			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioAYUD">&nbsp;</div>
+				Ayudantía			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioLAB">&nbsp;</div>
+				Laboratorio			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioTERR">&nbsp;</div>
+				Terreno			</td>
+
+			</tr><tr>
+
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioTALL">&nbsp;</div>
+				Taller			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioPRAC">&nbsp;</div>
+				Práctica			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioTES">&nbsp;</div>
+				Tesis			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioOTRO">&nbsp;</div>
+				Otro			</td>
+
+			
+		</tr>
+
+	</table>
+
+</div>
+
+
+<div style="padding:10px;">
+	
+		
+	<div style="background:#CCD1E5; text-align:left; margin-bottom:15px; margin-top:10px">
+		<div style="font-weight:bold; font-size:16px; padding: 1px; margin-left:3px; padding-top:2px;">
+			Programa tu horario de forma fácil y rápida
+		</div>
+	</div>
+
+	Realiza una búsqueda en el formulario de la izquierda para comenzar a programar tu horario.<br /><br />
+
+	Luego haz click en los íconos de la derecha para agregar cursos:<br /><br />
+
+	<img src="fotos/tutorial.png" height="145" width="380" alt="Tutorial" style="border:0px; margin-top:5px" />
+
+	
+</div>					</div>
+				</div>
+			</div> <!-- fin DIV IZQUIERDA -->
+		</div>
+	</div>
+	<div style="clear:both"></div>
+</div>
+
+
+	<a name="resultados"></a>
+	<div style="border:1px solid #BAC0E4; border-bottom:0px; background:#F1F8FD; padding:20px;">
+
+		<div style="font-size:16px; font-weight:bold; margin-bottom:10px;">
+			Resultados de la Búsqueda
+		</div>
+
+		<div style="font-size:12px; font-weight:bold; margin-top:20px; margin-bottom:20px">
+			<div style="margin-bottom:5px">
+				Ayuda:
+			</div>
+			<img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /> Para agregar un curso a tu horario haz click en este ícono.
+			<br />
+			<img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> Puedes poner el puntero del mouse sobre este ícono para leer la información detallada de cada curso.
+			<div style="margin-top:15px; padding:10px 14px; border: 2px solid #003366; background-color: #F0F4F8; color: #33475B; border-radius: 0px; font-weight: normal; line-height: 1.6; font-size: 13px; max-width: 750px;">
+        		<strong style="color: #7F8C8D; font-weight: bold;">Interárea:</strong> Cursos que tributan a las áreas de FG: Artes, Ciencias Sociales, Ciencia y Tecnología, Ecología Integral y Sustentabilidad, Humanidades, Pensamiento Matemático, Salud y Bienestar
+    		</div>
+		</div>
+
+		<table width="100%" cellpadding="3" cellspacing="1" border="0">
+<tr><td style="text-align:center; font-weight:bold; font-size:16px; color:#FFFFFF; background:#1730A6; padding:2px; margin:2px" colspan="18">Actividades Universitarias</td></tr>
+<tr style="background:#CCD1E5;">
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">NRC</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Sigla</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Permite Retiro</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">¿Se dicta en inglés?</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Sec.</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">¿Requiere Aprob. Especial?</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Área de FG</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Formato Curso</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Categoría</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Nombre</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Profesor</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Campus</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Créd.</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" colspan="3">Vacantes</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Horario</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Agregar al horario</td>
+</tr>
+<tr style="background:#CCD1E5;">
+<td style="font-weight:bold;font-size:11px;text-align:center;">Total</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;">Disponibles</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;">Reservadas</td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">31536</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=CDP001&seccion=1&nrc=31536" title="CDP001 Mi Proyecto Profesional: Autoconocimiento y Toma de Decisiones"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> CDP001</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Salud y Bienestar
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Mi Proyecto Profesional: Autoconocimiento y Toma de Decisiones</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Castillo+Karime#resultados" title="Ver todos los cursos de Castillo Karime">Castillo Karime</a>, <br /><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Godoy+Francisco#resultados" title="Ver todos los cursos de Godoy Francisco">Godoy Francisco</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">42</td>
+<td style="font-size:13px;text-align:center;">42</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=31536&termcode=2027-1&cantidad_dis=42&cantidad_min=42&cantidad_ocu=0&nombre=Mi+Proyecto+Profesional%3A+Autoconocimiento+y+Toma+de+Decisiones&sigla=CDP001&seccion=1');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:5,6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:7
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=CDP001&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">31538</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=CDP001&seccion=2&nrc=31538" title="CDP001 Mi Proyecto Profesional: Autoconocimiento y Toma de Decisiones"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> CDP001</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Salud y Bienestar
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Mi Proyecto Profesional: Autoconocimiento y Toma de Decisiones</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Castillo+Karime#resultados" title="Ver todos los cursos de Castillo Karime">Castillo Karime</a>, <br /><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Godoy+Francisco#resultados" title="Ver todos los cursos de Godoy Francisco">Godoy Francisco</a></td>
+<td style="font-size:13px;text-align:left;">Oriente</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">35</td>
+<td style="font-size:13px;text-align:center;">35</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=31538&termcode=2027-1&cantidad_dis=35&cantidad_min=35&cantidad_ocu=0&nombre=Mi+Proyecto+Profesional%3A+Autoconocimiento+y+Toma+de+Decisiones&sigla=CDP001&seccion=2');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:5,6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:7
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=CDP001&seccion=2', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33123</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=RCE1000&seccion=1&nrc=33123" title="RCE1000 De Atacama a Patagonia: Transformaciones Socioambientales en Terreno"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> RCE1000</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ecolog Integra y Sustentabilid
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">De Atacama a Patagonia: Transformaciones Socioambientales en Terreno</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Faugeron+Sylvain#resultados" title="Ver todos los cursos de Faugeron Sylvain">Faugeron Sylvain</a></td>
+<td style="font-size:13px;text-align:left;">Casa Central</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">25</td>
+<td style="font-size:13px;text-align:center;">25</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33123&termcode=2027-1&cantidad_dis=25&cantidad_min=25&cantidad_ocu=0&nombre=De+Atacama+a+Patagonia%3A+Transformaciones+Socioambientales+en+Terreno&sigla=RCE1000&seccion=1');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:2
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=RCE1000&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">33992</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=UC_0001&seccion=1&nrc=33992" title="UC_0001 Voces. Diálogo Ciudadano y Bien Común"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> UC_0001</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Inter&aacute;rea
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial y Online Asincrónic
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Voces. Diálogo Ciudadano y Bien Común</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Bernedo+Gilberto#resultados" title="Ver todos los cursos de Bernedo Gilberto">Bernedo Gilberto</a></td>
+<td style="font-size:13px;text-align:left;">Casa Central</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">120</td>
+<td style="font-size:13px;text-align:center;">120</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33992&termcode=2027-1&cantidad_dis=120&cantidad_min=120&cantidad_ocu=0&nombre=Voces.+Di%C3%A1logo+Ciudadano+y+Bien+Com%C3%BAn&sigla=UC_0001&seccion=1');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:5
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=UC_0001&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33993</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=UC_0001&seccion=2&nrc=33993" title="UC_0001 Voces. Diálogo Ciudadano y Bien Común"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> UC_0001</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Inter&aacute;rea
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial y Online Asincrónic
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Voces. Diálogo Ciudadano y Bien Común</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Miranda+Diego#resultados" title="Ver todos los cursos de Miranda Diego">Miranda Diego</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33993&termcode=2027-1&cantidad_dis=30&cantidad_min=30&cantidad_ocu=0&nombre=Voces.+Di%C3%A1logo+Ciudadano+y+Bien+Com%C3%BAn&sigla=UC_0001&seccion=2');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:5
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=UC_0001&seccion=2', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">33994</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=UC_0001&seccion=3&nrc=33994" title="UC_0001 Voces. Diálogo Ciudadano y Bien Común"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> UC_0001</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">3</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Inter&aacute;rea
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial y Online Asincrónic
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Voces. Diálogo Ciudadano y Bien Común</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Alvarado+Claudio#resultados" title="Ver todos los cursos de Alvarado Claudio">Alvarado Claudio</a></td>
+<td style="font-size:13px;text-align:left;">Oriente</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33994&termcode=2027-1&cantidad_dis=30&cantidad_min=30&cantidad_ocu=0&nombre=Voces.+Di%C3%A1logo+Ciudadano+y+Bien+Com%C3%BAn&sigla=UC_0001&seccion=3');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=UC_0001&seccion=3', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">35383</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=UC_0001&seccion=4&nrc=35383" title="UC_0001 Voces. Diálogo Ciudadano y Bien Común"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> UC_0001</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">4</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Inter&aacute;rea
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial y Online Asincrónic
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Voces. Diálogo Ciudadano y Bien Común</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Gimenez+Constanza#resultados" title="Ver todos los cursos de Gimenez Constanza">Gimenez Constanza</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">120</td>
+<td style="font-size:13px;text-align:center;">120</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35383&termcode=2027-1&cantidad_dis=120&cantidad_min=120&cantidad_ocu=0&nombre=Voces.+Di%C3%A1logo+Ciudadano+y+Bien+Com%C3%BAn&sigla=UC_0001&seccion=4');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=UC_0001&seccion=4', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">35384</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=UC_0001&seccion=5&nrc=35384" title="UC_0001 Voces. Diálogo Ciudadano y Bien Común"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> UC_0001</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Inter&aacute;rea
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial y Online Asincrónic
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Voces. Diálogo Ciudadano y Bien Común</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Katz+Eduardo#resultados" title="Ver todos los cursos de Katz Eduardo">Katz Eduardo</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">120</td>
+<td style="font-size:13px;text-align:center;">120</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35384&termcode=2027-1&cantidad_dis=120&cantidad_min=120&cantidad_ocu=0&nombre=Voces.+Di%C3%A1logo+Ciudadano+y+Bien+Com%C3%BAn&sigla=UC_0001&seccion=5');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:5
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=UC_0001&seccion=5', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">35385</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=UC_0001&seccion=6&nrc=35385" title="UC_0001 Voces. Diálogo Ciudadano y Bien Común"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> UC_0001</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">6</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Inter&aacute;rea
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial y Online Asincrónic
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Voces. Diálogo Ciudadano y Bien Común</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Valderrama+Pablo#resultados" title="Ver todos los cursos de Valderrama Pablo">Valderrama Pablo</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">120</td>
+<td style="font-size:13px;text-align:center;">120</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35385&termcode=2027-1&cantidad_dis=120&cantidad_min=120&cantidad_ocu=0&nombre=Voces.+Di%C3%A1logo+Ciudadano+y+Bien+Com%C3%BAn&sigla=UC_0001&seccion=6');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=UC_0001&seccion=6', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">35386</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=UC_0001&seccion=7&nrc=35386" title="UC_0001 Voces. Diálogo Ciudadano y Bien Común"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> UC_0001</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">7</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Inter&aacute;rea
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial y Online Asincrónic
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Voces. Diálogo Ciudadano y Bien Común</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Larroucau+Andrea#resultados" title="Ver todos los cursos de Larroucau Andrea">Larroucau Andrea</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">120</td>
+<td style="font-size:13px;text-align:center;">120</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35386&termcode=2027-1&cantidad_dis=120&cantidad_min=120&cantidad_ocu=0&nombre=Voces.+Di%C3%A1logo+Ciudadano+y+Bien+Com%C3%BAn&sigla=UC_0001&seccion=7');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L-W:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=UC_0001&seccion=7', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">35387</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=UC_0001&seccion=8&nrc=35387" title="UC_0001 Voces. Diálogo Ciudadano y Bien Común"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> UC_0001</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">8</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Inter&aacute;rea
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial y Online Asincrónic
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Voces. Diálogo Ciudadano y Bien Común</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Wiegand+Augusto#resultados" title="Ver todos los cursos de Wiegand Augusto">Wiegand Augusto</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">120</td>
+<td style="font-size:13px;text-align:center;">120</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35387&termcode=2027-1&cantidad_dis=120&cantidad_min=120&cantidad_ocu=0&nombre=Voces.+Di%C3%A1logo+Ciudadano+y+Bien+Com%C3%BAn&sigla=UC_0001&seccion=8');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:5
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=UC_0001&seccion=8', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">34098</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA0000&seccion=1&nrc=34098" title="VRA0000 Ruta Novata Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA0000</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Ruta Novata Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Munoz+Javiera#resultados" title="Ver todos los cursos de Munoz Javiera">Munoz Javiera</a>, <br /><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Cabezas+Mar%C3%ADa#resultados" title="Ver todos los cursos de Cabezas María">Cabezas María</a>, <br /><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Morgado+Carla#resultados" title="Ver todos los cursos de Morgado Carla">Morgado Carla</a>, <br /><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Rodr%C3%ADguez+Francisca#resultados" title="Ver todos los cursos de Rodríguez Francisca">Rodríguez Francisca</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">9999</td>
+<td style="font-size:13px;text-align:center;">9999</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=34098&termcode=2027-1&cantidad_dis=9999&cantidad_min=9999&cantidad_ocu=0&nombre=Ruta+Novata+Uc&sigla=VRA0000&seccion=1');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+LIB
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA0000&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">20303</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1220&seccion=1&nrc=20303" title="VRA1220 Taller de Habilidades para la Vida Universitaria I"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1220</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">SI</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Taller de Habilidades para la Vida Universitaria I</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Galleguillos+Catalina#resultados" title="Ver todos los cursos de Galleguillos Catalina">Galleguillos Catalina</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=20303&termcode=2027-1&cantidad_dis=30&cantidad_min=30&cantidad_ocu=0&nombre=Taller+de+Habilidades+para+la+Vida+Universitaria+I&sigla=VRA1220&seccion=1');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L:4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1220&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">20306</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1220&seccion=2&nrc=20306" title="VRA1220 Taller de Habilidades para la Vida Universitaria I"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1220</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;width:5px;">SI</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Taller de Habilidades para la Vida Universitaria I</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Cornejo+Valeska#resultados" title="Ver todos los cursos de Cornejo Valeska">Cornejo Valeska</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=20306&termcode=2027-1&cantidad_dis=30&cantidad_min=30&cantidad_ocu=0&nombre=Taller+de+Habilidades+para+la+Vida+Universitaria+I&sigla=VRA1220&seccion=2');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1220&seccion=2', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">20307</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1220&seccion=3&nrc=20307" title="VRA1220 Taller de Habilidades para la Vida Universitaria I"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1220</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">3</td>
+<td style="font-size:13px;text-align:center;width:5px;">SI</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Taller de Habilidades para la Vida Universitaria I</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Vergara+Carolina#resultados" title="Ver todos los cursos de Vergara Carolina">Vergara Carolina</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=20307&termcode=2027-1&cantidad_dis=30&cantidad_min=30&cantidad_ocu=0&nombre=Taller+de+Habilidades+para+la+Vida+Universitaria+I&sigla=VRA1220&seccion=3');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:5
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1220&seccion=3', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">33013</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1220&seccion=4&nrc=33013" title="VRA1220 Taller de Habilidades para la Vida Universitaria I"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1220</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">4</td>
+<td style="font-size:13px;text-align:center;width:5px;">SI</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Taller de Habilidades para la Vida Universitaria I</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Garrido+Elson#resultados" title="Ver todos los cursos de Garrido Elson">Garrido Elson</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33013&termcode=2027-1&cantidad_dis=30&cantidad_min=30&cantidad_ocu=0&nombre=Taller+de+Habilidades+para+la+Vida+Universitaria+I&sigla=VRA1220&seccion=4');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1220&seccion=4', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">33015</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1220&seccion=5&nrc=33015" title="VRA1220 Taller de Habilidades para la Vida Universitaria I"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1220</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;width:5px;">SI</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Taller de Habilidades para la Vida Universitaria I</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Contreras+Catalina#resultados" title="Ver todos los cursos de Contreras Catalina">Contreras Catalina</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33015&termcode=2027-1&cantidad_dis=30&cantidad_min=30&cantidad_ocu=0&nombre=Taller+de+Habilidades+para+la+Vida+Universitaria+I&sigla=VRA1220&seccion=5');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1220&seccion=5', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">28832</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1322&seccion=1&nrc=28832" title="VRA1322 Introducción al Aprendizaje de las Ciencias Sociales y Humanidades"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1322</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">SI</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Introducción al Aprendizaje de las Ciencias Sociales y Humanidades</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Olivares+Nicolas#resultados" title="Ver todos los cursos de Olivares Nicolas">Olivares Nicolas</a>, <br /><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Moya+Catalina#resultados" title="Ver todos los cursos de Moya Catalina">Moya Catalina</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28832&termcode=2027-1&cantidad_dis=20&cantidad_min=20&cantidad_ocu=0&nombre=Introducci%C3%B3n+al+Aprendizaje+de+las+Ciencias+Sociales+y+Humanidades&sigla=VRA1322&seccion=1');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M-J:4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1322&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">28660</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=1&nrc=28660" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28660&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=1');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">28661</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=2&nrc=28661" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28661&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=2');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=2', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">28662</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=3&nrc=28662" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">3</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28662&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=3');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=3', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">28663</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=4&nrc=28663" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">4</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28663&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=4');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=4', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">28664</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=5&nrc=28664" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28664&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=5');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=5', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">28665</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=6&nrc=28665" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">6</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28665&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=6');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=6', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">28666</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=7&nrc=28666" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">7</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28666&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=7');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=7', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">28667</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=8&nrc=28667" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">8</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28667&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=8');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=8', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">28668</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=9&nrc=28668" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">9</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28668&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=9');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=9', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">28669</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=10&nrc=28669" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28669&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=10');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=10', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">28670</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=11&nrc=28670" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">11</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28670&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=11');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=11', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">28671</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=12&nrc=28671" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">12</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28671&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=12');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=12', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">28672</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=13&nrc=28672" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">13</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28672&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=13');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=13', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">28673</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=14&nrc=28673" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">14</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28673&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=14');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=14', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">28674</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=15&nrc=28674" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">15</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28674&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=15');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=15', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">28675</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=16&nrc=28675" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">16</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28675&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=16');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=16', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">35173</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=17&nrc=35173" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">17</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35173&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=17');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=17', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">35256</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=18&nrc=35256" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">18</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35256&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=18');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=18', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">35259</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=19&nrc=35259" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">19</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35259&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=19');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=19', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">35260</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=20&nrc=35260" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35260&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=20');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=20', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">35261</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=21&nrc=35261" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">21</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35261&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=21');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=21', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">35262</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA1323&seccion=22&nrc=35262" title="VRA1323 Formación en Docencia para Ayudantes Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA1323</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">22</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Formación en Docencia para Ayudantes Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Padilla+Jorge#resultados" title="Ver todos los cursos de Padilla Jorge">Padilla Jorge</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;">110</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=35262&termcode=2027-1&cantidad_dis=110&cantidad_min=110&cantidad_ocu=0&nombre=Formaci%C3%B3n+en+Docencia+para+Ayudantes+Uc&sigla=VRA1323&seccion=22');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA1323&seccion=22', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">14928</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA3000&seccion=1&nrc=14928" title="VRA3000 Convenio Postgrado Puc-U Chile"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA3000</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Convenio Postgrado Puc-U Chile</td>
+<td style="font-size:13px;text-align:left;">(Sin Profesores)</td>
+<td style="font-size:13px;text-align:left;">Casa Central</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;">100</td>
+<td style="font-size:13px;text-align:center;">100</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=14928&termcode=2027-1&cantidad_dis=100&cantidad_min=100&cantidad_ocu=0&nombre=Convenio+Postgrado+Puc-U+Chile&sigla=VRA3000&seccion=1');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA3000&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">25704</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA4000&seccion=1&nrc=25704" title="VRA4000 Integridad Académica en la Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA4000</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Integridad Académica en la Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Direcci%C3%B3n+Docente#resultados" title="Ver todos los cursos de Dirección Docente">Dirección Docente</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">700</td>
+<td style="font-size:13px;text-align:center;">700</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=25704&termcode=2027-1&cantidad_dis=700&cantidad_min=700&cantidad_ocu=0&nombre=Integridad+Acad%C3%A9mica+en+la+Uc&sigla=VRA4000&seccion=1');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA4000&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">27206</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA4000&seccion=2&nrc=27206" title="VRA4000 Integridad Académica en la Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA4000</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Integridad Académica en la Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Direcci%C3%B3n+Docente#resultados" title="Ver todos los cursos de Dirección Docente">Dirección Docente</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">999</td>
+<td style="font-size:13px;text-align:center;">999</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=27206&termcode=2027-1&cantidad_dis=999&cantidad_min=999&cantidad_ocu=0&nombre=Integridad+Acad%C3%A9mica+en+la+Uc&sigla=VRA4000&seccion=2');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA4000&seccion=2', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">27208</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA4000&seccion=3&nrc=27208" title="VRA4000 Integridad Académica en la Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA4000</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">3</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Integridad Académica en la Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Direcci%C3%B3n+Docente#resultados" title="Ver todos los cursos de Dirección Docente">Dirección Docente</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">1001</td>
+<td style="font-size:13px;text-align:center;">1001</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=27208&termcode=2027-1&cantidad_dis=1001&cantidad_min=1001&cantidad_ocu=0&nombre=Integridad+Acad%C3%A9mica+en+la+Uc&sigla=VRA4000&seccion=3');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA4000&seccion=3', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">27209</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA4000&seccion=4&nrc=27209" title="VRA4000 Integridad Académica en la Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA4000</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">4</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Integridad Académica en la Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Direcci%C3%B3n+Docente#resultados" title="Ver todos los cursos de Dirección Docente">Dirección Docente</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">1000</td>
+<td style="font-size:13px;text-align:center;">1000</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=27209&termcode=2027-1&cantidad_dis=1000&cantidad_min=1000&cantidad_ocu=0&nombre=Integridad+Acad%C3%A9mica+en+la+Uc&sigla=VRA4000&seccion=4');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA4000&seccion=4', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">27210</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA4000&seccion=5&nrc=27210" title="VRA4000 Integridad Académica en la Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA4000</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Integridad Académica en la Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Direcci%C3%B3n+Docente#resultados" title="Ver todos los cursos de Dirección Docente">Dirección Docente</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">1000</td>
+<td style="font-size:13px;text-align:center;">1000</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=27210&termcode=2027-1&cantidad_dis=1000&cantidad_min=1000&cantidad_ocu=0&nombre=Integridad+Acad%C3%A9mica+en+la+Uc&sigla=VRA4000&seccion=5');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:8
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA4000&seccion=5', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">27839</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA4000&seccion=6&nrc=27839" title="VRA4000 Integridad Académica en la Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA4000</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">6</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Integridad Académica en la Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Direcci%C3%B3n+Docente#resultados" title="Ver todos los cursos de Dirección Docente">Dirección Docente</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">1000</td>
+<td style="font-size:13px;text-align:center;">1000</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=27839&termcode=2027-1&cantidad_dis=1000&cantidad_min=1000&cantidad_ocu=0&nombre=Integridad+Acad%C3%A9mica+en+la+Uc&sigla=VRA4000&seccion=6');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA4000&seccion=6', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">27840</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA4000&seccion=7&nrc=27840" title="VRA4000 Integridad Académica en la Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA4000</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">7</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Integridad Académica en la Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Direcci%C3%B3n+Docente#resultados" title="Ver todos los cursos de Dirección Docente">Dirección Docente</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">999</td>
+<td style="font-size:13px;text-align:center;">999</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=27840&termcode=2027-1&cantidad_dis=999&cantidad_min=999&cantidad_ocu=0&nombre=Integridad+Acad%C3%A9mica+en+la+Uc&sigla=VRA4000&seccion=7');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA4000&seccion=7', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">27841</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA4000&seccion=8&nrc=27841" title="VRA4000 Integridad Académica en la Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA4000</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">8</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Integridad Académica en la Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Direcci%C3%B3n+Docente#resultados" title="Ver todos los cursos de Dirección Docente">Dirección Docente</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">999</td>
+<td style="font-size:13px;text-align:center;">999</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=27841&termcode=2027-1&cantidad_dis=999&cantidad_min=999&cantidad_ocu=0&nombre=Integridad+Acad%C3%A9mica+en+la+Uc&sigla=VRA4000&seccion=8');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA4000&seccion=8', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">27842</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA4000&seccion=9&nrc=27842" title="VRA4000 Integridad Académica en la Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA4000</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">9</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Integridad Académica en la Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Direcci%C3%B3n+Docente#resultados" title="Ver todos los cursos de Dirección Docente">Dirección Docente</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">999</td>
+<td style="font-size:13px;text-align:center;">999</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=27842&termcode=2027-1&cantidad_dis=999&cantidad_min=999&cantidad_ocu=0&nombre=Integridad+Acad%C3%A9mica+en+la+Uc&sigla=VRA4000&seccion=9');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA4000&seccion=9', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">27843</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA4000&seccion=10&nrc=27843" title="VRA4000 Integridad Académica en la Uc"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA4000</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Integridad Académica en la Uc</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Direcci%C3%B3n+Docente#resultados" title="Ver todos los cursos de Dirección Docente">Dirección Docente</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">900</td>
+<td style="font-size:13px;text-align:center;">900</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=27843&termcode=2027-1&cantidad_dis=900&cantidad_min=900&cantidad_ocu=0&nombre=Integridad+Acad%C3%A9mica+en+la+Uc&sigla=VRA4000&seccion=10');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA4000&seccion=10', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">31061</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=VRA5000&seccion=1&nrc=31061" title="VRA5000 Integridad en el Ámbito Académico y en la Investigación"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> VRA5000</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Asincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Integridad en el Ámbito Académico y en la Investigación</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Direcci%C3%B3n+Docente#resultados" title="Ver todos los cursos de Dirección Docente">Dirección Docente</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">0</td>
+<td style="font-size:13px;text-align:center;">500</td>
+<td style="font-size:13px;text-align:center;">500</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=31061&termcode=2027-1&cantidad_dis=500&cantidad_min=500&cantidad_ocu=0&nombre=Integridad+en+el+%C3%81mbito+Acad%C3%A9mico+y+en+la+Investigaci%C3%B3n&sigla=VRA5000&seccion=1');" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=VRA5000&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-a4359f7150844d79a0b02176-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+</table>
+
+	</div>
+	
+								<div style="border:1px solid #BAC0E4; border-bottom:0px; border-top:0px; background:#F1F8FD;padding-bottom:20px;text-align:center"></div>
+								<div id="footer">
+									&copy; 2026 <a href="http://www.uc.cl" target="_blank" class="blanco">Pontificia Universidad Católica de Chile</a>,
+									<a href="http://www.uc.cl/informatica" target="_blank" class="blanco">Dirección de Informática UC</a> y
+									<a href="http://www.felipebrahm.com?buscacursos" target="_blank" class="blanco">Felipe Brahm</a>.
+									<div style="margin-top:2px">
+										Nuestro agradecimiento a los alumnos <a href="http://www.felipebrahm.com?buscacursos" class="blanco">Felipe Brahm</a> y Sergio Campamá por su aporte a la Universidad a través de la creación de este sistema.
+									</div>
+								</div>
+							</div> <!-- fin centro -->
+						</div> <!-- fin align center -->
+				</div> <!-- fin wrapper -->
+			</td>
+		</tr>
+	</table>
+		<!--LPC 02/10/2015 Javascript para el manejo de popup de vacantes de reservas-->
+		<script type="a4359f7150844d79a0b02176-text/javascript" src="js/popup.js"></script>
+		<script type="a4359f7150844d79a0b02176-text/javascript" src="https://www.google.com/recaptcha/api/js/recaptcha_ajax.js"></script>
+		
+		<!-- inicio Google Analytics  -->
+<script type="a4359f7150844d79a0b02176-text/javascript">
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-18838542-3']);
+_gaq.push(['_trackPageview']);
+
+(function() {
+    var ga = document.createElement('script');
+    ga.type = 'text/javascript';
+    ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') +
+    '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(ga, s);
+})();
+</script>
+<!-- fin Google Analytics -->
+
+
+<!-- Google Tag Manager -->
+<script type="a4359f7150844d79a0b02176-text/javascript">
+(function(w, d, s, l, i) {
+    w[l] = w[l] || [];
+    w[l].push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js'
+    });
+    var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l != 'dataLayer' ? '&l=' + l : '';
+    j.async = true;
+    j.src =
+        'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+    f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-M85N5WD');
+</script>
+<!-- End Google Tag Manager -->
+
+
+		<script type="a4359f7150844d79a0b02176-text/javascript">
+			//información de curso
+			$('td.tooltipInfoCurso').cluetip({
+				cluetipClass: 'jtip',
+				arrows: true,
+				dropShadow: false,
+				hoverIntent: true,
+				sticky: true,
+				mouseOutClose: true,
+				closePosition: 'title',
+				closeText: '<img src="fotos/cluetip/cross.png" alt="close" />',
+				positionBy: 'fixed',
+				leftOffset: 2,
+				//topOffset: 8,
+				topOffset: -65,
+				width: 839
+			});
+
+					</script>
+<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="a4359f7150844d79a0b02176-|49" defer></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"d8a8af7fbf3844798c43014b87b7f2d6","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

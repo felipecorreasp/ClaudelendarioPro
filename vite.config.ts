@@ -16,7 +16,7 @@ export default defineConfig({
       order: 'post',
       handler(_, bundle) {
         const template = readFileSync(new URL('./scripts/pwa-worker.js', import.meta.url), 'utf8');
-        const emitted = Object.keys(bundle).filter((file) => /\.(html|js|css)$/.test(file));
+        const emitted = Object.keys(bundle).filter((file) => /\.(html|m?js|css)$/.test(file));
         const files = [...new Set(['index.html', ...emitted, ...pwaAssets])].sort();
         const version = createHash('sha256').update(template);
         for (const file of emitted.sort()) {

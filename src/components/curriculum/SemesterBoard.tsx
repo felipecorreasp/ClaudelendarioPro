@@ -1,7 +1,9 @@
-import { Check, ChevronLeft, ChevronRight, GripVertical } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { Check, ChevronLeft, ChevronRight, GripVertical, Network } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 import { CourseReviewsLink } from '@/components/CourseReviewsLink';
+import { courseRequirementRoles, normalizeRuleCode } from '@/lib/curriculumRules';
+import type { CurriculumRuleIndex, RequirementRole } from '@/lib/curriculumRules';
 import type { CurriculumCategory, CurriculumCourse } from '@/types';
 import { uncategorized } from './curriculumCategories';
 import type { CurriculumDestination } from './moveCurriculumCourse';
@@ -14,7 +16,13 @@ interface Props {
   onSelect: (id: string) => void;
   onMove: (id: string, destination: CurriculumDestination) => void;
   showEdgeControls?: boolean;
+  rules?: CurriculumRuleIndex;
+  requirementsMode: boolean;
 }
+
+const requirementLegend: Record<RequirementRole, string> = {
+  focus: 'Curso en foco', prerequisite: 'Prerrequisito', corequisite: 'Correquisito', opens: 'Ramos que abre',
+};
 
 interface Drag {
   id: string;
@@ -46,7 +54,23 @@ function destinationAt(board: HTMLElement, x: number, y: number): CurriculumDest
   return { semester: lane.dataset.semester, anchorId: card?.dataset.courseId, after: y >= bounds.top + bounds.height / 2 };
 }
 
-export function SemesterBoard({ courses, semesters, categoriesById, onSelect, onMove, showEdgeControls }: Props) {
+export function SemesterBoard({ courses, semesters, categoriesById, onSelect, onMove, showEdgeControls, rules, requirementsMode }: Props) {
+  const [previewCode, setPreviewCode] = useState<string | null>(null);
+  const [hoveredCard, setHoveredCard] = useState<string | null>(null);
+  const [pinnedCode, setPinnedCode] = useState<string | null>(null);
+  const codes = useMemo(() => new Set(courses.map((course) => normalizeRuleCode(course.sigla))), [courses]);
+  const groupedCourses = useMemo(() => {
+    const groups = new Map<string, CurriculumCourse[]>();
+    for (const course of courses) {
+      const items = groups.get(course.semester) ?? [];
+      items.push(course);
+      groups.set(course.semester, items);
+    }
+    return groups;
+  }, [courses]);
+  const requestedFocus = previewCode ?? (requirementsMode ? hoveredCard : null) ?? pinnedCode;
+  const focus = requestedFocus && codes.has(requestedFocus) ? requestedFocus : null;
+  const roles = useMemo(() => rules && focus ? courseRequirementRoles(rules, focus) : null, [rules, focus]);
   const board = useRef<HTMLDivElement>(null);
   const previewElement = useRef<HTMLDivElement>(null);
   const interaction = useRef<{ drag: Drag | null; frame: number; suppressClick: boolean }>({
@@ -160,7 +184,7 @@ export function SemesterBoard({ courses, semesters, categoriesById, onSelect, on
     <div className={'semester-board' + (dragging ? ' semester-board-dragging' : '')} ref={board}
       role="region" aria-label="Malla por semestres" tabIndex={0}>
       {semesters.map((semester) => {
-        const items = courses.filter((course) => course.semester === semester);
+        const items = groupedCourses.get(semester) ?? [];
         const credits = items.reduce((sum, course) => sum + course.credits, 0);
         return <div className={'semester-lane' + (target?.semester === semester ? ' semester-lane-target' : '')}
           data-semester={semester} key={semester}>
@@ -168,9 +192,15 @@ export function SemesterBoard({ courses, semesters, categoriesById, onSelect, on
           <div className="semester-lane-courses">
             {items.map((course) => {
               const marker = dragging?.id !== course.id && target?.anchorId === course.id ? target.after ? 'after' : 'before' : undefined;
+              const code = normalizeRuleCode(course.sigla);
+              const role = !dragging ? roles?.get(code) : undefined;
               return <div className="semester-course-item" data-course-id={course.id} data-placement={marker}
                 data-dragging={dragging?.id === course.id || undefined} key={course.id}>
                 <button className="semester-course-card" type="button"
+                  data-requirement-role={role} data-requirement-muted={!dragging && roles && !role ? true : undefined}
+                  title={role ? `${course.sigla} · ${requirementLegend[role]}` : undefined}
+                  onPointerEnter={(event) => { if (requirementsMode && event.pointerType !== 'touch') setHoveredCard(code); }}
+                  onPointerLeave={() => setHoveredCard((current) => current === code ? null : current)}
                   onPointerDown={(event) => startDrag(event, course.id)} onPointerMove={updateDrag}
                   onPointerUp={(event) => finishDrag(event, true)} onPointerCancel={(event) => finishDrag(event, false)}
                   onLostPointerCapture={(event) => finishDrag(event, false)}
@@ -189,6 +219,13 @@ export function SemesterBoard({ courses, semesters, categoriesById, onSelect, on
                     }}>
                     <GripVertical size={15} aria-hidden="true" /> Mover</button>
                   <CourseReviewsLink code={course.sigla} />
+                  <button type="button" className="semester-requirement-button" aria-label={`Ver requisitos de ${course.sigla}`}
+                    aria-pressed={pinnedCode === code} title={`Requisitos de ${course.sigla}`} disabled={!rules}
+                    onPointerEnter={(event) => { if (event.pointerType !== 'touch') setPreviewCode(code); }}
+                    onPointerLeave={() => setPreviewCode((current) => current === code ? null : current)}
+                    onFocus={(event) => { if (event.currentTarget.matches(':focus-visible')) setPreviewCode(code); }}
+                    onBlur={() => setPreviewCode((current) => current === code ? null : current)}
+                    onClick={() => setPinnedCode((current) => current === code ? null : code)}><Network size={15} aria-hidden="true" /></button>
                 </div>
                 {choosing === course.id && <select className="table-select" aria-label={`Semestre de ${course.sigla}`}
                   autoFocus value={course.semester} onChange={(event) => move(course.id, { semester: event.target.value })}>
@@ -201,6 +238,10 @@ export function SemesterBoard({ courses, semesters, categoriesById, onSelect, on
         </div>;
       })}
     </div>
+    {(requirementsMode || focus) && <div className="semester-requirement-legend" aria-label="Colores del modo requisitos">
+      {Object.entries(requirementLegend).map(([role, label]) => <span key={role} data-requirement-role={role}><i aria-hidden="true" />{label}</span>)}
+      {pinnedCode && <button type="button" className="ghost-button" onClick={() => { setPinnedCode(null); setPreviewCode(null); setHoveredCard(null); }}>Quitar foco</button>}
+    </div>}
     {dragging && draggedCourse && <div ref={previewElement} className="semester-course-card semester-drag-preview" aria-hidden="true"
       style={{ width: dragging.width, height: dragging.height, transform: `translate3d(${dragging.left}px, ${dragging.top}px, 0)` }}>
       <CourseCardContents course={draggedCourse} category={categoriesById.get(draggedCourse.block) ?? uncategorized} />

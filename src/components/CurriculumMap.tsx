@@ -1,5 +1,5 @@
-import { ChevronDown, ChevronRight, Eye, FileImage, ImagePlus, Maximize2, Minimize2, Plus, Search, Settings2, Trash2, Upload, X } from 'lucide-react';
-import { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { ChevronDown, ChevronRight, Eye, FileImage, ImagePlus, Maximize2, Minimize2, Network, Plus, Search, Settings2, Trash2, TriangleAlert, Upload, X } from 'lucide-react';
+import { useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent, Dispatch, SetStateAction } from 'react';
 import { CourseReviewsLink } from '@/components/CourseReviewsLink';
 import { ExportMenu } from '@/components/export/ExportMenu';
@@ -7,16 +7,20 @@ import { downloadCurriculumData, downloadCurriculumImage } from './curriculum/cu
 import { CategoryManager, CategorySelect } from './curriculum/CategoryManager';
 import { categoryProgress, removeCurriculumCategory, uncategorized } from './curriculum/curriculumCategories';
 import { CurriculumImportDialog } from './curriculum/CurriculumImportDialog';
+import { CurriculumRequirementAlerts } from './curriculum/CurriculumRequirementAlerts';
 import { CurriculumDataRequest } from './curriculum/curriculumDataRequest';
 import { SemesterBoard } from './curriculum/SemesterBoard';
 import { moveCurriculumCourse } from './curriculum/moveCurriculumCourse';
 import { mergeCurriculumImport, mergeCurriculumPdf, resolveImportedCategories } from './curriculum/curriculumImport';
 import type { CurriculumRecord } from './curriculum/curriculumImport';
 import { readStoredValue, writeStoredValue } from '@/lib/storage';
+import { loadCurriculumRules, reviewCurriculumRequirements } from '@/lib/curriculumRules';
+import type { AcademicProfile, CurriculumRuleIndex } from '@/lib/curriculumRules';
 import { creditWeightedAverage, currentUniversitySemester, normalizeUniversityGrade, universitySemesters as semesters } from '@/lib/universityGrades';
 import type { CurriculumCategory, CurriculumCourse, CurriculumStatus } from '@/types';
 import './curriculum/curriculumMobile.css';
 import './curriculum/curriculumCategories.css';
+import './curriculum/curriculumRequirements.css';
 
 type CurriculumView = 'table' | 'semesters' | 'reference';
 
@@ -24,6 +28,7 @@ type NewCourseForm = Pick<CurriculumCourse, 'sigla' | 'name' | 'credits' | 'stat
 
 const statuses: CurriculumStatus[] = ['Cursado', 'En curso', 'Pendiente'];
 const defaultForm: NewCourseForm = { sigla: '', name: '', credits: 10, status: 'Pendiente', note: '', semester: currentUniversitySemester(), block: uncategorized.id };
+const profileKey = 'claudelendario-curriculum-requirement-profile';
 
 function curriculumSemesters(courses: CurriculumCourse[]) {
   return [...new Set([...semesters, ...courses.map(({ semester }) => semester)])].sort();
@@ -40,6 +45,13 @@ export function CurriculumMap({ courses, categories, academicCourseIds, onCourse
   }) => void;
 }) {
   const [view, setView] = useState<CurriculumView>('table');
+  const [requirementsMode, setRequirementsMode] = useState(false);
+  const [alertsOpen, setAlertsOpen] = useState(false);
+  const alertsId = useId();
+  const [rules, setRules] = useState<CurriculumRuleIndex>();
+  const [rulesStatus, setRulesStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const [academicProfile, setAcademicProfile] = useState(() => readStoredValue<AcademicProfile>(profileKey, {}));
   const panelRef = useRef<HTMLDivElement>(null);
   const openingFullscreen = useRef(false);
   const [nativeFullscreen, setNativeFullscreen] = useState(false);
@@ -59,6 +71,14 @@ export function CurriculumMap({ courses, categories, academicCourseIds, onCourse
   const [newCourse, setNewCourse] = useState<NewCourseForm>(defaultForm);
   const [referenceImage, setReferenceImage] = useState(() => readStoredValue('claudelendario-curriculum-reference', ''));
   const [referenceUrl, setReferenceUrl] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    void loadCurriculumRules().then((catalog) => {
+      if (active) { setRules(catalog); setRulesStatus('ready'); }
+    }).catch(() => { if (active) setRulesStatus('error'); });
+    return () => { active = false; };
+  }, [loadAttempt]);
 
   useEffect(() => {
     const panel = panelRef.current;
@@ -121,6 +141,14 @@ export function CurriculumMap({ courses, categories, academicCourseIds, onCourse
     && `${course.sigla} ${course.name}`.toLowerCase().includes(search.toLowerCase()));
   const academicCourses = courses.filter((course) => academicCourseIds.has(course.id));
   const plannedCourses = courses.filter((course) => !course.outsidePlan);
+  const requirementAlerts = useMemo(() => {
+    if (!rules) return [];
+    const terms = curriculumSemesters(courses.filter((course) => !course.outsidePlan));
+    return reviewCurriculumRequirements(rules, courses, academicProfile, (semester) => {
+      const index = terms.indexOf(semester);
+      return index >= 0 ? `semestre ${index + 1} (${semester})` : `semestre ${semester}`;
+    });
+  }, [rules, courses, academicProfile]);
   const completedCredits = plannedCourses.filter((course) => course.status === 'Cursado').reduce((sum, course) => sum + course.credits, 0);
   const totalCredits = plannedCourses.reduce((sum, course) => sum + course.credits, 0);
   const pga = creditWeightedAverage(academicCourses.map((course) => ({
@@ -207,9 +235,22 @@ export function CurriculumMap({ courses, categories, academicCourseIds, onCourse
       <option value="">Todas las categorías</option>
       {allCategories.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
     </select>}<div className="status-filter">{(['Todos', ...statuses.filter((status) => status !== 'En curso')] as const).map((status) => <button key={status} className={filter === status ? 'status-filter-active' : ''} onClick={() => setFilter(status)}>{status}</button>)}</div></div>}</div>
+    <div className="curriculum-requirement-controls">
+      <button type="button" className="ghost-button" aria-pressed={requirementsMode && view === 'semesters'} onClick={() => {
+        if (view !== 'semesters') { setView('semesters'); setRequirementsMode(true); }
+        else setRequirementsMode((value) => !value);
+      }}><Network size={15} aria-hidden="true" /> Modo requisitos</button>
+      <button type="button" className="ghost-button" aria-expanded={alertsOpen} aria-controls={alertsOpen ? alertsId : undefined}
+        onClick={() => setAlertsOpen(!alertsOpen)}><TriangleAlert size={15} aria-hidden="true" /> Alertas
+        {requirementAlerts.length > 0 && <span className="curriculum-requirement-badge" aria-label={`${requirementAlerts.length} ramos con requisitos pendientes`}>{requirementAlerts.length}</span>}
+      </button>
+    </div>
+    {alertsOpen && <CurriculumRequirementAlerts id={alertsId} status={rulesStatus} alerts={requirementAlerts}
+      profile={academicProfile} onSaveProfile={(profile) => { writeStoredValue(profileKey, profile); setAcademicProfile(profile); }}
+      onRetry={() => { setRulesStatus('loading'); setLoadAttempt((attempt) => attempt + 1); }} />}
     {view === 'table' && <TableView courses={filteredCourses} categories={allCategories} closedBlocks={closedBlocks} onToggleBlock={toggleBlock} onUpdate={updateCourse} onDelete={deleteCourse} />}
     {view === 'semesters' && <SemesterBoard courses={plannedCourses} semesters={curriculumSemesters(plannedCourses)}
-      categoriesById={categoriesById} onSelect={setEditingId} showEdgeControls={fullView}
+      categoriesById={categoriesById} onSelect={setEditingId} showEdgeControls={fullView} rules={rules} requirementsMode={requirementsMode}
       onMove={(id, destination) => onCoursesChange((current) => moveCurriculumCourse(current, id, destination))} />}
     {view === 'reference' && <ReferenceView image={referenceImage} url={referenceUrl} onUrlChange={setReferenceUrl} onUpload={uploadReference} onSaveUrl={saveReferenceUrl} onClear={() => { setReferenceImage(''); writeStoredValue('claudelendario-curriculum-reference', ''); }} onBack={() => setView('table')} courses={filteredCourses} categories={allCategories} closedBlocks={closedBlocks} onToggleBlock={toggleBlock} onUpdate={updateCourse} onDelete={deleteCourse} />}
     {showAdd && <AddCoursePanel categories={allCategories} form={newCourse} onChange={setNewCourse} onClose={() => setShowAdd(false)} onAdd={addCourse} />}

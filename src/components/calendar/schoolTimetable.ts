@@ -46,7 +46,9 @@ export function currentSchoolSchedule(): SchoolSchedule | null {
 
 export function checkSchoolBlock(day: SchoolBlock[], block: SchoolBlock) {
   if (!block.title.trim()) return 'Escribe un nombre para el bloque.';
-  if (!block.start || !block.end || block.end <= block.start) return 'La hora de fin debe ser posterior al inicio.';
+  const time = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+  if (!time.test(block.start) || !time.test(block.end)) return 'Ingresa horas válidas de inicio y fin.';
+  if (block.end <= block.start) return 'La hora de fin debe ser posterior al inicio.';
   const overlap = day.find((item) => item.id !== block.id && block.start < item.end && item.start < block.end);
   return overlap ? 'Se solapa con «' + overlap.title + '» (' + overlap.start + '–' + overlap.end + ').' : '';
 }

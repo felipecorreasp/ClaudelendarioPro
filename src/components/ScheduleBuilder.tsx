@@ -3,6 +3,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent, CSSProperties } from 'react';
 import { CourseReviewsLink } from '@/components/CourseReviewsLink';
 import { CourseAutocomplete } from '@/components/schedule/CourseAutocomplete';
+import { HistoricalWarnings } from '@/components/schedule/HistoricalWarnings';
 import { ScheduleDownload } from '@/components/schedule/ScheduleDownload';
 import { ScheduleTextImport } from '@/components/schedule/ScheduleTextImport';
 import { useLocalCourseCatalog } from '@/components/schedule/courseSuggestions';
@@ -319,6 +320,8 @@ function SemesterSchedule({ curriculum, onSend, activeSemester, onSemesterChange
             </div>
           </section>
 
+        <HistoricalWarnings key={activeSemester} semester={activeSemester} courseCodes={courses.map((course) => course.code)} />
+
         <section className="grades-card uc-card uc-results">
           <div className="uc-result-header">
             <div><h3>Horario semanal</h3>{selection.length > 0 && <p>{credits} créditos · {selection.length} ramos</p>}</div>
@@ -542,9 +545,9 @@ function BuscaCursosSearch({ courses, activeSemester, onSemesterChange, localCat
         </button>
       </form>
       {local && <p className="grade-sheet-help">{activeSemester === '2026-2'
-        ? 'Catálogo local consolidado por escuela. Las capturas de Casa Central e Ingeniería incluyen hasta 500 resultados cada una.'
+        ? 'Catálogo local consolidado por escuela y sigla. La búsqueda general de Ingeniería se complementó con capturas por departamento.'
         : activeSemester === '2026-3' ? 'Catálogo presencial de 2026 TAV.'
-          : 'Catálogo local por escuela. La captura de Ingeniería está limitada a 500 resultados.'}</p>}
+          : 'Catálogo local por escuela y sigla. Incluye las capturas por departamento de Ingeniería.'}</p>}
       {loading && <p className="uc-inline-status" role="status">Consultando la oferta de secciones…</p>}
       {local && localCatalog.status === 'loading' && <p role="status">Cargando catálogo local…</p>}
       {local && localCatalog.status === 'error' && <p role="alert">No se pudo cargar el catálogo local.</p>}

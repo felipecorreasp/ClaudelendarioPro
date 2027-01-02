@@ -1,6 +1,6 @@
 import { Upload, X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { curriculumWorkbookText, parseCurriculumImport, parseCurriculumPdfRows, planCurriculumImport, planCurriculumPdf, separators } from './curriculumImport';
+import { curriculumWorkbookText, parseCurriculumImport, planCurriculumImport, planCurriculumPdf, separators } from './curriculumImport';
 import { readGradeWorkbook } from '@/lib/gradeWorkbook';
 import type { CurriculumCategory } from '@/types';
 import { findCategory, uncategorized } from './curriculumCategories';
@@ -9,22 +9,12 @@ import { CurriculumEditablePreview } from './CurriculumEditablePreview';
 import type { EditableCourse } from './CurriculumEditablePreview';
 import { parseSemesterCodes } from './curriculumPdfGrid';
 import type { PdfGridCourse } from './curriculumPdfGrid';
+import { readCurriculumPdf } from './readCurriculumPdf';
 import './curriculumImport.css';
 
 const example = '2026-1 / MAT1620 / Cálculo II / 10 / Cursado / 6,4 / MAT1610 / Plan Común';
 const header = 'SEMESTRE / SIGLA / NOMBRE / CRÉDITOS / ESTADO / NOTA / PRERREQUISITOS / CATEGORÍA';
 const labels = new Map<Format, string>([...separators.map(({ id, label }) => [id, label] as const), ['json', 'JSON']]);
-
-async function readPdfImport(file: File, signal: AbortSignal) {
-  if (await file.slice(0, 5).text() !== '%PDF-') throw new Error('El archivo no es un PDF válido.');
-  const tail = await file.slice(-192_000).text();
-  const attachment = tail.match(/% CLAUDELENDARIO-MALLA-V1\r?\n\d+ 0 obj\r?\n[^\r\n]+\r?\nstream\r?\n([\s\S]*?)\r?\nendstream/);
-  if (attachment) return { kind: 'compatible' as const, rows: parseCurriculumPdfRows(JSON.parse(attachment[1])) };
-  signal.throwIfAborted();
-  const { readCurriculumPdfGrid } = await import('./readCurriculumPdfGrid');
-  const rows = await readCurriculumPdfGrid(file, signal);
-  return { kind: 'grid' as const, rows };
-}
 
 function editableGridRows(rows: PdfGridCourse[], existing: CurriculumRecord[] = []): EditableCourse[] {
   return rows.map((row, id) => {
@@ -114,7 +104,7 @@ export function CurriculumImportDialog({ courses, categories, onClose, onImport 
     setReading(true);
     try {
       const pdf = /\.pdf$/i.test(file.name);
-      const data = pdf ? await readPdfImport(file, controller.signal) : null;
+      const data = pdf ? await readCurriculumPdf(file, controller.signal) : null;
       const workbook = /\.(xlsx|xls)$/i.test(file.name);
       const contents = pdf ? '' : workbook ? curriculumWorkbookText(await readGradeWorkbook(file)) : await readImportFile(file);
       if (version !== readVersion.current) return;

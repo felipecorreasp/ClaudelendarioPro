@@ -39,6 +39,10 @@ export function hasLocalBuscaCursos(semester: string) {
   return Object.prototype.hasOwnProperty.call(localCatalogs, catalogPath(semester));
 }
 
+export function localBuscaCursosTerms() {
+  return Object.keys(localCatalogs).flatMap((path) => /\/(\d{4}-[123])\.json$/.exec(path)?.[1] ?? []).sort();
+}
+
 export const normalizeLookup = (text: string) =>
   text.normalize('NFD').replace(/\p{Diacritic}/gu, '').trim().toLowerCase();
 

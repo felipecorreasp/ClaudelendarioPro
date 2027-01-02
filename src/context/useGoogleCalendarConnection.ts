@@ -47,8 +47,8 @@ export function useGoogleCalendarConnection(session: Session | null) {
         },
       });
       if (error || !data.url) throw error ?? new Error('Google no devolvió una URL de autorización.');
-    } catch (error) {
-      setConnectError(error instanceof Error ? error.message : 'No se pudo iniciar la conexión con Google Calendar.');
+    } catch {
+      setConnectError('No se pudo iniciar la conexión con Google Calendar. Inténtalo más tarde.');
       setConnecting(false);
     }
   }

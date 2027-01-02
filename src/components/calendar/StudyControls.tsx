@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import type { CalendarEvent } from '@/types';
 import { dailyMinutes, daysUntil, minutes, studyPriorities, upcomingAssessments } from './studyPlan';
 import type { Intensity, PlannedEvent } from './studyPlan';
-import { freeStudyLabel, secondsLeft } from './useStudy';
+import { freeStudyLabel, secondsLeft } from './studyTimer';
 import type { StudyController } from './useStudy';
 
 export type CalendarTab = 'agenda' | 'priorities' | 'tasks';

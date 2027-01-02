@@ -1,5 +1,6 @@
 import { fieldsFor } from '@/lib/gradeImport';
 import type { Cell, ImportKind, SheetData } from '@/lib/gradeImport';
+import { downloadBlob } from '@/lib/exportFiles';
 
 const maxRows = 20_000;
 const maxColumns = 120;
@@ -56,7 +57,7 @@ export async function readGradeWorkbook(file: File): Promise<SheetData[]> {
   });
 }
 
-export async function downloadGradeTemplate(kind: ImportKind) {
+export async function gradeTemplateExcel(kind: ImportKind): Promise<ArrayBuffer> {
   const xlsx = await import('xlsx');
   const workbook = xlsx.utils.book_new();
   const headers = fieldsFor(kind).map(({ label }) => label);
@@ -90,5 +91,11 @@ export async function downloadGradeTemplate(kind: ImportKind) {
   ]);
   help['!cols'] = [{ wch: 30 }, { wch: 85 }];
   xlsx.utils.book_append_sheet(workbook, help, 'Instrucciones');
-  xlsx.writeFileXLSX(workbook, kind === 'school' ? 'Plantilla-notas-colegio.xlsx' : 'Plantilla-notas-universidad.xlsx', { cellStyles: true });
+  return xlsx.write(workbook, { type: 'array', bookType: 'xlsx', cellStyles: true, compression: true });
+}
+
+export async function downloadGradeTemplate(kind: ImportKind) {
+  const data = await gradeTemplateExcel(kind);
+  downloadBlob(kind === 'school' ? 'Plantilla-notas-colegio.xlsx' : 'Plantilla-notas-universidad.xlsx',
+    new Blob([data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
 }

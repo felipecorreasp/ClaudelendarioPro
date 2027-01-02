@@ -1,0 +1,69 @@
+.curriculum-requirement-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+.curriculum-requirement-controls [aria-pressed='true'], .semester-requirement-button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.curriculum-requirement-badge {
+  background: var(--danger);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  padding: 0 6px;
+  font-weight: 700;
+}
+[data-theme='dark'] .curriculum-requirement-badge { color: #221419; }
+.curriculum-requirement-alerts {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--panel);
+  padding: 12px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+}
+.curriculum-requirement-alerts h3 { display: flex; align-items: center; gap: 7px; color: var(--danger); margin: 0; }
+.curriculum-requirement-alerts p { margin: 6px 0; }
+.curriculum-requirement-list { list-style: none; padding: 0; margin-block: 8px; max-height: 240px; overflow: auto; }
+.curriculum-requirement-list li { border-inline-start: 3px solid var(--danger); background: var(--danger-soft); padding: 6px 10px; margin-bottom: 5px; }
+.curriculum-requirement-profile summary { cursor: pointer; font-weight: 600; }
+.curriculum-requirement-profile form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.curriculum-requirement-profile label { min-width: 0; display: grid; gap: 3px; max-width: 100%; }
+.curriculum-requirement-profile input { box-sizing: border-box; width: min(100%, 200px); }
+
+.semester-requirement-button {
+  display: inline-grid;
+  place-items: center;
+  min-height: 30px;
+  min-width: 30px;
+  border-radius: var(--radius-detail);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+.semester-requirement-button:disabled { opacity: .42; }
+.semester-requirement-button:not(:disabled):hover { color: var(--accent-ink); border-color: var(--accent); }
+.semester-requirement-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 14px; margin-top: 10px; font-size: 0.75rem; }
+.semester-requirement-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.semester-requirement-legend i { width: 11px; height: 11px; border: 2px solid var(--requirement-color); border-radius: 3px; }
+.curriculum-map [data-requirement-role='focus'] { --requirement-color: #7442ca; }
+.curriculum-map [data-requirement-role='prerequisite'] { --requirement-color: #b82e58; }
+.curriculum-map [data-requirement-role='corequisite'] { --requirement-color: #9b6600; }
+.curriculum-map [data-requirement-role='opens'] { --requirement-color: #237c51; }
+[data-theme='dark'] .curriculum-map [data-requirement-role='focus'] { --requirement-color: #b496ff; }
+[data-theme='dark'] .curriculum-map [data-requirement-role='prerequisite'] { --requirement-color: #ff8daf; }
+[data-theme='dark'] .curriculum-map [data-requirement-role='corequisite'] { --requirement-color: #ffd05f; }
+[data-theme='dark'] .curriculum-map [data-requirement-role='opens'] { --requirement-color: #69dfac; }
+.semester-course-item > .semester-course-card[data-requirement-role] {
+  border: 2px solid var(--requirement-color);
+  background: color-mix(in srgb, var(--requirement-color) 12%, var(--surface));
+}
+.semester-course-item > .semester-course-card[data-requirement-muted] { opacity: .46; }
+.semester-course-item > .semester-course-card[data-requirement-muted]:focus-visible { opacity: 1; }
+@media (max-width: 480px) {
+  .semester-course-actions { flex-wrap: wrap; }
+}

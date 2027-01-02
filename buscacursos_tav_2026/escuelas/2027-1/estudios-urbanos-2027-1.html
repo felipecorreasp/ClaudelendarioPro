@@ -1,0 +1,3080 @@
+<!DOCTYPE html
+    PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Buscador de Cursos UC - Organiza tu Horario</title>
+    <link rel="stylesheet" href="css/estilo.css" type="text/css" />
+    <script type="ebcb1ceef909581f2bc0dde6-text/javascript" src="js/jquery-1.4.2.min.js"></script>
+    <script type="ebcb1ceef909581f2bc0dde6-text/javascript" src="js/jquery-1.6.min.js"></script>
+    <link rel="stylesheet" href="css/jquery.cluetip.css" type="text/css" />
+    <link rel="stylesheet" href="js/colorbox/colorbox.css" type="text/css" />
+    <script type="ebcb1ceef909581f2bc0dde6-text/javascript" src="js/common.js"></script>
+    <script type="ebcb1ceef909581f2bc0dde6-text/javascript" src="js/colorbox/jquery.colorbox-min.js"></script>
+    <script type="ebcb1ceef909581f2bc0dde6-text/javascript" src="js/jquery.form.js"></script>
+    <script type="ebcb1ceef909581f2bc0dde6-text/javascript" src="quicksearch/quicksearch.js"></script>
+    <script type="ebcb1ceef909581f2bc0dde6-text/javascript" src="js/jquery.hoverIntent.min.js"></script>
+    <script type="ebcb1ceef909581f2bc0dde6-text/javascript" src="js/jquery.cluetip.min.js"></script>
+    <!--LPC 02/10/2015 Javascript para el manejo de popup de vacantes de reservas-->
+    <link rel="stylesheet" href="css/popup.css" type="text/css" />
+    <link rel="icon" type="image/png" href="fotos/favicon.png" />
+    <meta name="author" content="Felipe Brahm - http://www.felipebrahm.com - http://www.soufrag.cl" />
+    <meta name="copyright" content="(C)2008-2010 Felipe Brahm" />
+    <meta name="robots" content="follow,index" />
+    <meta name="description"
+        content="Sistema de Búsqueda de Cursos y Organizador de Horario UC: Encuentra los datos de los cursos y ramos de la Pontificia Universidad Católica de Chile. Organiza y planifica tu horario." />
+    <meta name="keywords"
+        content="buscador, uc, puc, buscador de cursos, horario, organiza tu horario, organizador horario, buscador de ramos, pontificia universidad católica de chile, cursos, ramos, planificador, planifica, planificador uc" />
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M85N5WD" height="0" width="0"
+            style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+	
+    <a name="top"></a>
+    <table width="100%" cellpadding="0" cellspacing="0" style="height:100%">
+        <tr>
+            <td valign="top">
+                <div id="wrapper">
+                    <div align="center">
+                        <div class="centro"><div style="max-width: 1080px;margin: 0 auto; float: none;">
+	<div id="overlay" class="web_dialog_overlay"></div>
+	<div id="dialog" class="web_dialog">
+		<a class="modalCloseImg simplemodal-close" title="Close" id="btnClose"></a>
+		<div id="div1" style="max-width: 1080px;"></div>
+	</div>
+</div>
+<div style="border:1px solid #BAC0E4; border-bottom:0px; background:#F1F8FD; padding-bottom:15px;">
+	<div style="width: 1165px; margin: 0 auto;">
+		<div style="padding-left:20px;padding-top:20px;margin-bottom:24px;">
+			<div style="float:left;margin-left:5px">
+				<img src="fotos/UCcolor.png" width="172" height="100" longdesc="UC" alt="UC" />
+			</div>
+			<div id="TituloSistemaDeBusqueda" style="float:right;margin-right:22px;margin-top:22px">
+				<img src="fotos/TituloSistemaDeBusqueda.png" width="350" height="67" longdesc="Sistema de Búsqueda de Cursos UC" alt="Sistema de Búsqueda de Cursos UC" />
+			</div>
+			<div style="clear:both"></div>
+			</br>
+			<!-- inicio DIV IZQUIERDA -->
+			<div style="float:left;padding-left:20px;">
+				<div style="border:1px solid #BAC0E4; background:#E7EAF6; width:500px; height:min-content; margin-bottom: 20px;">
+					<div style="background:#CCD1E5; text-align:left; margin: 2px">
+						<div style="font-weight:bold;font-size:12px; padding: 1px; margin-right:3px; padding-top:2px;padding-left:5px">
+							<img src="fotos/flechaIzquierda.jpg" alt="Búsqueda de Cursos" width="10" height="10" longdesc="Búsqueda de Cursos" style="margin-right:2px" />Búsqueda de Cursos
+						</div>
+					</div>
+					<div id="divFormularioBusqueda">
+						<!-- inicio FORMULARIO DE BÚSQUEDA -->
+<div style="text-align:center; margin-top:0px; margin-bottom:15px;">
+	<form name="cxml_buscador_form" action="#resultados" method="get">
+	<script type="ebcb1ceef909581f2bc0dde6-text/javascript" src="js/VacReserva.js"></script>
+		<table cellpadding="2" cellspacing="2" border="0" align="center" style="text-align:left;">
+			<tr>
+				<td style="font-weight:bold; width:115px">Semestre:</td>
+				<td>
+				<select name="cxml_semestre" onchange="if (!window.__cfRLUnblockHandlers) return false; javascript:location.href='?cxml_semestre='+this.options[this.selectedIndex].value" data-cf-modified-ebcb1ceef909581f2bc0dde6-="">
+<option value="2027-1"  selected="selected">2027 Primer Semestre</option>
+<option value="2026-3" >2026 TAV</option>
+<option value="2026-2" >2026 Segundo Semestre</option>
+<option value="2026-1" >2026 Primer Semestre</option>
+</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Sigla:</td>
+				<td>
+					<input type="text" name="cxml_sigla" class="buscadorSimpleInput" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">NRC:</td>
+				<td>
+					<input type="text" name="cxml_nrc" class="buscadorSimpleInput" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Nombre Curso:</td>
+				<td>
+					<input type="text" name="cxml_nombre" class="buscadorSimpleInput" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Categoría:</td>
+				<td>
+				<select name="cxml_categoria">
+<option value="TODOS" selected="selected">-- Todos --</option>
+<option value="AS" >Aprendizaje Servicio</option>
+</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Área de Formación General:</td>
+				<td>
+					<select name="cxml_area_fg">
+<option value="TODOS" selected="selected">-- Todos --</option>
+<option value="ARTS" >ARTS - Artes</option>
+<option value="CSOC" >CSOC - Ciencias Sociales</option>
+<option value="CTEC" >CTEC - Ciencia y Tecnologia</option>
+<option value="EISU" >EISU - Ecolog Integra y Sustentabilid</option>
+<option value="HUMS" >HUMS - Humanidades</option>
+<option value="PMAT" >PMAT - Pensamiento Matematico</option>
+<option value="SBIE" >SBIE - Salud y Bienestar</option>
+<option value="FFIL" >FFIL - Formacion Filosofica</option>
+<option value="FTEO" >FTEO - Formacion Teologica</option>
+</select>
+				</td>				
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Formato Curso:</td>
+				<td>
+					<select name="cxml_formato_cur">
+<option value="TODOS" selected="selected">-- Todos --</option>
+<option value="HIB" >HIB - Híbrido</option>
+<option value="OA" >OA - Online Asincrónico</option>
+<option value="OC" >OC - Online Combinado</option>
+<option value="OL" >OL - Remoto</option>
+<option value="OS" >OS - Online Sincrónico</option>
+<option value="PR" >PR - Presencial</option>
+<option value="PROA" >PROA - Presencial y Online Asincrónic</option>
+<option value="PROC" >PROC - Presencial y Online Combinado</option>
+<option value="PROS" >PROS - Presencial y Online Sincrónico</option>
+<option value="REPR" >REPR - Remoto con Act.Presencial</option>
+</select>
+				</td>				
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Profesor:</td>
+				<td>
+					<input type="text" name="cxml_profesor" class="buscadorSimpleInput" value="" />
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Campus:</td>
+				<td>
+				<select name="cxml_campus">
+<option value="TODOS" selected="selected">-- Todos --</option>
+<option value="Campus Externo" >Campus Externo</option>
+<option value="Casa Central" >Casa Central</option>
+<option value="Lo Contador" >Lo Contador</option>
+<option value="Oriente" >Oriente</option>
+<option value="San Joaquín" >San Joaquín</option>
+<option value="Villarrica" >Villarrica</option>
+</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:115px">Escuela Curso:</td>
+				<td>
+				<select name="cxml_unidad_academica">
+<option value="TODOS" >-- Todas --</option>
+<option value="27" >--</option>
+<option value="68" >Acad Inter de Filosofía</option>
+<option value="0" >Actividades Universitarias</option>
+<option value="11" >Agronomía y Sistemas Naturales</option>
+<option value="92" >Antropología</option>
+<option value="94" >Arquitectura</option>
+<option value="33" >Arte</option>
+<option value="2" >Astrofísica</option>
+<option value="7" >Bachillerato</option>
+<option value="55" >Bachillerato Inicia</option>
+<option value="52" >CARA</option>
+<option value="45" >Ciencia Política</option>
+<option value="12" >Ciencias Biológicas</option>
+<option value="9" >College</option>
+<option value="28" >Comunicaciones</option>
+<option value="1" >Construcción Civil</option>
+<option value="53" >Deportes</option>
+<option value="17" >Derecho</option>
+<option value="25" >Desarrollo Sustentable</option>
+<option value="59" >Diseño</option>
+<option value="5" >Economía y Administración</option>
+<option value="20" >Educación</option>
+<option value="16" >Escuela Ciencias de la Salud</option>
+<option value="13" >Escuela de Enfermería</option>
+<option value="19" >Escuela de Gobierno</option>
+<option value="40" >Escuela de Graduados</option>
+<option value="14" >Escuela de Medicina</option>
+<option value="15" >Escuela de Odontología</option>
+<option value="31" >Escuela de Salud Pública</option>
+<option value="95" selected="selected">Estudios Urbanos</option>
+<option value="51" >Estética</option>
+<option value="67" >Filosofía</option>
+<option value="3" >Física</option>
+<option value="57" >Geografía</option>
+<option value="56" >Historia</option>
+<option value="23" >Ing Matemática y Computacional</option>
+<option value="4" >Ingeniería</option>
+<option value="18" >Ingeniería Biológica y Médica</option>
+<option value="26" >Instituto de Éticas Aplicadas</option>
+<option value="64" >Letras</option>
+<option value="6" >Matemáticas</option>
+<option value="24" >Medicina Veterinaria</option>
+<option value="96" >Movilidad e Intercambio</option>
+<option value="70" >Música</option>
+<option value="29" >Psicología</option>
+<option value="10" >Química</option>
+<option value="8" >Química y Farmacia</option>
+<option value="54" >Requisito Idioma</option>
+<option value="91" >Sociología</option>
+<option value="34" >Teatro</option>
+<option value="38" >Teología</option>
+<option value="30" >Trabajo Social</option>
+<option value="21" >Villarrica</option>
+</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold; width:90px" valign="top">Horario:</td>
+				<td>
+					<input type="hidden" name="cxml_horario_tipo_busqueda" value="si_tenga" />
+					Al menos este horario de...
+					
+					<select name="cxml_horario_tipo_busqueda_actividad">
+<option value="TODOS" selected="selected">Todos</option>
+<option value="CLAS" >CLAS</option>
+<option value="LAB" >LAB</option>
+<option value="LIB" >LIB</option>
+<option value="TES" >TES</option>
+<option value="SUP" >SUP</option>
+<option value="TAL" >TAL</option>
+<option value="TER" >TER</option>
+<option value="AYU" >AYU</option>
+<option value="PRA" >PRA</option>
+</select>
+					<br /><br />
+					<table width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #CCD1E5; background:#FFF">
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">&nbsp;</td>
+<td style="text-align:center; border:1px solid #CCD1E5">L</td>
+<td style="text-align:center; border:1px solid #CCD1E5">M</td>
+<td style="text-align:center; border:1px solid #CCD1E5">W</td>
+<td style="text-align:center; border:1px solid #CCD1E5">J</td>
+<td style="text-align:center; border:1px solid #CCD1E5">V</td>
+<td style="text-align:center; border:1px solid #CCD1E5">S</td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">08:20</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L1" value="L1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M1" value="M1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W1" value="W1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J1" value="J1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V1" value="V1"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S1" value="S1"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">09:40</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L2" value="L2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M2" value="M2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W2" value="W2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J2" value="J2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V2" value="V2"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S2" value="S2"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">11:00</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L3" value="L3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M3" value="M3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W3" value="W3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J3" value="J3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V3" value="V3"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S3" value="S3"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">12:20</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L4" value="L4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M4" value="M4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W4" value="W4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J4" value="J4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V4" value="V4"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S4" value="S4"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5;">13:30</td><td colspan="9" style="background:#E7EAF6;text-align:center;border:1px solid #CCD1E5;letter-spacing:18px">&nbsp;ALMUERZO</td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">14:50</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L5" value="L5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M5" value="M5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W5" value="W5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J5" value="J5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V5" value="V5"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S5" value="S5"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">16:10</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L6" value="L6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M6" value="M6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W6" value="W6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J6" value="J6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V6" value="V6"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S6" value="S6"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">17:30</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L7" value="L7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M7" value="M7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W7" value="W7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J7" value="J7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V7" value="V7"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S7" value="S7"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">18:50</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L8" value="L8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M8" value="M8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W8" value="W8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J8" value="J8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V8" value="V8"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S8" value="S8"  style="width:20px" /></td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">20:10</td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_L9" value="L9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_M9" value="M9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_W9" value="W9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_J9" value="J9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_V9" value="V9"  style="width:20px" /></td>
+<td style="text-align:center; border:1px solid #CCD1E5;"><input type="checkbox" name="cxml_modulo_S9" value="S9"  style="width:20px" /></td>
+</tr>
+</table>
+				</td>
+			</tr>
+			<tr>
+			<td style="font-weight:bold; width:115px">Reserva de Vacantes:</td>
+				<td>	
+					<div class="uc-form-check">
+						<input name="periodocheck" type="checkbox" value='' class="periodo" />
+						<label for="checkbox-1">Periodo Admisión</label>
+						<input name="escuelacheck"type="checkbox" value='' class="escuela" />
+						<label for="checkbox-2">Escuela Estudiante </label>
+						<input name="nivelcheck" type="checkbox" value='' class="nivel" />
+						<label for="checkbox-3">Nivel Programa</label>
+					</div>
+				</div>
+			</td>
+			</tr>
+			<tr class="periodoAdmision" style='display:none'>
+				<td  style="font-weight:bold; width:115px;">Periodo Admisión:</td>
+				<td>
+				<select class="periodoAdmision" name="cxml_periodo">
+<option class="periodoAdmision" value="TODOS" selected="selected">-- Todos --</option>
+<option class="periodoAdmision" value="201920" >201920</option>
+<option class="periodoAdmision" value="202020" >202020</option>
+<option class="periodoAdmision" value="202022" >202022</option>
+<option class="periodoAdmision" value="202120" >202120</option>
+<option class="periodoAdmision" value="202220" >202220</option>
+<option class="periodoAdmision" value="202320" >202320</option>
+<option class="periodoAdmision" value="202420" >202420</option>
+<option class="periodoAdmision" value="202422" >202422</option>
+<option class="periodoAdmision" value="202520" >202520</option>
+<option class="periodoAdmision" value="202522" >202522</option>
+<option class="periodoAdmision" value="202620" >202620</option>
+<option class="periodoAdmision" value="202622" >202622</option>
+<option class="periodoAdmision" value="202720" >202720</option>
+</select>
+				</td>				
+			</tr>
+			<tr class="escuelaEstudiante" style='display:none'>
+				<td style="font-weight:bold; width:115px">Escuela Estudiante:</td>
+				<td>
+				<select class="escuelaEstudiante" name="cxml_escuela">
+<option class="escuelaEstudiante" value="TODOS" selected="selected">-- Todos --</option>
+<option class="escuelaEstudiante" value="Actividades Universitarias" >Actividades Universitarias</option>
+<option class="escuelaEstudiante" value="Agronomía y Sistemas Naturales" >Agronomía y Sistemas Naturales</option>
+<option class="escuelaEstudiante" value="Alumnos Condicionales" >Alumnos Condicionales</option>
+<option class="escuelaEstudiante" value="Antropología" >Antropología</option>
+<option class="escuelaEstudiante" value="Arquitectura" >Arquitectura</option>
+<option class="escuelaEstudiante" value="Arte" >Arte</option>
+<option class="escuelaEstudiante" value="Astrofísica" >Astrofísica</option>
+<option class="escuelaEstudiante" value="Bachillerato" >Bachillerato</option>
+<option class="escuelaEstudiante" value="Bachillerato Inicia" >Bachillerato Inicia</option>
+<option class="escuelaEstudiante" value="Ciencia Política" >Ciencia Política</option>
+<option class="escuelaEstudiante" value="Ciencias Biológicas" >Ciencias Biológicas</option>
+<option class="escuelaEstudiante" value="Ciencias de la Computación" >Ciencias de la Computación</option>
+<option class="escuelaEstudiante" value="College" >College</option>
+<option class="escuelaEstudiante" value="Comunicaciones" >Comunicaciones</option>
+<option class="escuelaEstudiante" value="Construcción Civil" >Construcción Civil</option>
+<option class="escuelaEstudiante" value="Deportes" >Deportes</option>
+<option class="escuelaEstudiante" value="Derecho" >Derecho</option>
+<option class="escuelaEstudiante" value="Diseño" >Diseño</option>
+<option class="escuelaEstudiante" value="Economía y Administración" >Economía y Administración</option>
+<option class="escuelaEstudiante" value="Educación" >Educación</option>
+<option class="escuelaEstudiante" value="Escuela Ciencias de la Salud" >Escuela Ciencias de la Salud</option>
+<option class="escuelaEstudiante" value="Escuela de Enfermería" >Escuela de Enfermería</option>
+<option class="escuelaEstudiante" value="Escuela de Gobierno" >Escuela de Gobierno</option>
+<option class="escuelaEstudiante" value="Escuela de Graduados" >Escuela de Graduados</option>
+<option class="escuelaEstudiante" value="Escuela de Medicina" >Escuela de Medicina</option>
+<option class="escuelaEstudiante" value="Escuela de Odontología" >Escuela de Odontología</option>
+<option class="escuelaEstudiante" value="Estudios Urbanos" >Estudios Urbanos</option>
+<option class="escuelaEstudiante" value="Estudios de la Familia" >Estudios de la Familia</option>
+<option class="escuelaEstudiante" value="Estética" >Estética</option>
+<option class="escuelaEstudiante" value="Filosofía" >Filosofía</option>
+<option class="escuelaEstudiante" value="Física" >Física</option>
+<option class="escuelaEstudiante" value="Geografía" >Geografía</option>
+<option class="escuelaEstudiante" value="Historia" >Historia</option>
+<option class="escuelaEstudiante" value="Ing Matemática y Computacional" >Ing Matemática y Computacional</option>
+<option class="escuelaEstudiante" value="Ingeniería" >Ingeniería</option>
+<option class="escuelaEstudiante" value="Ingeniería Biológica y Médica" >Ingeniería Biológica y Médica</option>
+<option class="escuelaEstudiante" value="Instituto de Éticas Aplicadas" >Instituto de Éticas Aplicadas</option>
+<option class="escuelaEstudiante" value="Letras" >Letras</option>
+<option class="escuelaEstudiante" value="Matemáticas" >Matemáticas</option>
+<option class="escuelaEstudiante" value="Medicina Veterinaria" >Medicina Veterinaria</option>
+<option class="escuelaEstudiante" value="Movilidad e Intercambio" >Movilidad e Intercambio</option>
+<option class="escuelaEstudiante" value="Música" >Música</option>
+<option class="escuelaEstudiante" value="Psicología" >Psicología</option>
+<option class="escuelaEstudiante" value="Química" >Química</option>
+<option class="escuelaEstudiante" value="Química y Farmacia" >Química y Farmacia</option>
+<option class="escuelaEstudiante" value="Requisito Idioma" >Requisito Idioma</option>
+<option class="escuelaEstudiante" value="Sociología" >Sociología</option>
+<option class="escuelaEstudiante" value="Teatro" >Teatro</option>
+<option class="escuelaEstudiante" value="Teología" >Teología</option>
+<option class="escuelaEstudiante" value="Trabajo Social" >Trabajo Social</option>
+<option class="escuelaEstudiante" value="Villarrica" >Villarrica</option>
+</select>
+				</td>				
+			</tr>
+			<tr class="nivelPrograma" style='display:none'>
+				<td style="font-weight:bold; width:115px">Nivel Programa:</td>
+				<td>
+				<select class="nivelPrograma" name="cxml_nivel">
+<option class="nivelPrograma" value="TODOS" selected="selected">-- Todos --</option>
+<option class="nivelPrograma" value="Doctorado" >Doctorado</option>
+<option class="nivelPrograma" value="Magíster" >Magíster</option>
+<option class="nivelPrograma" value="Postítulo" >Postítulo</option>
+<option class="nivelPrograma" value="Pregrado" >Pregrado</option>
+<option class="nivelPrograma" value="Provisional" >Provisional</option>
+</select>
+				</td>				
+			</tr>
+		</table>
+		
+		<div style="margin-top:22px"></div>
+		<input type="submit" value="Buscar &nbsp;Cursos" class="boton" />
+		
+		<!-- Se comenta condición por petición obs toma 1 -->
+
+		<!-- php if(estaBuscando()) {  -->
+			&nbsp;&nbsp;
+			<input type="button" value="Limpiar &nbsp;Formulario" class="boton" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('formularioBusqueda.inc.php', 'divFormularioBusqueda');" data-cf-modified-ebcb1ceef909581f2bc0dde6-="" />
+		<!-- php }  -->
+
+	</form>
+</div>
+<!-- fin FORMULARIO DE BÚSQUEDA -->					</div>
+				</div>
+			</div> <!-- fin DIV IZQUIERDA -->
+			<!-- inicio DIV IZQUIERDA -->
+			<!-- DVC: Cambio posición de 20 a 30 px -->
+			<div style="float: right;padding-right:20px;">
+				<div style="border:1px solid #BAC0E4; background:#E7EAF6; width:580px; margin-bottom: 20px;">
+					<div style="background:#CCD1E5; text-align:left; margin: 2px">
+						<div style="font-weight:bold;font-size:12px; padding: 1px; margin-right:3px; padding-top:2px;padding-left:5px">
+							<img src="fotos/flechaIzquierda.jpg" alt="Horario" width="10" height="10" longdesc="Horario" style="margin-right:2px" />Mi Horario
+						</div>
+					</div>
+					<div id="divMiHorario">
+						
+<div style="padding:5px">
+
+	<script type="ebcb1ceef909581f2bc0dde6-text/javascript">
+
+		//esto es para que se desaparezca el DIV del quicksearch al perder el foco
+
+		$(document).ready(function() {
+
+			var quicksearchMouseOver = false;
+
+			$('#quicksearch_input').blur(function() {
+				if(!quicksearchMouseOver)
+					document.getElementById("quicksearch").style.visibility="hidden";
+			});
+
+			$("#quicksearch").mouseenter(function(){
+				quicksearchMouseOver = true;
+			}).mouseleave(function(){
+				quicksearchMouseOver = false;
+			});
+
+		});
+
+	</script>
+
+	<form onsubmit="if (!window.__cfRLUnblockHandlers) return false; javascript:return false;" data-cf-modified-ebcb1ceef909581f2bc0dde6-="">
+		<input type="text" id="quicksearch_input" size="30" onkeyup="if (!window.__cfRLUnblockHandlers) return false; showResult(this.value, event.keyCode||event.which)" autocomplete="off" value="Ingresa sigla o nombre para búsqueda rápida..." style="font-style:italic;color:#999;font-weight:normal" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:this.value='';this.style.color='#000';this.style.fontStyle='normal';this.style.fontWeight='bold';" data-cf-modified-ebcb1ceef909581f2bc0dde6-="" />
+		<div id="quicksearch"></div>
+	</form>
+
+</div>
+
+<div style="padding:5px"><table width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #CCD1E5; background:#FFF">
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5">&nbsp;</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">L</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">M</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">W</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">J</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">V</td>
+<td style="text-align:center; border:1px solid #CCD1E5;">S</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">08:20</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">09:40</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">11:00</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">12:20</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; border:1px solid #CCD1E5;">13:30</td><td colspan="6" style="background:#E7EAF6;text-align:center;border:1px solid #CCD1E5;letter-spacing:30px">&nbsp;ALMUERZO</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">14:50</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">16:10</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">17:30</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">18:50</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+<tr>
+<td style="text-align:center; width:20px; border:1px solid #CCD1E5;">20:10</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+<td style="text-align:center; width:60px; border:1px solid #CCD1E5; ">
+&nbsp;
+</td>
+</tr>
+</table></div>
+
+<div style="padding-left:5px; padding-right:5px">
+
+	<!-- div style="float:left; font-weight:bold; padding-right:2px;">
+		Simbología:
+	</div -->
+
+	<table width="100%">
+
+		<tr>
+
+		
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioCAT">&nbsp;</div>
+				Cátedra			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioAYUD">&nbsp;</div>
+				Ayudantía			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioLAB">&nbsp;</div>
+				Laboratorio			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioTERR">&nbsp;</div>
+				Terreno			</td>
+
+			</tr><tr>
+
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioTALL">&nbsp;</div>
+				Taller			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioPRAC">&nbsp;</div>
+				Práctica			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioTES">&nbsp;</div>
+				Tesis			</td>
+
+			
+			<td class="horarioSIMBOLOGIA">
+				<div style="width:12px;float:left;margin-right:5px" class="horarioOTRO">&nbsp;</div>
+				Otro			</td>
+
+			
+		</tr>
+
+	</table>
+
+</div>
+
+
+<div style="padding:10px;">
+	
+		
+	<div style="background:#CCD1E5; text-align:left; margin-bottom:15px; margin-top:10px">
+		<div style="font-weight:bold; font-size:16px; padding: 1px; margin-left:3px; padding-top:2px;">
+			Programa tu horario de forma fácil y rápida
+		</div>
+	</div>
+
+	Realiza una búsqueda en el formulario de la izquierda para comenzar a programar tu horario.<br /><br />
+
+	Luego haz click en los íconos de la derecha para agregar cursos:<br /><br />
+
+	<img src="fotos/tutorial.png" height="145" width="380" alt="Tutorial" style="border:0px; margin-top:5px" />
+
+	
+</div>					</div>
+				</div>
+			</div> <!-- fin DIV IZQUIERDA -->
+		</div>
+	</div>
+	<div style="clear:both"></div>
+</div>
+
+
+	<a name="resultados"></a>
+	<div style="border:1px solid #BAC0E4; border-bottom:0px; background:#F1F8FD; padding:20px;">
+
+		<div style="font-size:16px; font-weight:bold; margin-bottom:10px;">
+			Resultados de la Búsqueda
+		</div>
+
+		<div style="font-size:12px; font-weight:bold; margin-top:20px; margin-bottom:20px">
+			<div style="margin-bottom:5px">
+				Ayuda:
+			</div>
+			<img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /> Para agregar un curso a tu horario haz click en este ícono.
+			<br />
+			<img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> Puedes poner el puntero del mouse sobre este ícono para leer la información detallada de cada curso.
+			<div style="margin-top:15px; padding:10px 14px; border: 2px solid #003366; background-color: #F0F4F8; color: #33475B; border-radius: 0px; font-weight: normal; line-height: 1.6; font-size: 13px; max-width: 750px;">
+        		<strong style="color: #7F8C8D; font-weight: bold;">Interárea:</strong> Cursos que tributan a las áreas de FG: Artes, Ciencias Sociales, Ciencia y Tecnología, Ecología Integral y Sustentabilidad, Humanidades, Pensamiento Matemático, Salud y Bienestar
+    		</div>
+		</div>
+
+		<table width="100%" cellpadding="3" cellspacing="1" border="0">
+<tr><td style="text-align:center; font-weight:bold; font-size:16px; color:#FFFFFF; background:#1730A6; padding:2px; margin:2px" colspan="18">Estudios Urbanos</td></tr>
+<tr style="background:#CCD1E5;">
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">NRC</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Sigla</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Permite Retiro</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">¿Se dicta en inglés?</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Sec.</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">¿Requiere Aprob. Especial?</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Área de FG</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Formato Curso</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Categoría</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Nombre</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Profesor</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Campus</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Créd.</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" colspan="3">Vacantes</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Horario</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;" rowspan="2">Agregar al horario</td>
+</tr>
+<tr style="background:#CCD1E5;">
+<td style="font-weight:bold;font-size:11px;text-align:center;">Total</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;">Disponibles</td>
+<td style="font-weight:bold;font-size:11px;text-align:center;">Reservadas</td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">31434</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=AEU2000&seccion=1&nrc=31434" title="AEU2000 Accesibilidad en los Espacios de la Ciudad"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> AEU2000</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Accesibilidad en los Espacios de la Ciudad</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Ladr%C3%B3n+de+Guevara+Felipe#resultados" title="Ver todos los cursos de Ladrón de Guevara Felipe">Ladrón de Guevara Felipe</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=31434&termcode=2027-1&cantidad_dis=20&cantidad_min=20&cantidad_ocu=0&nombre=Accesibilidad+en+los+Espacios+de+la+Ciudad&sigla=AEU2000&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=AEU2000&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">31323</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=AEU2003&seccion=1&nrc=31323" title="AEU2003 Diseño Estratégico de Información Ambiental"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> AEU2003</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Pensamiento Matematico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Diseño Estratégico de Información Ambiental</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Pedraza+Pedro#resultados" title="Ver todos los cursos de Pedraza Pedro">Pedraza Pedro</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=31323&termcode=2027-1&cantidad_dis=70&cantidad_min=70&cantidad_ocu=0&nombre=Dise%C3%B1o+Estrat%C3%A9gico+de+Informaci%C3%B3n+Ambiental&sigla=AEU2003&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=AEU2003&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">34363</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=AEU2003&seccion=2&nrc=34363" title="AEU2003 Diseño Estratégico de Información Ambiental"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> AEU2003</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Pensamiento Matematico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Diseño Estratégico de Información Ambiental</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Guzman+Simon#resultados" title="Ver todos los cursos de Guzman Simon">Guzman Simon</a>, <br /><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Vera+Rodrigo#resultados" title="Ver todos los cursos de Vera Rodrigo">Vera Rodrigo</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=34363&termcode=2027-1&cantidad_dis=70&cantidad_min=70&cantidad_ocu=0&nombre=Dise%C3%B1o+Estrat%C3%A9gico+de+Informaci%C3%B3n+Ambiental&sigla=AEU2003&seccion=2');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L:5,6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=AEU2003&seccion=2', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">14496</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2002&seccion=1&nrc=14496" title="IEU2002 Sociología de las Grandes Ciudades"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2002</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ciencias Sociales
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Online Sincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Sociología de las Grandes Ciudades</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Sabatini+Francisco#resultados" title="Ver todos los cursos de Sabatini Francisco">Sabatini Francisco</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">90</td>
+<td style="font-size:13px;text-align:center;">90</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=14496&termcode=2027-1&cantidad_dis=90&cantidad_min=90&cantidad_ocu=0&nombre=Sociolog%C3%ADa+de+las+Grandes+Ciudades&sigla=IEU2002&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L:2,3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2002&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">15433</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2002&seccion=2&nrc=15433" title="IEU2002 Sociología de las Grandes Ciudades"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2002</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ciencias Sociales
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Sociología de las Grandes Ciudades</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Ruiz-Tagle+Javier#resultados" title="Ver todos los cursos de Ruiz-Tagle Javier">Ruiz-Tagle Javier</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">90</td>
+<td style="font-size:13px;text-align:center;">90</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=15433&termcode=2027-1&cantidad_dis=90&cantidad_min=90&cantidad_ocu=0&nombre=Sociolog%C3%ADa+de+las+Grandes+Ciudades&sigla=IEU2002&seccion=2');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2002&seccion=2', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">15405</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2002&seccion=3&nrc=15405" title="IEU2002 Sociología de las Grandes Ciudades"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2002</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">3</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ciencias Sociales
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Sociología de las Grandes Ciudades</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Matus+Christian#resultados" title="Ver todos los cursos de Matus Christian">Matus Christian</a></td>
+<td style="font-size:13px;text-align:left;">Oriente</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">46</td>
+<td style="font-size:13px;text-align:center;">46</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=15405&termcode=2027-1&cantidad_dis=46&cantidad_min=46&cantidad_ocu=0&nombre=Sociolog%C3%ADa+de+las+Grandes+Ciudades&sigla=IEU2002&seccion=3');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:6,7
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2002&seccion=3', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">31324</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2002&seccion=4&nrc=31324" title="IEU2002 Sociología de las Grandes Ciudades"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2002</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">4</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ciencias Sociales
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Sociología de las Grandes Ciudades</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Carvajal+Diego#resultados" title="Ver todos los cursos de Carvajal Diego">Carvajal Diego</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">90</td>
+<td style="font-size:13px;text-align:center;">90</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=31324&termcode=2027-1&cantidad_dis=90&cantidad_min=90&cantidad_ocu=0&nombre=Sociolog%C3%ADa+de+las+Grandes+Ciudades&sigla=IEU2002&seccion=4');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:5,6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2002&seccion=4', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">31322</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2043&seccion=1&nrc=31322" title="IEU2043 Ciudades, Gobiernos y Calidad de Vida"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2043</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ciencias Sociales
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Ciudades, Gobiernos y Calidad de Vida</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Orellana+Arturo#resultados" title="Ver todos los cursos de Orellana Arturo">Orellana Arturo</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=31322&termcode=2027-1&cantidad_dis=70&cantidad_min=70&cantidad_ocu=0&nombre=Ciudades%2C+Gobiernos+y+Calidad+de+Vida&sigla=IEU2043&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2043&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">25281</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2047&seccion=1&nrc=25281" title="IEU2047 Desarrollo Local Sustentable: Conceptos, Prácticas y Políticas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2047</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ecolog Integra y Sustentabilid
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Desarrollo Local Sustentable: Conceptos, Prácticas y Políticas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Vial+Gonzalo#resultados" title="Ver todos los cursos de Vial Gonzalo">Vial Gonzalo</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=25281&termcode=2027-1&cantidad_dis=70&cantidad_min=70&cantidad_ocu=0&nombre=Desarrollo+Local+Sustentable%3A+Conceptos%2C+Pr%C3%A1cticas+y+Pol%C3%ADticas&sigla=IEU2047&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:5,6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2047&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">33851</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2047&seccion=2&nrc=33851" title="IEU2047 Desarrollo Local Sustentable: Conceptos, Prácticas y Políticas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2047</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ecolog Integra y Sustentabilid
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Desarrollo Local Sustentable: Conceptos, Prácticas y Políticas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Romero+Jose#resultados" title="Ver todos los cursos de Romero Jose">Romero Jose</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33851&termcode=2027-1&cantidad_dis=70&cantidad_min=70&cantidad_ocu=0&nombre=Desarrollo+Local+Sustentable%3A+Conceptos%2C+Pr%C3%A1cticas+y+Pol%C3%ADticas&sigla=IEU2047&seccion=2');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2047&seccion=2', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">25282</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2048&seccion=1&nrc=25282" title="IEU2048 Exploraciones Urbanas: Territorio Sustentable"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2048</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ecolog Integra y Sustentabilid
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Exploraciones Urbanas: Territorio Sustentable</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Zaviezo+Daniela#resultados" title="Ver todos los cursos de Zaviezo Daniela">Zaviezo Daniela</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=25282&termcode=2027-1&cantidad_dis=70&cantidad_min=70&cantidad_ocu=0&nombre=Exploraciones+Urbanas%3A+Territorio+Sustentable&sigla=IEU2048&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2048&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">25283</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2048&seccion=2&nrc=25283" title="IEU2048 Exploraciones Urbanas: Territorio Sustentable"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2048</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ecolog Integra y Sustentabilid
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Exploraciones Urbanas: Territorio Sustentable</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Rugiero+Vanessa#resultados" title="Ver todos los cursos de Rugiero Vanessa">Rugiero Vanessa</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=25283&termcode=2027-1&cantidad_dis=70&cantidad_min=70&cantidad_ocu=0&nombre=Exploraciones+Urbanas%3A+Territorio+Sustentable&sigla=IEU2048&seccion=2');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:5,6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2048&seccion=2', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">27100</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2050&seccion=1&nrc=27100" title="IEU2050 Planificación Urbana Participativa"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2050</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ecolog Integra y Sustentabilid
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Planificación Urbana Participativa</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Stamm+Caroline#resultados" title="Ver todos los cursos de Stamm Caroline">Stamm Caroline</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=27100&termcode=2027-1&cantidad_dis=70&cantidad_min=70&cantidad_ocu=0&nombre=Planificaci%C3%B3n+Urbana+Participativa&sigla=IEU2050&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2050&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">30220</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2050&seccion=2&nrc=30220" title="IEU2050 Planificación Urbana Participativa"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2050</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ecolog Integra y Sustentabilid
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Planificación Urbana Participativa</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Gurdon+Carole#resultados" title="Ver todos los cursos de Gurdon Carole">Gurdon Carole</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=30220&termcode=2027-1&cantidad_dis=70&cantidad_min=70&cantidad_ocu=0&nombre=Planificaci%C3%B3n+Urbana+Participativa&sigla=IEU2050&seccion=2');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2050&seccion=2', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">28261</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2051&seccion=1&nrc=28261" title="IEU2051 Género y Ciudad: Aproximaciones a Un Urbanismo Feminista"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2051</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Humanidades
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Género y Ciudad: Aproximaciones a Un Urbanismo Feminista</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Reyes+Vania#resultados" title="Ver todos los cursos de Reyes Vania">Reyes Vania</a></td>
+<td style="font-size:13px;text-align:left;">Casa Central</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28261&termcode=2027-1&cantidad_dis=70&cantidad_min=70&cantidad_ocu=0&nombre=G%C3%A9nero+y+Ciudad%3A+Aproximaciones+a+Un+Urbanismo+Feminista&sigla=IEU2051&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:5,6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2051&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">33855</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2051&seccion=2&nrc=33855" title="IEU2051 Género y Ciudad: Aproximaciones a Un Urbanismo Feminista"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2051</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Humanidades
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Género y Ciudad: Aproximaciones a Un Urbanismo Feminista</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Riveros+Norma#resultados" title="Ver todos los cursos de Riveros Norma">Riveros Norma</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33855&termcode=2027-1&cantidad_dis=70&cantidad_min=70&cantidad_ocu=0&nombre=G%C3%A9nero+y+Ciudad%3A+Aproximaciones+a+Un+Urbanismo+Feminista&sigla=IEU2051&seccion=2');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:5,6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2051&seccion=2', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">28256</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2052&seccion=1&nrc=28256" title="IEU2052 Exploraciones Urbanas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2052</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ecolog Integra y Sustentabilid
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Exploraciones Urbanas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Garces+Gabriela#resultados" title="Ver todos los cursos de Garces Gabriela">Garces Gabriela</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28256&termcode=2027-1&cantidad_dis=70&cantidad_min=70&cantidad_ocu=0&nombre=Exploraciones+Urbanas&sigla=IEU2052&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2052&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">33853</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2052&seccion=2&nrc=33853" title="IEU2052 Exploraciones Urbanas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2052</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ecolog Integra y Sustentabilid
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Exploraciones Urbanas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Por+Fijar#resultados" title="Ver todos los cursos de Por Fijar">Por Fijar</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=33853&termcode=2027-1&cantidad_dis=70&cantidad_min=70&cantidad_ocu=0&nombre=Exploraciones+Urbanas&sigla=IEU2052&seccion=2');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L:5,6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2052&seccion=2', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">29643</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2053&seccion=1&nrc=29643" title="IEU2053 Taller de Gestión y Estrategias Territoriales (A+S)"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2053</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Aprendizaje Servicio
+</br></br>
+</td>
+<td style="font-size:13px;text-align:left;">Taller de Gestión y Estrategias Territoriales (A+S)</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Gurdon+Carole#resultados" title="Ver todos los cursos de Gurdon Carole">Gurdon Carole</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">15</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=29643&termcode=2027-1&cantidad_dis=30&cantidad_min=30&cantidad_ocu=0&nombre=Taller+de+Gesti%C3%B3n+y+Estrategias+Territoriales+%28A%2BS%29&sigla=IEU2053&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2053&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">29646</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2062&seccion=1&nrc=29646" title="IEU2062 La Ciudad: Historia y Procesos"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2062</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">La Ciudad: Historia y Procesos</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Gonz%C3%A1lez+Marco#resultados" title="Ver todos los cursos de González Marco">González Marco</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">40</td>
+<td style="font-size:13px;text-align:center;">40</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=29646&termcode=2027-1&cantidad_dis=40&cantidad_min=40&cantidad_ocu=0&nombre=La+Ciudad%3A+Historia+y+Procesos&sigla=IEU2062&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L:5,6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2062&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">29642</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2063&seccion=1&nrc=29642" title="IEU2063 Planificación Urbana: Teoría y Método"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2063</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Planificación Urbana: Teoría y Método</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Zapata+Mar%C3%ADa#resultados" title="Ver todos los cursos de Zapata María">Zapata María</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">40</td>
+<td style="font-size:13px;text-align:center;">40</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=29642&termcode=2027-1&cantidad_dis=40&cantidad_min=40&cantidad_ocu=0&nombre=Planificaci%C3%B3n+Urbana%3A+Teor%C3%ADa+y+M%C3%A9todo&sigla=IEU2063&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2063&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">29644</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2065&seccion=1&nrc=29644" title="IEU2065 Técnicas de Representación Espacial"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2065</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Técnicas de Representación Espacial</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Guzman+Simon#resultados" title="Ver todos los cursos de Guzman Simon">Guzman Simon</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">25</td>
+<td style="font-size:13px;text-align:center;">25</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=29644&termcode=2027-1&cantidad_dis=25&cantidad_min=25&cantidad_ocu=0&nombre=T%C3%A9cnicas+de+Representaci%C3%B3n+Espacial&sigla=IEU2065&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2065&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">29641</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2067&seccion=1&nrc=29641" title="IEU2067 Energía, Infraestructura y Territorio"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2067</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ecolog Integra y Sustentabilid
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Energía, Infraestructura y Territorio</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Rodriguez+Claudia#resultados" title="Ver todos los cursos de Rodriguez Claudia">Rodriguez Claudia</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=29641&termcode=2027-1&cantidad_dis=70&cantidad_min=70&cantidad_ocu=0&nombre=Energ%C3%ADa%2C+Infraestructura+y+Territorio&sigla=IEU2067&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2067&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">34453</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2071&seccion=1&nrc=34453" title="IEU2071 Ciudades en Movimiento"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2071</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Ciudades en Movimiento</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Figueroa+Oscar#resultados" title="Ver todos los cursos de Figueroa Oscar">Figueroa Oscar</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=34453&termcode=2027-1&cantidad_dis=70&cantidad_min=70&cantidad_ocu=0&nombre=Ciudades+en+Movimiento&sigla=IEU2071&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2071&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">32976</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2080&seccion=1&nrc=32976" title="IEU2080 Futuros Urbanos 2100: Planificación Integrada para Ciudades Sostenibles y Resilientes"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2080</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ecolog Integra y Sustentabilid
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Futuros Urbanos 2100: Planificación Integrada para Ciudades Sostenibles y Resilientes</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Guzman+Pablo#resultados" title="Ver todos los cursos de Guzman Pablo">Guzman Pablo</a></td>
+<td style="font-size:13px;text-align:left;">San Joaquín</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;">70</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=32976&termcode=2027-1&cantidad_dis=70&cantidad_min=70&cantidad_ocu=0&nombre=Futuros+Urbanos+2100%3A+Planificaci%C3%B3n+Integrada+para+Ciudades+Sostenibles+y+Resilientes&sigla=IEU2080&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2080&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">32977</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2080&seccion=2&nrc=32977" title="IEU2080 Futuros Urbanos 2100: Planificación Integrada para Ciudades Sostenibles y Resilientes"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2080</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">2</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+Ecolog Integra y Sustentabilid
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Futuros Urbanos 2100: Planificación Integrada para Ciudades Sostenibles y Resilientes</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Pedraza+Pedro#resultados" title="Ver todos los cursos de Pedraza Pedro">Pedraza Pedro</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">60</td>
+<td style="font-size:13px;text-align:center;">60</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=32977&termcode=2027-1&cantidad_dis=60&cantidad_min=60&cantidad_ocu=0&nombre=Futuros+Urbanos+2100%3A+Planificaci%C3%B3n+Integrada+para+Ciudades+Sostenibles+y+Resilientes&sigla=IEU2080&seccion=2');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2080&seccion=2', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">34364</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2101&seccion=1&nrc=34364" title="IEU2101 Taller de Introducción a la Planificación Urbana"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2101</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Taller de Introducción a la Planificación Urbana</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Bergamini+Kay#resultados" title="Ver todos los cursos de Bergamini Kay">Bergamini Kay</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">15</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=34364&termcode=2027-1&cantidad_dis=30&cantidad_min=30&cantidad_ocu=0&nombre=Taller+de+Introducci%C3%B3n+a+la+Planificaci%C3%B3n+Urbana&sigla=IEU2101&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:2,3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:2,3,4
+</td>
+<td style="padding-right:5px">
+AYU
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2101&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">34365</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU2102&seccion=1&nrc=34365" title="IEU2102 Ciudad, Urbanización y Urbanismo"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU2102</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Ciudad, Urbanización y Urbanismo</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Ibarra+Macarena#resultados" title="Ver todos los cursos de Ibarra Macarena">Ibarra Macarena</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=34365&termcode=2027-1&cantidad_dis=30&cantidad_min=30&cantidad_ocu=0&nombre=Ciudad%2C+Urbanizaci%C3%B3n+y+Urbanismo&sigla=IEU2102&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+L:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU2102&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">31904</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3025&seccion=1&nrc=31904" title="IEU3025 Gestión de Proyectos Inmobiliarios"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3025</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial y Online Sincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Gestión de Proyectos Inmobiliarios</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Contrucci+Pablo#resultados" title="Ver todos los cursos de Contrucci Pablo">Contrucci Pablo</a></td>
+<td style="font-size:13px;text-align:left;">Campus Externo</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">41</td>
+<td style="font-size:13px;text-align:center;">41</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=31904&termcode=2027-1&cantidad_dis=41&cantidad_min=41&cantidad_ocu=0&nombre=Gesti%C3%B3n+de+Proyectos+Inmobiliarios&sigla=IEU3025&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:7,8
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3025&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">32975</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3035&seccion=1&nrc=32975" title="IEU3035 Gestión Público-Privada para el Desarrollo"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3035</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Gestión Público-Privada para el Desarrollo</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Burgos+Vicente#resultados" title="Ver todos los cursos de Burgos Vicente">Burgos Vicente</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=32975&termcode=2027-1&cantidad_dis=20&cantidad_min=20&cantidad_ocu=0&nombre=Gesti%C3%B3n+P%C3%BAblico-Privada+para+el+Desarrollo&sigla=IEU3035&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:8,9
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3035&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">14753</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3046&seccion=1&nrc=14753" title="IEU3046 Legislación y Mecanismos Urbanos Aplicados"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3046</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Legislación y Mecanismos Urbanos Aplicados</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Zapata+Mar%C3%ADa#resultados" title="Ver todos los cursos de Zapata María">Zapata María</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=14753&termcode=2027-1&cantidad_dis=20&cantidad_min=20&cantidad_ocu=0&nombre=Legislaci%C3%B3n+y+Mecanismos+Urbanos+Aplicados&sigla=IEU3046&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:8,9
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3046&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">26536</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3047&seccion=1&nrc=26536" title="IEU3047 Cambio Climático y Planificación Urbano-Regional"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3047</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Cambio Climático y Planificación Urbano-Regional</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Rugiero+Vanessa#resultados" title="Ver todos los cursos de Rugiero Vanessa">Rugiero Vanessa</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=26536&termcode=2027-1&cantidad_dis=20&cantidad_min=20&cantidad_ocu=0&nombre=Cambio+Clim%C3%A1tico+y+Planificaci%C3%B3n+Urbano-Regional&sigla=IEU3047&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3047&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">32971</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3054&seccion=1&nrc=32971" title="IEU3054 Modernización Urbana en América Latina, 1940s - 2000s"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3054</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Sincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Modernización Urbana en América Latina, 1940s - 2000s</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Almandoz+Arturo#resultados" title="Ver todos los cursos de Almandoz Arturo">Almandoz Arturo</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=32971&termcode=2027-1&cantidad_dis=20&cantidad_min=20&cantidad_ocu=0&nombre=Modernizaci%C3%B3n+Urbana+en+Am%C3%A9rica+Latina%2C+1940s+-+2000s&sigla=IEU3054&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:8,9
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3054&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">34361</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3062&seccion=1&nrc=34361" title="IEU3062 Segregación, Gentrificación y Políticas Urbanas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3062</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Segregación, Gentrificación y Políticas Urbanas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Sabatini+Francisco#resultados" title="Ver todos los cursos de Sabatini Francisco">Sabatini Francisco</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=34361&termcode=2027-1&cantidad_dis=20&cantidad_min=20&cantidad_ocu=0&nombre=Segregaci%C3%B3n%2C+Gentrificaci%C3%B3n+y+Pol%C3%ADticas+Urbanas&sigla=IEU3062&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:5,6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3062&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">34362</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3088&seccion=1&nrc=34362" title="IEU3088 Desafíos Ético-Políticos del Desarrollo Urbano y Territorial"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3088</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Desafíos Ético-Políticos del Desarrollo Urbano y Territorial</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Matus+Christian#resultados" title="Ver todos los cursos de Matus Christian">Matus Christian</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=34362&termcode=2027-1&cantidad_dis=10&cantidad_min=10&cantidad_ocu=0&nombre=Desaf%C3%ADos+%C3%89tico-Pol%C3%ADticos+del+Desarrollo+Urbano+y+Territorial&sigla=IEU3088&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3088&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">14551</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3090&seccion=1&nrc=14551" title="IEU3090 Tesis I"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3090</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Tesis I</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Link+Felipe#resultados" title="Ver todos los cursos de Link Felipe">Link Felipe</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">15</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=14551&termcode=2027-1&cantidad_dis=10&cantidad_min=10&cantidad_ocu=0&nombre=Tesis+I&sigla=IEU3090&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:5,6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3090&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">15422</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3091&seccion=1&nrc=15422" title="IEU3091 Tesis II"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3091</div></td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Tesis II</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Direcci%C3%B3n+Docente#resultados" title="Ver todos los cursos de Dirección Docente">Dirección Docente</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">25</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=15422&termcode=2027-1&cantidad_dis=5&cantidad_min=5&cantidad_ocu=0&nombre=Tesis+II&sigla=IEU3091&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+TES
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3091&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">14772</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3092&seccion=1&nrc=14772" title="IEU3092 Planificación del Desarrollo Urbano y Territorial"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3092</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Planificación del Desarrollo Urbano y Territorial</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Vicuna+Maria#resultados" title="Ver todos los cursos de Vicuna Maria">Vicuna Maria</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=14772&termcode=2027-1&cantidad_dis=10&cantidad_min=10&cantidad_ocu=0&nombre=Planificaci%C3%B3n+del+Desarrollo+Urbano+y+Territorial&sigla=IEU3092&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:5,6
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3092&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">28047</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3200&seccion=1&nrc=28047" title="IEU3200 Teoría y Ética de la Planificación Urbana"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3200</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Teoría y Ética de la Planificación Urbana</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Vecchio+Giovanni#resultados" title="Ver todos los cursos de Vecchio Giovanni">Vecchio Giovanni</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">25</td>
+<td style="font-size:13px;text-align:center;">25</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28047&termcode=2027-1&cantidad_dis=25&cantidad_min=25&cantidad_ocu=0&nombre=Teor%C3%ADa+y+%C3%89tica+de+la+Planificaci%C3%B3n+Urbana&sigla=IEU3200&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3200&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">28049</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3201&seccion=1&nrc=28049" title="IEU3201 Métodos de Análisis Urbano"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3201</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Métodos de Análisis Urbano</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Truffello+Ricardo#resultados" title="Ver todos los cursos de Truffello Ricardo">Truffello Ricardo</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">25</td>
+<td style="font-size:13px;text-align:center;">25</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28049&termcode=2027-1&cantidad_dis=25&cantidad_min=25&cantidad_ocu=0&nombre=M%C3%A9todos+de+An%C3%A1lisis+Urbano&sigla=IEU3201&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:1,2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3201&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">28048</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3202&seccion=1&nrc=28048" title="IEU3202 Economía y Desarrollo Urbano"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3202</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Economía y Desarrollo Urbano</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Moreno+Daniel#resultados" title="Ver todos los cursos de Moreno Daniel">Moreno Daniel</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">25</td>
+<td style="font-size:13px;text-align:center;">25</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=28048&termcode=2027-1&cantidad_dis=25&cantidad_min=25&cantidad_ocu=0&nombre=Econom%C3%ADa+y+Desarrollo+Urbano&sigla=IEU3202&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+S:2,3
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3202&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">29632</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3205&seccion=1&nrc=29632" title="IEU3205 Taller de Planificación Urbana"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3205</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Taller de Planificación Urbana</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Guzman+Pablo#resultados" title="Ver todos los cursos de Guzman Pablo">Guzman Pablo</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">15</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=29632&termcode=2027-1&cantidad_dis=5&cantidad_min=5&cantidad_ocu=0&nombre=Taller+de+Planificaci%C3%B3n+Urbana&sigla=IEU3205&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:5,6,7
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3205&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">29634</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3206&seccion=1&nrc=29634" title="IEU3206 Plan de Intervención Urbana"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3206</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Plan de Intervención Urbana</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Direcci%C3%B3n+Docente#resultados" title="Ver todos los cursos de Dirección Docente">Dirección Docente</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">25</td>
+<td style="font-size:13px;text-align:center;">12</td>
+<td style="font-size:13px;text-align:center;">12</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=29634&termcode=2027-1&cantidad_dis=12&cantidad_min=12&cantidad_ocu=0&nombre=Plan+de+Intervenci%C3%B3n+Urbana&sigla=IEU3206&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3206&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">29626</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3209&seccion=1&nrc=29626" title="IEU3209 Infraestructuras, Redes y Equipamientos Urbanos"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3209</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Infraestructuras, Redes y Equipamientos Urbanos</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Vecchio+Giovanni#resultados" title="Ver todos los cursos de Vecchio Giovanni">Vecchio Giovanni</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=29626&termcode=2027-1&cantidad_dis=20&cantidad_min=20&cantidad_ocu=0&nombre=Infraestructuras%2C+Redes+y+Equipamientos+Urbanos&sigla=IEU3209&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3209&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">29645</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3211&seccion=1&nrc=29645" title="IEU3211 Práctica Profesional Planificación Urbana"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3211</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Práctica Profesional Planificación Urbana</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Moreno+Daniel#resultados" title="Ver todos los cursos de Moreno Daniel">Moreno Daniel</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">15</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=29645&termcode=2027-1&cantidad_dis=5&cantidad_min=5&cantidad_ocu=0&nombre=Pr%C3%A1ctica+Profesional+Planificaci%C3%B3n+Urbana&sigla=IEU3211&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+:
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3211&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">29628</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3212&seccion=1&nrc=29628" title="IEU3212 Taller de Planificación Urbana Estratégica"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3212</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Taller de Planificación Urbana Estratégica</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Moris+Roberto#resultados" title="Ver todos los cursos de Moris Roberto">Moris Roberto</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">15</td>
+<td style="font-size:13px;text-align:center;">6</td>
+<td style="font-size:13px;text-align:center;">6</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=29628&termcode=2027-1&cantidad_dis=6&cantidad_min=6&cantidad_ocu=0&nombre=Taller+de+Planificaci%C3%B3n+Urbana+Estrat%C3%A9gica&sigla=IEU3212&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+M:5
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:1,2
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3212&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">29631</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3215&seccion=1&nrc=29631" title="IEU3215 Legislación y Normativa Ambiental: Teoría y Práctica para la Aplicación en Gestión Ambiental"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3215</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Sincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Legislación y Normativa Ambiental: Teoría y Práctica para la Aplicación en Gestión Ambiental</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Por+Fijar#resultados" title="Ver todos los cursos de Por Fijar">Por Fijar</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;">20</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=29631&termcode=2027-1&cantidad_dis=20&cantidad_min=20&cantidad_ocu=0&nombre=Legislaci%C3%B3n+y+Normativa+Ambiental%3A+Teor%C3%ADa+y+Pr%C3%A1ctica+para+la+Aplicaci%C3%B3n+en+Gesti%C3%B3n+Ambiental&sigla=IEU3215&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:8,9
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3215&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">32973</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3219&seccion=1&nrc=32973" title="IEU3219 Ia, Big Data y Estudios Urbanos: Evaluación Crítica para la Planificación Territorial"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3219</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Sincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Ia, Big Data y Estudios Urbanos: Evaluación Crítica para la Planificación Territorial</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Truffello+Ricardo#resultados" title="Ver todos los cursos de Truffello Ricardo">Truffello Ricardo</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;">30</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=32973&termcode=2027-1&cantidad_dis=30&cantidad_min=30&cantidad_ocu=0&nombre=Ia%2C+Big+Data+y+Estudios+Urbanos%3A+Evaluaci%C3%B3n+Cr%C3%ADtica+para+la+Planificaci%C3%B3n+Territorial&sigla=IEU3219&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:8,9
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3219&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">32974</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3220&seccion=1&nrc=32974" title="IEU3220 Resiliencia Urbana: Teorías, Estrategias y Prácticas"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3220</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Sincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Resiliencia Urbana: Teorías, Estrategias y Prácticas</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Moris+Roberto#resultados" title="Ver todos los cursos de Moris Roberto">Moris Roberto</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">5</td>
+<td style="font-size:13px;text-align:center;">25</td>
+<td style="font-size:13px;text-align:center;">25</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=32974&termcode=2027-1&cantidad_dis=25&cantidad_min=25&cantidad_ocu=0&nombre=Resiliencia+Urbana%3A+Teor%C3%ADas%2C+Estrategias+y+Pr%C3%A1cticas&sigla=IEU3220&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:8,9
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3220&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">34360</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3222&seccion=1&nrc=34360" title="IEU3222 Asentamientos Humanos y Cambio Climático"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3222</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Sincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Asentamientos Humanos y Cambio Climático</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Rojas+Carolina#resultados" title="Ver todos los cursos de Rojas Carolina">Rojas Carolina</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=34360&termcode=2027-1&cantidad_dis=10&cantidad_min=10&cantidad_ocu=0&nombre=Asentamientos+Humanos+y+Cambio+Clim%C3%A1tico&sigla=IEU3222&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:6,7
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3222&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">34359</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU3223&seccion=1&nrc=34359" title="IEU3223 Instrumentos de Planificación y Gestión Ambiental y Territorial"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU3223</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Online Sincrónico
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Instrumentos de Planificación y Gestión Ambiental y Territorial</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Bergamini+Kay#resultados" title="Ver todos los cursos de Bergamini Kay">Bergamini Kay</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=34359&termcode=2027-1&cantidad_dis=10&cantidad_min=10&cantidad_ocu=0&nombre=Instrumentos+de+Planificaci%C3%B3n+y+Gesti%C3%B3n+Ambiental+y+Territorial&sigla=IEU3223&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+J:6,7
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU3223&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowImpar">
+<td style="font-size:13px;text-align:center;">14556</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU4001&seccion=1&nrc=14556" title="IEU4001 Teoria y Evolucion de la Ciudad y el Territorio"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU4001</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Teoria y Evolucion de la Ciudad y el Territorio</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Link+Felipe#resultados" title="Ver todos los cursos de Link Felipe">Link Felipe</a></td>
+<td style="font-size:13px;text-align:left;">Lo Contador</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=14556&termcode=2027-1&cantidad_dis=10&cantidad_min=10&cantidad_ocu=0&nombre=Teoria+y+Evolucion+de+la+Ciudad+y+el+Territorio&sigla=IEU4001&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+V:3,4
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU4001&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+<tr class="resultadosRowPar">
+<td style="font-size:13px;text-align:center;">30415</td>
+<td style="font-size:13px;text-align:left;" class="tooltipInfoCurso" rel="informacionCurso.ajax.php?semestre=2027-1&sigla=IEU5000&seccion=1&nrc=30415" title="IEU5000 Chilean Identity in Concrete Images: Urban, Social and Cultural Processes"><div style="min-width:88px;margin-left:5px"><img src="fotos/info.png" height="18" width="18" alt="Info" style="vertical-align:text-bottom" /> IEU5000</div></td>
+<td style="font-size:13px;text-align:center;width:5px;"> SI </td>
+<td style="font-size:13px;text-align:center;width:5px;">Si</td>
+<td style="font-size:13px;text-align:center;">1</td>
+<td style="font-size:13px;text-align:center;width:5px;">NO</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="width:10px;text-align:left;">
+Presencial
+</br></br>
+</td>
+<td style="width:10px;text-align:left;">
+</td>
+<td style="font-size:13px;text-align:left;">Chilean Identity in Concrete Images: Urban, Social and Cultural Processes</td>
+<td style="font-size:13px;text-align:left;"><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Reyes+Vania#resultados" title="Ver todos los cursos de Reyes Vania">Reyes Vania</a>, <br /><a href="?cxml_semestre=2027-1&amp;cxml_profesor=Bustamante+Daniela#resultados" title="Ver todos los cursos de Bustamante Daniela">Bustamante Daniela</a></td>
+<td style="font-size:13px;text-align:left;">Oriente</td>
+<td style="font-size:13px;text-align:center;">10</td>
+<td style="font-size:13px;text-align:center;">15</td>
+<td style="font-size:13px;text-align:center;">15</td>
+<td style="font-size:13px;text-align:center;"><a href="javascript:;" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:test('./informacionVacReserva.ajax.php?nrc=30415&termcode=2027-1&cantidad_dis=15&cantidad_min=15&cantidad_ocu=0&nombre=Chilean+Identity+in+Concrete+Images%3A+Urban%2C+Social+and+Cultural+Processes&sigla=IEU5000&seccion=1');" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/search.png" alt="Ver detalle" style="width:16px;height:16px;border:0;"></a></td>
+<td style="text-align:left;">
+<table>
+<tr>
+<td style="padding-right:5px;width:50px">
+W:6,7
+</td>
+<td style="padding-right:5px">
+CLAS
+</td>
+<td>
+(Por Asignar)
+</td>
+</tr>
+</table>
+</td>
+<td style="font-size:13px;text-align:center;"><a href="#top" onclick="if (!window.__cfRLUnblockHandlers) return false; javascript:ajaxpage('miHorario.inc.php?accion=add&sigla=IEU5000&seccion=1', 'divMiHorario'); goToAnchor('top');" style="font-size:10px" data-cf-modified-ebcb1ceef909581f2bc0dde6-=""><img src="fotos/add.png" width="18" height="15" alt="Agregar a mi horario" longdesc="Agregar a mi horario" style="vertical-align:text-bottom" /></a></td>
+</tr>
+</table>
+
+	</div>
+	
+								<div style="border:1px solid #BAC0E4; border-bottom:0px; border-top:0px; background:#F1F8FD;padding-bottom:20px;text-align:center"></div>
+								<div id="footer">
+									&copy; 2026 <a href="http://www.uc.cl" target="_blank" class="blanco">Pontificia Universidad Católica de Chile</a>,
+									<a href="http://www.uc.cl/informatica" target="_blank" class="blanco">Dirección de Informática UC</a> y
+									<a href="http://www.felipebrahm.com?buscacursos" target="_blank" class="blanco">Felipe Brahm</a>.
+									<div style="margin-top:2px">
+										Nuestro agradecimiento a los alumnos <a href="http://www.felipebrahm.com?buscacursos" class="blanco">Felipe Brahm</a> y Sergio Campamá por su aporte a la Universidad a través de la creación de este sistema.
+									</div>
+								</div>
+							</div> <!-- fin centro -->
+						</div> <!-- fin align center -->
+				</div> <!-- fin wrapper -->
+			</td>
+		</tr>
+	</table>
+		<!--LPC 02/10/2015 Javascript para el manejo de popup de vacantes de reservas-->
+		<script type="ebcb1ceef909581f2bc0dde6-text/javascript" src="js/popup.js"></script>
+		<script type="ebcb1ceef909581f2bc0dde6-text/javascript" src="https://www.google.com/recaptcha/api/js/recaptcha_ajax.js"></script>
+		
+		<!-- inicio Google Analytics  -->
+<script type="ebcb1ceef909581f2bc0dde6-text/javascript">
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', 'UA-18838542-3']);
+_gaq.push(['_trackPageview']);
+
+(function() {
+    var ga = document.createElement('script');
+    ga.type = 'text/javascript';
+    ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') +
+    '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(ga, s);
+})();
+</script>
+<!-- fin Google Analytics -->
+
+
+<!-- Google Tag Manager -->
+<script type="ebcb1ceef909581f2bc0dde6-text/javascript">
+(function(w, d, s, l, i) {
+    w[l] = w[l] || [];
+    w[l].push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js'
+    });
+    var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l != 'dataLayer' ? '&l=' + l : '';
+    j.async = true;
+    j.src =
+        'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+    f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-M85N5WD');
+</script>
+<!-- End Google Tag Manager -->
+
+
+		<script type="ebcb1ceef909581f2bc0dde6-text/javascript">
+			//información de curso
+			$('td.tooltipInfoCurso').cluetip({
+				cluetipClass: 'jtip',
+				arrows: true,
+				dropShadow: false,
+				hoverIntent: true,
+				sticky: true,
+				mouseOutClose: true,
+				closePosition: 'title',
+				closeText: '<img src="fotos/cluetip/cross.png" alt="close" />',
+				positionBy: 'fixed',
+				leftOffset: 2,
+				//topOffset: 8,
+				topOffset: -65,
+				width: 839
+			});
+
+					</script>
+<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="ebcb1ceef909581f2bc0dde6-|49" defer></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"d8a8af7fbf3844798c43014b87b7f2d6","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

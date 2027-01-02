@@ -1,0 +1,47 @@
+.historical-warnings { font-size: 0.875rem; overflow-wrap: anywhere; }
+.historical-warnings > h3 { margin: 0; }
+.historical-warnings-toggle {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  display: grid;
+  font-weight: 650;
+  gap: 8px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 34px;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+.historical-warnings-toggle svg { color: var(--warning); }
+.historical-warnings p { margin: 8px 0; }
+.historical-warnings-note { color: var(--text); }
+.historical-warnings-filter { align-items: start; display: flex; gap: 8px; margin: 12px 0; }
+.historical-warnings-filter input { flex-shrink: 0; margin-top: 4px; }
+.historical-warning-results, .historical-warning-group { display: grid; gap: 8px; }
+.historical-warning-group { --severity-color: var(--accent-ink); --severity-bg: var(--accent-soft); }
+.historical-warning-group[data-severity='inevitable'] { --severity-color: var(--danger); --severity-bg: var(--danger-soft); }
+.historical-warning-group[data-severity='solo_ayudantia'] { --severity-color: var(--warning); --severity-bg: var(--warning-soft); }
+.historical-warning-group h4 { color: var(--severity-color); margin: 4px 0 0; }
+.historical-warning {
+  background: var(--severity-bg);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--severity-color);
+  border-radius: var(--radius-control);
+  padding: 10px;
+}
+.historical-warning-heading, .historical-warning-types { align-items: center; display: flex; flex-wrap: wrap; gap: 5px 8px; }
+.historical-warning-badge, .historical-warning-types > li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  font-size: 0.75rem;
+  padding: 3px 7px;
+}
+.historical-warning-types { list-style: none; margin: 8px 0; padding: 0; }
+.historical-warning-detail summary { cursor: pointer; font-weight: 600; padding-block: 5px; }
+.historical-warning-detail ul { list-style: disc; margin: 5px 0; padding-inline-start: 1.15rem; }
+.historical-warning-detail .historical-warning-examples { display: grid; gap: 6px; list-style: none; padding: 0; }
+.historical-warning-examples > li { background: var(--surface); border-radius: var(--radius-detail); padding: 6px 8px; }
